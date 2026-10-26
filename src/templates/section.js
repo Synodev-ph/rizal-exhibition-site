@@ -91,7 +91,11 @@ function renderCategoryPanel(id, heading, essays, collection, withEssays, hideHe
       </div>
       `
     : "";
-  const collectionCol = `<div class="category-panel__objects">
+  const collectionCol = collection.note && !collection.entries.length
+    ? `<div class="category-panel__objects">
+        <p class="section-panel__soon">${esc(collection.note)}</p>
+      </div>`
+    : `<div class="category-panel__objects">
         <h3 class="section-panel__subheading">${esc(collection.heading)}</h3>
         ${
           collection.entries.length
@@ -190,13 +194,11 @@ export function renderSection({ site, section, objects, people, essays }) {
   let vtNames = [];
   if (section.status === "upcoming") {
     body = renderUpcomingView(site, section, essays);
-  } else if (section.categories.length) {
+  } else if (section.categories.length || section.collectionNote) {
     const usePeople = people.length > 0;
-    body = renderCategoryView(
-      section,
-      essays,
-      usePeople ? peopleCollection(site, people) : objectCollection(site, objects),
-    );
+    const collection = usePeople ? peopleCollection(site, people) : objectCollection(site, objects);
+    if (section.collectionNote) collection.note = pick(section.collectionNote);
+    body = renderCategoryView(section, essays, collection);
     vtNames = usePeople
       ? people.map((p) => vtName("person", p.id))
       : objects.map((o) => vtName("obj", o.id));

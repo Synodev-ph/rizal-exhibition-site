@@ -1,5 +1,5 @@
 ---
-title: Paghahatid at Paglikha: Ang mga Hangarin ni Rizal sa Sining
+title: Paglikha at Paghahatid: Ang mga Hangarin ni Rizal sa Sining
 summary: Pinili ni Rizal ang panulat sa halip na ang pinsel at paet, gayunman nagsketch, nag-anyo, at umukit siya sa buong buhay niya — at sa lahat ng kanyang nilikha, ang sentimiento nacional ang sinulid na tumutukoy sa kanya.
 heroCaption: Sariling larawan ni José Rizal
 ---

@@ -1,5 +1,5 @@
 ---
-title: Conveying and Creating: Rizal’s Artistic Pursuits
+title: Creating and Conveying: Rizal’s Artistic Pursuits
 slug: conveying-and-creating
 section: artist
 heroImage: sections/artist.webp

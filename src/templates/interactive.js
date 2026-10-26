@@ -182,6 +182,7 @@ function renderPuzzle(p) {
   <div class="puzzle__layout">
     <div class="puzzle__heading">
       <h1 class="puzzle__title"${langAttr}>${esc(title)}</h1>${lead.lang && object.title.en ? `\n      <p class="puzzle__subtitle">${esc(object.title.en)}</p>` : ""}
+      <a class="puzzle-btn puzzle__artwork" href="${esc(localizeHref(`/${object.section}/${object.id}/`))}">${icons["arrow-left"]}<span>${esc(t("puzzleViewArtwork"))}</span></a>
     </div>
     <div class="puzzle__stage">
       <div class="puzzle__frame">

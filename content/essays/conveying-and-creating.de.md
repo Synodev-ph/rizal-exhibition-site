@@ -1,5 +1,5 @@
 ---
-title: Vermitteln und Erschaffen: Rizals künstlerisches Streben
+title: Erschaffen und Vermitteln: Rizals künstlerisches Streben
 summary: Rizal wählte die Feder vor Pinsel und Meißel, und doch zeichnete, modellierte und schnitzte er sein Leben lang – und in allem, was er schuf, ist das sentimiento nacional der bestimmende Faden.
 heroCaption: Selbstporträt von José Rizal
 ---

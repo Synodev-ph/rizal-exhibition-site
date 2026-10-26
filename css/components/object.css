@@ -400,6 +400,20 @@
   margin-bottom: 0;
 }
 
+.object__caption {
+  margin: 0 0 var(--space-l);
+  padding-block: var(--space-s);
+  border-block: 1px solid color-mix(in srgb, var(--black-cow) 20%, transparent);
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--black-cow);
+  max-width: var(--measure);
+}
+
+.object__title-es:has(+ .object__caption) {
+  margin-bottom: var(--space-s);
+}
+
 .object-meta {
   margin: 0 0 var(--space-l);
   display: grid;

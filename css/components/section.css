@@ -147,6 +147,16 @@
   font-style: italic;
 }
 
+.section-panel__soon {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-heading);
+  font-size: var(--step-4);
+  line-height: 1.1;
+  color: var(--heading-on-light);
+  text-wrap: balance;
+}
+
 .section-body__editorial {
   margin-block-end: var(--space-2xl);
 }

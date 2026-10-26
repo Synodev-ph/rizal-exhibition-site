@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { loadContent } from "./src/content.js";
 import {
   LOCALES,
+  hrefForLocale,
   localePrefix,
   pick,
   setCatalogs,
@@ -17,6 +18,7 @@ import {
 import { lintDistImages, lqipCss, processDeepZoom, processImages } from "./src/images.js";
 import { ogImage, setDeepZoomManifest, setImageManifest } from "./src/templates/media.js";
 import { renderPage } from "./src/templates/layout.js";
+import { renderPrelaunch } from "./src/templates/prelaunch.js";
 import { renderHome } from "./src/templates/home.js";
 import { renderUpcoming } from "./src/templates/upcoming.js";
 import { objectDescription, objectTitle, renderObject } from "./src/templates/object.js";
@@ -45,6 +47,22 @@ const CSS_ORDER = ["css/tokens.css", "css/base.css", "css/layout.css"];
 
 function hash(content) {
   return createHash("md5").update(content).digest("hex").slice(0, 8);
+}
+
+function routeFromOut(out) {
+  const posix = out.split(path.sep).join("/");
+  if (posix === "index.html") return "/";
+  if (posix.endsWith("/index.html")) return `/${posix.slice(0, -"index.html".length)}`;
+  return null;
+}
+
+function xmlEscape(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 }
 
 function bundleCss() {
@@ -127,9 +145,43 @@ export async function build() {
     writeFileSync(path.join(dist, `assets/${name}.js`), readFileSync(path.join(root, `js/${name}.js`), "utf8"));
   }
 
-  const assets = { css: site.basePath + cssFile, js: site.basePath + jsFile };
+  const faviconHash = hash(readFileSync(path.join(dist, "favicon.ico")));
+  const assets = {
+    css: site.basePath + cssFile,
+    js: site.basePath + jsFile,
+    favicon: `${site.basePath}favicon.ico?v=${faviconHash}`,
+  };
+
+  const prelaunchDir = path.join(dist, "prelaunch");
+  mkdirSync(path.join(prelaunchDir, "logos"), { recursive: true });
+  cpSync(path.join(dist, "img/logos"), path.join(prelaunchDir, "logos"), { recursive: true });
+
+  const prelaunchJs = readFileSync(path.join(root, "js/prelaunch.js"), "utf8");
+  const prelaunchJsFile = `prelaunch/countdown-${hash(prelaunchJs)}.js`;
+  writeFileSync(path.join(dist, prelaunchJsFile), prelaunchJs);
+
+  const poster = { avif: [], webp: [], fallback: null };
+  const posterEntry = imageManifest.get("baby-sling/detail.webp");
+  if (posterEntry) {
+    const copyVariant = (variant, ext) => {
+      const file = `prelaunch/poster-${variant.w}.${ext}`;
+      cpSync(path.join(dist, variant.file), path.join(dist, file));
+      return { url: site.basePath + file, w: variant.w, h: variant.h };
+    };
+    poster.avif = posterEntry.avif.map((variant) => copyVariant(variant, "avif"));
+    poster.webp = posterEntry.webp.map((variant) => copyVariant(variant, "webp"));
+    const fallback = posterEntry.fallback[0];
+    poster.fallback = copyVariant(fallback, fallback.file.split(".").pop());
+  } else {
+    cpSync(path.join(root, "static/img/hero-poster.webp"), path.join(prelaunchDir, "poster.webp"));
+    poster.fallback = { url: `${site.basePath}prelaunch/poster.webp`, w: 1280, h: 720 };
+  }
+
+  const prelaunch = { js: site.basePath + prelaunchJsFile, poster };
 
   let written = 0;
+  const origin = site.baseUrl.replace(/\/$/, "");
+  const sitemapUrls = new Set();
   for (const { id: locale } of LOCALES) {
     setLocale(locale);
     const prefix = localePrefix(locale);
@@ -149,6 +201,15 @@ export async function build() {
       }),
     },
   ];
+
+  pages.push({
+    out: path.join("prelaunch", "index.html"),
+    html: renderPrelaunch({
+      site,
+      assets: { ...assets, prelaunchJs: prelaunch.js },
+      poster: prelaunch.poster,
+    }),
+  });
 
   const sectionRoutes = new Set(content.sections.map((s) => `/${s.id}/`));
   const pageRoutes = new Set(content.pages.map((p) => `/${p.slug}/`));
@@ -440,12 +501,26 @@ export async function build() {
   });
 
   for (const page of pages) {
+    const route = routeFromOut(page.out);
+    if (route && route !== "/prelaunch/" && route !== "/search/") {
+      sitemapUrls.add(origin + hrefForLocale(route, locale));
+    }
+  }
+
+  for (const page of pages) {
     const outPath = path.join(dist, prefix, page.out);
     mkdirSync(path.dirname(outPath), { recursive: true });
     writeFileSync(outPath, page.html);
     written += 1;
   }
   }
+
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...sitemapUrls].sort().map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`).join("\n")}
+</urlset>
+`;
+  writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
 
   // Fail the build if any output references an original or missing image.
   lintDistImages(dist);

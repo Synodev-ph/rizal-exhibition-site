@@ -44,6 +44,12 @@
   color: var(--black-cow);
 }
 
+.puzzle__artwork {
+  margin-block: var(--space-xs) var(--space-m);
+  padding-inline: var(--space-m);
+  text-decoration: none;
+}
+
 .puzzle__stage {
   grid-area: stage;
 }
@@ -360,7 +366,11 @@
   }
 
   .puzzle__subtitle {
-    margin-bottom: 0;
+    margin-bottom: var(--space-s);
+  }
+
+  .puzzle__artwork {
+    margin-block: var(--space-xs) 0;
   }
 
   .puzzle__stats,

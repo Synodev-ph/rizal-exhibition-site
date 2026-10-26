@@ -207,7 +207,11 @@ export function renderObject({
               ? `<span class="object__title-native" lang="${lead.lang}">${esc(lead.name)}</span>${object.title.en ? `\n          <span class="object__title-en">${esc(object.title.en)}</span>` : ""}`
               : `<span class="object__title-native">${esc(lead.name)}</span>`
           }
-        </h1>${object.title.es && lead.lang !== "es" ? `\n        <p class="object__title-es" lang="es">${esc(object.title.es)}</p>` : ""}${object.title.note ? `\n        <p class="object__title-es object__title-note">${esc(object.title.note)}</p>` : ""}
+        </h1>${object.title.es && lead.lang !== "es" ? `\n        <p class="object__title-es" lang="es">${esc(object.title.es)}</p>` : ""}${object.title.note ? `\n        <p class="object__title-es object__title-note">${esc(object.title.note)}</p>` : ""}${
+  object.caption
+    ? `\n        <p class="object__caption">${object.caption.map((line) => esc(line)).join("<br>")}</p>`
+    : ""
+}
 ${
   object.draft
     ? ""

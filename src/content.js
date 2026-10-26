@@ -167,7 +167,7 @@ function validateImage(errors, file, field, img, assetsDir) {
 
 const OBJECT_KEYS = [
   "id", "section", "category", "order", "title", "objectType", "materials",
-  "dimensions", "accession", "description", "seoDescription", "condition", "images", "rights",
+  "dimensions", "accession", "caption", "description", "seoDescription", "condition", "images", "rights",
   "model3d", "related", "featured", "hotspots", "author", "draft", "unpublished",
 ];
 
@@ -197,6 +197,9 @@ function validateObject(errors, file, obj, assetsDir) {
   optLocalized(errors, file, obj, "materials");
   optLocalized(errors, file, obj, "dimensions");
   optString(errors, file, obj, "accession");
+  if (obj.caption !== undefined && !(Array.isArray(obj.caption) && obj.caption.length && obj.caption.every(isNonEmptyString))) {
+    errors.add(file, "caption", "must be a non-empty array of non-empty strings (one per line)");
+  }
   (obj.draft === true ? optLocalized : reqLocalized)(errors, file, obj, "description");
   optLocalized(errors, file, obj, "seoDescription");
   optLocalized(errors, file, obj, "condition");
@@ -303,7 +306,7 @@ function validatePerson(errors, file, person, assetsDir) {
   }
 }
 
-const SECTION_KEYS = ["id", "title", "heroTitle", "intro", "seoDescription", "heroImage", "cardImage", "heroScrim", "categories", "status"];
+const SECTION_KEYS = ["id", "title", "heroTitle", "intro", "seoDescription", "heroImage", "cardImage", "heroScrim", "categories", "collectionNote", "status"];
 
 function validateSection(errors, file, section, assetsDir) {
   checkKeys(errors, file, section, SECTION_KEYS);
@@ -312,6 +315,7 @@ function validateSection(errors, file, section, assetsDir) {
   optLocalized(errors, file, section, "heroTitle");
   reqLocalized(errors, file, section, "intro");
   optLocalized(errors, file, section, "seoDescription");
+  optLocalized(errors, file, section, "collectionNote");
   validateImage(errors, file, "heroImage", section.heroImage, assetsDir);
   if (section.cardImage !== undefined) {
     validateImage(errors, file, "cardImage", section.cardImage, assetsDir);

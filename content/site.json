@@ -25,7 +25,7 @@
     "fil": "Ang Bayani, Artista, at Etnograpo: Digital na Eksibisyon ni José Rizal",
     "de": "Der Held, Künstler und Ethnograf: Digitale Ausstellung zu José Rizal"
   },
-  "baseUrl": "https://dpay34ct32459.cloudfront.net",
+  "baseUrl": "https://rizal.nationalmuseum.gov.ph",
   "basePath": "/",
   "language": "en",
   "description": {
@@ -44,7 +44,7 @@
     },
     {
       "label": {
-        "en": "Conveying & Creating",
+        "en": "Creating & Conveying",
         "fil": "Si Rizal bilang Artista",
         "de": "Rizal als Künstler"
       },
@@ -118,14 +118,6 @@
       "children": [
         {
           "label": {
-            "en": "As Hero",
-            "fil": "Bilang Bayani",
-            "de": "Als Held"
-          },
-          "href": "/hero/"
-        },
-        {
-          "label": {
             "en": "As Artist",
             "fil": "Bilang Artista",
             "de": "Als Künstler"
@@ -147,6 +139,14 @@
             "de": "Als Gelehrter"
           },
           "href": "/scholar/"
+        },
+        {
+          "label": {
+            "en": "As Hero",
+            "fil": "Bilang Bayani",
+            "de": "Als Held"
+          },
+          "href": "/hero/"
         }
       ]
     },
@@ -173,10 +173,6 @@
       "href": "/jose-rizal/"
     },
     {
-      "label": { "en": "Hero", "fil": "Bayani", "de": "Held" },
-      "href": "/hero/"
-    },
-    {
       "label": { "en": "Artist", "fil": "Artista", "de": "Künstler" },
       "href": "/artist/"
     },
@@ -187,6 +183,10 @@
     {
       "label": { "en": "Scholar", "fil": "Iskolar", "de": "Gelehrter" },
       "href": "/scholar/"
+    },
+    {
+      "label": { "en": "Hero", "fil": "Bayani", "de": "Held" },
+      "href": "/hero/"
     },
     {
       "label": { "en": "About", "fil": "Tungkol", "de": "Über uns" },
