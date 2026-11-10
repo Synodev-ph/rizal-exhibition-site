@@ -73,6 +73,44 @@ function slugFor(src) {
   return src.replace(/\.[^.]+$/, "").split("/").join("-");
 }
 
+const BACKDROP_SAMPLE = 32;
+
+// Average the outer ring of a downscaled copy: the studio backdrop around each
+// object, used to fill the bars behind `object-fit: contain` letterboxing.
+async function backdropFor(srcPath, meta) {
+  const info = meta ?? (await sharp(srcPath, { failOn: "none" }).metadata());
+  if (info.hasAlpha) return null;
+  const w = BACKDROP_SAMPLE;
+  const { data, info: raw } = await sharp(srcPath, { failOn: "none" })
+    .resize(w, w, { fit: "fill" })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const c = raw.channels;
+  const sum = [0, 0, 0];
+  let count = 0;
+  const add = (i) => {
+    sum[0] += data[i];
+    sum[1] += data[i + 1];
+    sum[2] += data[i + 2];
+    count++;
+  };
+  for (let x = 0; x < w; x++) {
+    add(x * c);
+    add(((w - 1) * w + x) * c);
+  }
+  for (let y = 0; y < w; y++) {
+    add(y * w * c);
+    add((y * w + w - 1) * c);
+  }
+  const hex = sum.map((v) => Math.round(v / count).toString(16).padStart(2, "0")).join("");
+  return `#${hex}`;
+}
+
+function backdropClassFor(color) {
+  return color ? `img-bg-${color.slice(1)}` : null;
+}
+
 async function encode(srcPath, src, hash, cacheFilesDir) {
   const image = sharp(srcPath, { failOn: "none" });
   const meta = await image.metadata();
@@ -87,6 +125,8 @@ async function encode(srcPath, src, hash, cacheFilesDir) {
   const hex = [r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("");
   const dominant = `#${hex}`;
   const lqipClass = `lqip-${hex}`;
+
+  const backdrop = await backdropFor(srcPath, meta);
 
   const emit = async (fmt, w) => {
     const ext = fmt === "jpeg" ? "jpg" : fmt;
@@ -120,6 +160,8 @@ async function encode(srcPath, src, hash, cacheFilesDir) {
     height: imgVar.h,
     dominant,
     lqipClass,
+    backdrop,
+    backdropClass: backdropClassFor(backdrop),
     fallbackType: `image/${fallbackFmt}`,
     avif,
     webp,
@@ -183,6 +225,16 @@ export async function processImages({ assetsDir, dist, cacheDir, log = () => {} 
   const workers = Math.min(toEncode.length, availableParallelism());
   await Promise.all(Array.from({ length: workers }, worker));
 
+  // Backfill cached manifests from before backdrop colours existed.
+  for (const src of sources) {
+    const entry = nextCache[src];
+    if (entry.backdropClass !== undefined) continue;
+    if (!("backdrop" in entry)) {
+      entry.backdrop = await backdropFor(path.join(imagesDir, src));
+    }
+    entry.backdropClass = backdropClassFor(entry.backdrop);
+  }
+
   for (const src of sources) {
     const { hash: _h, ...entry } = nextCache[src];
     manifest.set(src, entry);
@@ -214,6 +266,17 @@ export function lqipCss(manifest) {
   return [...byClass]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([cls, color]) => `.${cls}{background-color:${color}}`)
+    .join("\n");
+}
+
+export function backdropCss(manifest) {
+  const byClass = new Map();
+  for (const e of manifest.values()) {
+    if (e.backdropClass && e.backdrop) byClass.set(e.backdropClass, e.backdrop);
+  }
+  return [...byClass]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([cls, color]) => `.${cls}{--card-backdrop:${color}}`)
     .join("\n");
 }
 

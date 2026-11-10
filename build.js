@@ -15,7 +15,13 @@ import {
   setSiteConfig,
   t,
 } from "./src/i18n.js";
-import { lintDistImages, lqipCss, processDeepZoom, processImages } from "./src/images.js";
+import {
+  backdropCss,
+  lintDistImages,
+  lqipCss,
+  processDeepZoom,
+  processImages,
+} from "./src/images.js";
 import { ogImage, setDeepZoomManifest, setImageManifest } from "./src/templates/media.js";
 import { renderPage } from "./src/templates/layout.js";
 import { renderPrelaunch } from "./src/templates/prelaunch.js";
@@ -129,7 +135,7 @@ export async function build() {
     }
   }
 
-  const css = `${bundleCss()}\n${lqipCss(imageManifest)}\n`;
+  const css = `${bundleCss()}\n${lqipCss(imageManifest)}\n${backdropCss(imageManifest)}\n`;
   const cssFile = `assets/site-${hash(css)}.css`;
   writeFileSync(path.join(dist, cssFile), css);
 

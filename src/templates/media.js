@@ -87,7 +87,7 @@ export function renderImage({
 }) {
   const entry = entryFor(image.src);
   const posClass = image.position ? `img-anchor-${image.position}` : "";
-  const cls = [className, posClass, entry.lqipClass].filter(Boolean).join(" ");
+  const cls = [className, posClass, entry.lqipClass, entry.backdropClass].filter(Boolean).join(" ");
   const imgAttrs = [
     `class="${esc(cls)}"`,
     `src="${esc(site.basePath + entry.imgUrl)}"`,

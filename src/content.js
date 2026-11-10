@@ -536,9 +536,12 @@ function validateInteractive(errors, file, item, assetsDir) {
   if (item.type === "match") {
     const cards = Array.isArray(item.cards) ? item.cards : [];
     if (cards.length < 2) errors.add(file, "cards", "must list at least 2 { object, image } entries");
+    const used = new Set();
     cards.forEach((card, i) => {
       const key = `cards[${i}]`;
       if (!isNonEmptyString(card?.object)) errors.add(file, `${key}.object`, "required");
+      else if (used.has(card.object)) errors.add(file, `${key}.object`, `"${card.object}" is listed more than once`);
+      used.add(card?.object);
       if (!isNonEmptyString(card?.image)) errors.add(file, `${key}.image`, "required");
       else checkImagePath(errors, file, `${key}.image`, card.image, assetsDir);
     });
@@ -546,6 +549,10 @@ function validateInteractive(errors, file, item, assetsDir) {
       const ok = Array.isArray(item.sizes) && item.sizes.length > 0 &&
         item.sizes.every((n) => Number.isInteger(n) && n >= 2 && n <= cards.length);
       if (!ok) errors.add(file, "sizes", `must be a non-empty array of pair counts from 2 to ${cards.length}`);
+    }
+    if (item.image !== undefined) {
+      if (isNonEmptyString(item.image)) checkImagePath(errors, file, "image", item.image, assetsDir);
+      else errors.add(file, "image", "must be a non-empty string");
     }
     return;
   }
@@ -949,6 +956,7 @@ export function loadContent({ contentDir, assetsDir, staticDir }) {
       if (!isNonEmptyString(card?.object)) return;
       const obj = objects.find((o) => o.data.id === card.object)?.data;
       if (!obj) errors.add(file, `cards[${i}].object`, `"${card.object}" does not resolve to an object in content/objects/`);
+      else if (obj.unpublished) errors.add(file, `cards[${i}].object`, `"${card.object}" is unpublished`);
       else if (!obj.images?.some((img) => img.src === card.image)) {
         errors.add(file, `cards[${i}].image`, `"${card.image}" is not one of ${card.object}'s images`);
       }

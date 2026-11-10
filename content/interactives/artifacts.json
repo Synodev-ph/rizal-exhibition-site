@@ -1,0 +1,29 @@
+{
+  "id": "artifacts",
+  "type": "match",
+  "image": "camisa-mujer/front.webp",
+  "sizes": [4, 6],
+  "cards": [
+    { "object": "tritik", "image": "tritik/front.webp" },
+    { "object": "panuelo", "image": "panuelo/front.webp" },
+    { "object": "patadion", "image": "patadion/front.webp" },
+    { "object": "camisa-husi", "image": "camisa-husi/front.webp" },
+    { "object": "saya-husi", "image": "saya-husi/front.webp" },
+    { "object": "kalikut", "image": "kalikut/front.webp" },
+    { "object": "pang-ani", "image": "pang-ani/front.webp" },
+    { "object": "lambong", "image": "lambong/front.webp" },
+    { "object": "cinturon", "image": "cinturon/front.webp" },
+    { "object": "camisa-mujer", "image": "camisa-mujer/front.webp" },
+    { "object": "baby-sling", "image": "baby-sling/front.webp" },
+    { "object": "bakus", "image": "bakus/worn.webp" },
+    { "object": "unfinished-upper-garment", "image": "unfinished-upper-garment/front.webp" },
+    { "object": "trousers", "image": "trousers/front.webp" },
+    { "object": "barong", "image": "barong/front.webp" },
+    { "object": "salakot", "image": "salakot/front.webp" },
+    { "object": "tangkulu", "image": "tangkulu/front.webp" },
+    { "object": "chicken-stake", "image": "chicken-stake/front.webp" },
+    { "object": "tapis", "image": "tapis/front.webp" },
+    { "object": "tooth-cleaner", "image": "tooth-cleaner/front.webp" },
+    { "object": "sulpakan", "image": "sulpakan/front.webp" }
+  ]
+}

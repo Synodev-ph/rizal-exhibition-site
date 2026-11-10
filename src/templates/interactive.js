@@ -1,20 +1,32 @@
 import { esc, seoTitle } from "./layout.js";
 import { imageUrl, renderImage } from "./media.js";
-import { objectLead, renderPager } from "./fragments.js";
+import { objectLead, renderMarkdown, renderPager } from "./fragments.js";
 import { icons } from "../icons.js";
 import { localizeHref, pick, t } from "../i18n.js";
 
+// Interactives shown on the hub, in exhibition order.
 export function hubInteractives(interactives, objectById) {
   const order = (i) => objectById.get(i.object ?? "")?.order ?? Infinity;
   return interactives.filter((i) => i.draft !== true).sort((a, b) => order(a) - order(b));
+}
+
+// Title of a game that is not built around a single object.
+function gameTitle(i) {
+  return i.type === "match" ? t("interactiveMatchTitle") : undefined;
+}
+
+// Cover image of an interactive (home and hub cards, social image).
+export function interactiveCover(i) {
+  if (i.type === "match") return i.image ?? i.cards?.[0]?.image;
+  return i.image;
 }
 
 function pagerNames(objectById) {
   const lead = (i) => objectLead((objectById.get(i.object ?? "")));
   return {
     hrefFor: (i) => `/interactive/${i.id}/`,
-    nameFor: (i) => (i.type === "match" ? t("interactiveMatchTitle") : lead(i).name),
-    langFor: (i) => (i.type === "match" ? undefined : lead(i).lang),
+    nameFor: (i) => gameTitle(i) ?? lead(i).name,
+    langFor: (i) => (gameTitle(i) ? undefined : lead(i).lang),
   };
 }
 
@@ -42,9 +54,8 @@ function panelNav({ prev, next, objectById }) {
 const oneStop = (text) => text.replaceAll("..", ".");
 
 export function interactiveTitle({ site, interactive, objectById }) {
-  const name = interactive.type === "match"
-    ? t("interactiveMatchTitle")
-    : objectLead((objectById.get(interactive.object ?? ""))).name;
+  const name = gameTitle(interactive) ??
+    objectLead((objectById.get(interactive.object ?? ""))).name;
   return seoTitle(name, pick(site.siteTitle));
 }
 
@@ -217,23 +228,68 @@ function renderPuzzle(p) {
 </section>`;
 }
 
+// Cards whose objects are published, with their objects resolved.
 function matchCards({ interactive, objectById }) {
-  return (interactive.cards ?? []).map((card) => {
-    const object = (objectById.get(card.object));
+  return (interactive.cards ?? []).flatMap((card) => {
+    const object = objectById.get(card.object);
+    if (!object) return [];
     const image = object.images.find((img) => img.src === card.image) ?? { src: card.image, alt: "" };
-    return { object, image };
+    return [{ object, image }];
   });
 }
+
+function findImage(objectById, src) {
+  for (const object of objectById.values()) {
+    const image = object.images.find((img) => img.src === src);
+    if (image) return image;
+  }
+  return { src, alt: "" };
+}
+
+// How to play, with a mini board and a mini reveal card drawn from the first card.
+function matchHowTo(site, image, mark) {
+  const img = image ? renderImage({ site, image: { ...image, alt: "" }, sizes: "8rem" }) : "";
+  const cells = Array.from({ length: 8 }, (_, i) =>
+    i === 1 || i === 6
+      ? `<span class="match-howto__cell match-howto__cell--face">${img}</span>`
+      : `<span class="match-howto__cell">${mark}</span>`,
+  ).join("");
+  return `<dialog class="puzzle-dialog puzzle-dialog--info" data-puzzle-info-dialog aria-labelledby="puzzle-info-title">
+    <div class="puzzle-dialog__card match-howto__card">
+      <h2 class="puzzle-dialog__title" id="puzzle-info-title">${esc(t("puzzleHowTo"))}</h2>
+      <p class="puzzle-dialog__text">${esc(t("matchInstructions"))}</p>
+      <ol class="match-howto__steps">
+        <li class="match-howto__step">
+          <div class="match-howto__figure match-howto__figure--board" aria-hidden="true">${cells}</div>
+          <p>${esc(t("matchHowToFind"))}</p>
+        </li>
+        <li class="match-howto__step">
+          <div class="match-howto__figure match-howto__figure--reveal" aria-hidden="true">
+            <span class="match-howto__stage">${img}</span>
+            <span class="match-howto__panel"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+          </div>
+          <p>${esc(t("matchHowToRead"))}</p>
+        </li>
+      </ol>
+      <div class="puzzle-dialog__actions">
+        <button class="puzzle-btn" type="button" data-dialog-close>${esc(t("close"))}</button>
+      </div>
+    </div>
+  </dialog>`;
+}
+
+const withoutReferences = (description) => description.split(/^##\s/m)[0];
 
 function renderMatch(p) {
   const { site, interactive, sectionById } = p;
   const cards = matchCards(p);
-  const sizes = interactive.sizes ?? [6];
+  const sizes = (interactive.sizes ?? [cards.length]).filter((n) => n <= cards.length);
   const title = t("interactiveMatchTitle");
   const sections = [...new Set(cards.map((c) => c.object.section))]
     .map((id) => sectionById.get(id))
     .filter((s) => s !== undefined)
     .map((s) => pick(s.title));
+
   const faces = cards
     .map(({ object, image }) => {
       const lead = objectLead(object);
@@ -242,17 +298,37 @@ function renderMatch(p) {
         image: { ...image, alt: "" },
         className: "match-card__img",
         loading: "eager",
-        sizes: "(min-width: 60rem) 10rem, 25vw",
+        sizes: "(min-width: 60rem) 12rem, 25vw",
       });
       return `<span class="match-card__front" data-key="${esc(object.id)}" data-title="${esc(lead.name)}"${lead.lang ? ` data-lang="${lead.lang}"` : ""}>${media}</span>`;
     })
     .join("\n    ");
+
+  const reveals = cards
+    .map(({ object, image }) => {
+      const lead = objectLead(object);
+      const media = renderImage({ site, image, className: "match-reveal__img", sizes: "(min-width: 60rem) 30rem, 90vw" });
+      const en = lead.lang && object.title.en ? `<p class="match-reveal__subtitle">${esc(object.title.en)}</p>` : "";
+      return `<template data-match-item="${esc(object.id)}" data-title="${esc(lead.name)}"${lead.lang ? ` data-lang="${lead.lang}"` : ""}>
+    <div class="match-reveal__media">${media}</div>
+    <div class="match-reveal__body">
+      ${en}
+      ${renderMarkdown(withoutReferences(pick(object.description)))}
+      <a class="puzzle-btn match-reveal__link" href="${esc(localizeHref(`/${object.section}/${object.id}/`))}" target="_blank" rel="noopener"><span>${esc(t("matchViewObject"))}<span class="visually-hidden"> (${esc(t("opensNewTab"))})</span></span>${icons["arrow-right"]}</a>
+    </div>
+  </template>`;
+    })
+    .join("\n  ");
   const mark = icons["museum-mark"].replace(/ class="[^"]*"/, "");
+  const first = cards[0] ? objectLead(cards[0].object) : { name: title, lang: undefined };
 
   const msgs = {
     card: t("matchCard"),
     found: t("matchFound"),
     solved: t("matchSolvedStatus"),
+    slot: t("matchTraySlot"),
+    hint: t("matchHintStatus"),
+    and: t("listAnd"),
     "share-title": t("matchShareTitle"),
     "share-text": t("matchShareText"),
     "share-copied": t("puzzleShareCopied"),
@@ -271,21 +347,24 @@ function renderMatch(p) {
       <div class="puzzle__frame match__frame">
         <div class="match__board" data-match-board role="group" aria-label="${esc(t("matchBoard"))}"></div>
       </div>
+      <div role="group" aria-label="${esc(t("matchTray"))}">
+        <ol class="match-tray" data-match-tray></ol>
+      </div>
     </div>
     <div class="puzzle__panel">
       <dl class="puzzle__stats">
           ${stats("puzzle")}
           <div class="puzzle__stat"><dt>${esc(t("matchPairs"))}</dt><dd data-match-pairs>0/${sizes[0]}</dd></div>
       </dl>
-      <p class="puzzle__instructions">${esc(t("matchInstructions"))}</p>
       <div class="puzzle__controls">
+        ${control("puzzleHowTo", "info", "data-puzzle-info")}
         ${control("puzzleSize", "grid", "data-puzzle-size")}
         ${control("puzzleShuffle", "shuffle", "data-puzzle-shuffle")}
-        ${control("puzzleHowTo", "info", "data-puzzle-info", " puzzle__control--info")}
+        ${control("matchHint", "bulb", "data-match-hint")}
       </div>
       ${panelNav(p)}
       ${shareBlock()}
-      <p class="puzzle__note match__found" data-match-found role="status" aria-live="polite"></p>
+      <p class="visually-hidden" data-match-found role="status" aria-live="polite"></p>
       <p class="puzzle__status" data-puzzle-status role="status" aria-live="polite" hidden></p>
     </div>
   </div>
@@ -295,8 +374,21 @@ function renderMatch(p) {
   <template data-match-faces>
     ${faces}
   </template>
+  ${reveals}
+  <dialog class="puzzle-dialog match-reveal" data-match-reveal aria-labelledby="match-reveal-title">
+    <div class="match-reveal__card">
+      <div class="match-reveal__stage" data-match-reveal-media></div>
+      <div class="match-reveal__text">
+        <h2 class="puzzle-dialog__title match-reveal__title" id="match-reveal-title" data-match-reveal-title${first.lang ? ` lang="${first.lang}"` : ""}>${esc(first.name)}</h2>
+        <div data-match-reveal-body></div>
+        <div class="match-reveal__actions">
+          <button class="puzzle-btn puzzle-btn--primary" type="button" data-match-continue>${esc(t("matchContinue"))}</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
   ${solvedDialog(t("puzzleSolvedKicker"), t("matchSolvedTitle"), esc(t("matchSolvedText")))}
-  ${infoDialog("matchInstructions")}
+  ${matchHowTo(site, cards[0]?.image, mark)}
 </section>`;
 }
 
@@ -328,16 +420,13 @@ function hubCardContent(p) {
   const { site, interactive, objectById } = p;
   const text = TYPE_TEXT[interactive.type];
   if (interactive.type === "match") {
-    const cards = matchCards(p);
-    const step = Math.max(1, Math.floor(cards.length / 3));
-    const media = [0, step, step * 2]
-      .map((i) => cards[i])
-      .filter(Boolean)
-      .map(({ image }) =>
-        renderImage({ site, image: { ...image, alt: "" }, className: "interactive-card__fan-img", sizes: "10rem" }),
-      )
-      .join("");
-    return { media: `<span class="interactive-card__fan">${media}</span>`, subtitle: esc(t(text.text)) };
+    const media = renderImage({
+      site,
+      image: { ...findImage(objectById, interactiveCover(interactive) ?? ""), alt: "" },
+      className: "interactive-card__img",
+      sizes: "(min-width: 60rem) 30vw, (min-width: 40rem) 45vw, 100vw",
+    });
+    return { media, subtitle: esc(t(text.text)) };
   }
   const object = (objectById.get(interactive.object ?? ""));
   const lead = objectLead(object);
@@ -372,7 +461,9 @@ function hubCard(p) {
 }
 
 export function renderInteractiveHub({ site, interactives, objectById, sectionById }) {
-  const cards = hubInteractives(interactives, objectById).map((interactive) => hubCard({ site, interactive, objectById, sectionById }));
+  const cards = hubInteractives(interactives, objectById)
+    .sort((a, b) => Number(b.type === "match") - Number(a.type === "match"))
+    .map((interactive) => hubCard({ site, interactive, objectById, sectionById }));
   return `<section class="interactive-hub band band--light">
   <div class="container">
   <nav class="breadcrumb" aria-label="${esc(t("breadcrumb"))}">

@@ -1,7 +1,7 @@
 import { icons } from "../icons.js";
 import { objectLead, orderedPersonas, personaCard } from "./fragments.js";
 import { esc } from "./layout.js";
-import { hubInteractives } from "./interactive.js";
+import { hubInteractives, interactiveCover } from "./interactive.js";
 import { renderImage } from "./media.js";
 import { localizeHref, pick, t } from "../i18n.js";
 
@@ -89,18 +89,21 @@ ${cards.map((obj) => model3dCard(site, obj)).join("\n")}
 }
 
 function interactiveCard(site, interactive, obj) {
-  const image = obj.images.find((img) => img.src === interactive.image) ?? { src: interactive.image ?? "", alt: "" };
+  const src = interactiveCover(interactive) ?? "";
   const media = renderImage({
     site,
-    image: { ...image, alt: "" },
+    image: { src, alt: "" },
     className: "models3d__img models3d__img--cover",
     sizes: "min(18rem, 78vw)",
   });
-  const lead = objectLead(obj);
+  const lead = obj ? objectLead(obj) : { name: t("interactiveMatchTitle"), lang: undefined };
+  const badge = interactive.type === "match"
+    ? `${icons.cards}${esc(t("cardGameBadge"))}`
+    : `${icons.grid}${esc(t("puzzleBadge"))}`;
   return `<li class="models3d__item">
   <a class="models3d__link" href="${esc(localizeHref(`/interactive/${interactive.id}/`))}">
     <span class="models3d__media">${media}
-      <span class="models3d__badge" aria-hidden="true">${icons.grid}${esc(t("puzzleBadge"))}</span>
+      <span class="models3d__badge" aria-hidden="true">${badge}</span>
     </span>
     <span class="models3d__body">
       <span class="models3d__native"${lead.lang ? ` lang="${lead.lang}"` : ""}>${esc(interactive.cardTitle ?? lead.name)}</span>
@@ -112,8 +115,8 @@ function interactiveCard(site, interactive, obj) {
 function renderInteractives(site, interactives, objects) {
   const byId = new Map(objects.map((o) => [o.id, o]));
   const cards = hubInteractives(interactives, byId)
-    .filter((i) => i.type === "puzzle" && byId.has(i.object ?? ""))
-    .map((i) => interactiveCard(site, i, (byId.get(i.object ?? ""))));
+    .filter((i) => i.type === "match" || (i.type === "puzzle" && byId.has(i.object ?? "")))
+    .map((i) => interactiveCard(site, i, byId.get(i.object ?? "")));
   if (!cards.length) return "";
   return `<div class="band home-3d home-interactives">
   <div class="container">
