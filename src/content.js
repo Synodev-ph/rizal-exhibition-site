@@ -168,10 +168,10 @@ function validateImage(errors, file, field, img, assetsDir) {
 const OBJECT_KEYS = [
   "id", "section", "category", "order", "title", "objectType", "materials",
   "dimensions", "accession", "caption", "description", "seoDescription", "condition", "images", "rights",
-  "model3d", "related", "featured", "hotspots", "author", "draft", "unpublished",
+  "videos", "model3d", "related", "featured", "hotspots", "author", "draft", "unpublished",
 ];
 
-function validateObject(errors, file, obj, assetsDir) {
+function validateObject(errors, file, obj, assetsDir, staticDir) {
   checkKeys(errors, file, obj, OBJECT_KEYS);
   reqString(errors, file, obj, "id") && checkKebab(errors, file, "id", obj.id);
   reqString(errors, file, obj, "section");
@@ -193,7 +193,7 @@ function validateObject(errors, file, obj, assetsDir) {
     errors.add(file, "title", "missing or not a locale-keyed object { en, tl?, es? }");
   }
 
-  reqLocalized(errors, file, obj, "objectType");
+  (obj.draft === true ? optLocalized : reqLocalized)(errors, file, obj, "objectType");
   optLocalized(errors, file, obj, "materials");
   optLocalized(errors, file, obj, "dimensions");
   optString(errors, file, obj, "accession");
@@ -208,12 +208,38 @@ function validateObject(errors, file, obj, assetsDir) {
   if (obj.unpublished !== undefined && typeof obj.unpublished !== "boolean") {
     errors.add(file, "unpublished", "must be a boolean");
   }
-  reqString(errors, file, obj, "rights");
+  (obj.draft === true ? optString : reqString)(errors, file, obj, "rights");
   reqBool(errors, file, obj, "featured");
 
   if (reqArray(errors, file, obj, "images")) {
     if (obj.images.length === 0) errors.add(file, "images", "must contain at least one image");
     obj.images.forEach((img, i) => validateImage(errors, file, `images[${i}]`, img, assetsDir));
+  }
+
+  if (obj.videos !== undefined) {
+    if (!Array.isArray(obj.videos)) {
+      errors.add(file, "videos", "must be an array of { src, poster, altText }");
+    } else {
+      obj.videos.forEach((v, i) => {
+        const field = `videos[${i}]`;
+        if (typeof v !== "object" || v === null || Array.isArray(v)) {
+          errors.add(file, field, "must be an object { src, poster, altText, srcSmall?, credit? }");
+          return;
+        }
+        checkKeys(errors, file, v, ["src", "srcSmall", "poster", "altText", "credit"], field);
+        if (reqString(errors, file, v, "src")) {
+          checkVideoPath(errors, file, `${field}.src`, v.src, staticDir);
+        }
+        if (v.srcSmall !== undefined && optString(errors, file, v, "srcSmall")) {
+          checkVideoPath(errors, file, `${field}.srcSmall`, v.srcSmall, staticDir);
+        }
+        if (reqString(errors, file, v, "poster")) {
+          checkImagePath(errors, file, `${field}.poster`, v.poster, assetsDir);
+        }
+        reqString(errors, file, v, "altText");
+        optString(errors, file, v, "credit");
+      });
+    }
   }
 
   if (obj.model3d !== undefined) {
@@ -817,7 +843,7 @@ export function loadContent({ contentDir, assetsDir, staticDir }) {
     readDir(errors, contentDir, sub, ".json").map(({ file, base, raw }) => {
       const data = parseJson(errors, file, raw);
       if (data !== null) {
-        validate(errors, file, data, assetsDir);
+        validate(errors, file, data, assetsDir, staticDir);
         if (data.draft !== true) scanPlaceholders(errors, file, data, "");
       }
       return { file, base, data };

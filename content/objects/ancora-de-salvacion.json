@@ -1,0 +1,22 @@
+{
+  "id": "ancora-de-salvacion",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 10,
+  "title": {
+    "en": "Ancora de Salvacion"
+  },
+  "images": [
+    {
+      "src": "ancora-de-salvacion/cover.webp",
+      "alt": "Aged paper cover of the devotional booklet Ancora de Salvacion, its title printed inside a ruled border with a small cross above",
+      "deepZoom": true
+    }
+  ],
+  "related": [
+    "estampita",
+    "rosary"
+  ],
+  "featured": false,
+  "draft": true
+}

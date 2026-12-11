@@ -1,0 +1,33 @@
+{
+  "id": "ophthalmic-tools",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 24,
+  "title": {
+    "en": "Ophthalmic Tools"
+  },
+  "images": [
+    {
+      "src": "ophthalmic-tools/instrument-1.webp",
+      "alt": "Slender metal ophthalmic instrument with a long handle, laid on white tissue beside a calibration target"
+    },
+    {
+      "src": "ophthalmic-tools/instrument-2.webp",
+      "alt": "Fine surgical instrument with a curved tip, photographed on tissue beside a calibration target"
+    },
+    {
+      "src": "ophthalmic-tools/instrument-3.webp",
+      "alt": "Small ophthalmic tool with a narrow blade and wooden handle, beside a colour calibration target"
+    },
+    {
+      "src": "ophthalmic-tools/instrument-4.webp",
+      "alt": "Pair of ophthalmic forceps with thin arms, laid on tissue beside a calibration target"
+    }
+  ],
+  "related": [
+    "casitas-de-salud",
+    "portable-stove"
+  ],
+  "featured": false,
+  "draft": true
+}

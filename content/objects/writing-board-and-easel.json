@@ -1,0 +1,22 @@
+{
+  "id": "writing-board-and-easel",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 30,
+  "title": {
+    "en": "Writing Board and Easel"
+  },
+  "images": [
+    {
+      "src": "writing-board-and-easel/front.webp",
+      "alt": "Dark writing board mounted on a wooden easel, surrounded by framed photographs in a gallery"
+    }
+  ],
+  "related": [
+    "relief-map-of-mindanao",
+    "table",
+    "escritorio"
+  ],
+  "featured": false,
+  "draft": true
+}

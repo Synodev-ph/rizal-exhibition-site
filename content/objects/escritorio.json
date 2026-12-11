@@ -1,0 +1,33 @@
+{
+  "id": "escritorio",
+  "section": "hero",
+  "category": "early-life",
+  "order": 2,
+  "title": {
+    "en": "Escritorio"
+  },
+  "images": [
+    {
+      "src": "escritorio/front.webp",
+      "alt": "Wooden escritorio opened to show its sloping writing surface, small drawers, and fitted compartments"
+    },
+    {
+      "src": "escritorio/view-1.webp",
+      "alt": "The escritorio with its lid raised and writing flap open, revealing the dark interior compartments"
+    },
+    {
+      "src": "escritorio/view-2.webp",
+      "alt": "Three-quarter view of the escritorio, showing its brass fittings, worn wood grain, and rectangular body"
+    },
+    {
+      "src": "escritorio/detail.webp",
+      "alt": "Close view of the escritorio's ribbed writing surface and the small compartments beneath the lid"
+    }
+  ],
+  "related": [
+    "binoculars",
+    "writing-board-and-easel"
+  ],
+  "featured": false,
+  "draft": true
+}

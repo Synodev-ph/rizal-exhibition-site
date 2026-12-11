@@ -1,0 +1,51 @@
+{
+  "id": "casa-residencia",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 13,
+  "title": {
+    "en": "Casa Residencia"
+  },
+  "images": [
+    {
+      "src": "casa-residencia/exterior.webp",
+      "alt": "Long stilt house with a steep thatched roof and open veranda, the reconstructed Casa Residencia at Talisay"
+    },
+    {
+      "src": "casa-residencia/approach.webp",
+      "alt": "Gravel path leading toward the Casa Residencia beneath tall trees, with the house's thatched roof ahead"
+    },
+    {
+      "src": "casa-residencia/veranda.webp",
+      "alt": "Timber posts and shaded veranda of the Casa Residencia, with the surrounding garden visible behind"
+    }
+  ],
+  "videos": [
+    {
+      "src": "video/casa-residencia-approach.mp4",
+      "srcSmall": "video/casa-residencia-approach-small.mp4",
+      "poster": "casa-residencia/video-approach.jpg",
+      "altText": "Video following the paved path toward the Casa Residencia beneath tall trees"
+    },
+    {
+      "src": "video/casa-residencia-garden.mp4",
+      "srcSmall": "video/casa-residencia-garden-small.mp4",
+      "poster": "casa-residencia/video-garden.jpg",
+      "altText": "Video of the garden in front of the Casa Residencia, with a white monument on the walkway and the long thatched house behind"
+    },
+    {
+      "src": "video/casa-residencia-monument.mp4",
+      "srcSmall": "video/casa-residencia-monument-small.mp4",
+      "poster": "casa-residencia/video-monument.jpg",
+      "altText": "Video of the white monument and walkway outside the reconstructed Casa Residencia"
+    }
+  ],
+  "related": [
+    "casa-cuadrada",
+    "casa-redonda-pequena",
+    "casitas-de-salud",
+    "talisay-water-system"
+  ],
+  "featured": false,
+  "draft": true
+}

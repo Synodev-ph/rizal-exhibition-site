@@ -83,7 +83,7 @@ function inCategory(collection, categoryId) {
   return { ...collection, entries: collection.entries.filter((e) => e.category === categoryId) };
 }
 
-function renderCategoryPanel(id, heading, essays, collection, withEssays, hideHeading = false) {
+function renderCategoryPanel(id, heading, essays, collection, withEssays, hideHeading = false, objectsOnly = false) {
   const essaysCol = withEssays
     ? `<div class="category-panel__essays">
         <h3 class="section-panel__subheading">${esc(t("essays"))}</h3>
@@ -108,7 +108,7 @@ ${collection.entries.map((e) => e.card).join("\n")}
   return renderPanel(
     id,
     heading,
-    `<div class="category-panel__columns${withEssays ? "" : " category-panel__columns--single"}">
+    `<div class="category-panel__columns${withEssays ? "" : objectsOnly ? " category-panel__columns--objects-only" : " category-panel__columns--single"}">
       ${essaysCol}${collectionCol}
     </div>`,
     hideHeading,
@@ -132,18 +132,21 @@ ${tabs.map((tab) => `        <li><a class="section-tabs__link" href="#${tab.id}"
   const introPanel = renderCategoryPanel("section-intro", pick(section.title), introEssays, collection, withEssays);
 
   const categoryPanels = section.categories
-    .map((c) =>
-      renderCategoryPanel(
+    .map((c) => {
+      const categoryEssays = essays.filter((e) => e.category === c.id);
+      return renderCategoryPanel(
         `category-${c.id}`,
         pick(c.label),
-        essays.filter((e) => e.category === c.id),
+        categoryEssays,
         inCategory(collection, c.id),
-        withEssays,
-      )
-    )
+        categoryEssays.length > 0,
+        false,
+        categoryEssays.length === 0,
+      );
+    })
     .join("\n");
 
-  return `<div class="band band--light section-body">
+  return `<div class="band band--light section-body section-body--${esc(section.id)}">
   <div class="container">
     ${tabBar}
 ${introPanel}
@@ -162,7 +165,7 @@ function renderGridView(site, section, essays, cards) {
 ${cards.join("\n")}
     </ul>`
     : "";
-  return `<div class="band band--light section-body">
+  return `<div class="band band--light section-body section-body--${esc(section.id)}">
   <div class="container">
     ${essayBlock}${collectionBlock}
   </div>
@@ -171,7 +174,7 @@ ${cards.join("\n")}
 
 function renderUpcomingView(site, section, essays) {
   const editorial = essays.length
-    ? `<div class="band band--light section-body">
+    ? `<div class="band band--light section-body section-body--${esc(section.id)}">
   <div class="container">
     <h2 class="section-grid__heading">${esc(t("essays"))}</h2>
     ${renderEssayList(essays)}

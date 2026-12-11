@@ -1,0 +1,22 @@
+{
+  "id": "rosary",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 27,
+  "title": {
+    "en": "Rosary"
+  },
+  "images": [
+    {
+      "src": "rosary/front.webp",
+      "alt": "Rosary of dark round beads with a silver crucifix and connecting chain, laid on white tissue"
+    }
+  ],
+  "related": [
+    "mi-ultimo-adios",
+    "estampita",
+    "ancora-de-salvacion"
+  ],
+  "featured": false,
+  "draft": true
+}

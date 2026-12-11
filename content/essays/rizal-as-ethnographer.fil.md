@@ -1,5 +1,5 @@
 ---
-title: Si Rizal bilang Etnograpo (Sanaysay)
+title: Si Rizal bilang Etnograpo
 summary: Noong 1888, ipinadala ni Rizal ang 21 bagay na etnograpiko mula London patungong Berlin — isang materyal na pangangatwiran para sa kahusayan, sining, at yamang kultural ng Pilipinas, na inihain sa umuusbong na agham ng antropolohiya sa Europa.
 ---
 

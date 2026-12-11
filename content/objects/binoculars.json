@@ -1,0 +1,20 @@
+{
+  "id": "binoculars",
+  "section": "hero",
+  "category": "early-life",
+  "order": 1,
+  "title": {
+    "en": "Binoculars"
+  },
+  "images": [
+    {
+      "src": "binoculars/front.webp",
+      "alt": "Pair of binoculars with brass barrels, dark leather grips, and a black strap, resting on a dark display surface"
+    }
+  ],
+  "related": [
+    "escritorio"
+  ],
+  "featured": false,
+  "draft": true
+}

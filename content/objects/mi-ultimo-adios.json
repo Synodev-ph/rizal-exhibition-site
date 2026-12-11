@@ -1,0 +1,27 @@
+{
+  "id": "mi-ultimo-adios",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 23,
+  "title": {
+    "en": "Mi Último Adiós"
+  },
+  "images": [
+    {
+      "src": "mi-ultimo-adios/page-1.webp",
+      "alt": "First page of the handwritten manuscript of Mi Último Adiós, in Rizal's compact script",
+      "deepZoom": true
+    },
+    {
+      "src": "mi-ultimo-adios/page-2.webp",
+      "alt": "Second page of the Mi Último Adiós manuscript with the poem's closing lines"
+    }
+  ],
+  "related": [
+    "portable-stove",
+    "rosary",
+    "estampita"
+  ],
+  "featured": true,
+  "draft": true
+}

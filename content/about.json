@@ -68,9 +68,9 @@
     {
       "name": "Hon. Loren Legarda",
       "role": {
-        "en": "Senator of the Republic of the Philippines and Trustee of the National Museum",
-        "fil": "Senador ng Republika ng Pilipinas at Katiwala ng Pambansang Museo",
-        "de": "Senatorin der Republik der Philippinen und Kuratoriumsmitglied des Nationalmuseums"
+        "en": "Senator of the Republic of the Philippines / Trustee of the National Museum of the Philippines",
+        "fil": "Senador ng Republika ng Pilipinas / Katiwala ng Pambansang Museo ng Pilipinas",
+        "de": "Senatorin der Republik der Philippinen / Kuratoriumsmitglied des Nationalmuseums der Philippinen"
       },
       "poster": {
         "src": "about/messages/loren-legarda.webp",
@@ -81,9 +81,9 @@
     {
       "name": "Jeremy R. Barns",
       "role": {
-        "en": "National Museum of the Philippines",
-        "fil": "Pambansang Museo ng Pilipinas",
-        "de": "Nationalmuseum der Philippinen"
+        "en": "Director-General of the National Museum of the Philippines",
+        "fil": "Direktor-Heneral ng Pambansang Museo ng Pilipinas",
+        "de": "Generaldirektor des Nationalmuseums der Philippinen"
       },
       "poster": {
         "src": "about/messages/jeremy-barns.webp",
@@ -92,11 +92,24 @@
       "video": "video/barns.mp4"
     },
     {
+      "name": "H.E. Irene Susan Natividad",
+      "role": {
+        "en": "Former Ambassador, Embassy of the Republic of the Philippines, Berlin, Germany",
+        "fil": "Dating Ambassador, Embahada ng Republika ng Pilipinas, Berlin, Alemanya",
+        "de": "Ehemalige Botschafterin, Botschaft der Republik der Philippinen, Berlin, Deutschland"
+      },
+      "poster": {
+        "src": "about/messages/irene-natividad.webp",
+        "alt": "H.E. Irene Susan Natividad, from her video message for the exhibition"
+      },
+      "video": "video/natividad.mp4"
+    },
+    {
       "name": "Gerardo P. Abiog",
       "role": {
-        "en": "Embassy of the Republic of the Philippines, Berlin, Germany",
-        "fil": "Embahada ng Republika ng Pilipinas, Berlin, Alemanya",
-        "de": "Botschaft der Republik der Philippinen, Berlin, Deutschland"
+        "en": "Chargé d’Affaires of the Embassy of the Republic of the Philippines, Berlin, Germany",
+        "fil": "Chargé d’Affaires ng Embahada ng Republika ng Pilipinas, Berlin, Alemanya",
+        "de": "Geschäftsträger der Botschaft der Republik der Philippinen, Berlin, Deutschland"
       },
       "poster": {
         "src": "about/messages/gerardo-abiog.webp",
@@ -107,9 +120,9 @@
     {
       "name": "Carminda Arevalo",
       "role": {
-        "en": "National Historical Commission of the Philippines",
-        "fil": "Pambansang Komisyong Pangkasaysayan ng Pilipinas",
-        "de": "Nationale Historische Kommission der Philippinen"
+        "en": "Executive Director of the National Historical Commission of the Philippines",
+        "fil": "Tagapagpaganap na Direktor ng Pambansang Komisyong Pangkasaysayan ng Pilipinas",
+        "de": "Exekutivdirektorin der Nationalen Historischen Kommission der Philippinen"
       },
       "poster": {
         "src": "about/messages/carminda-arevalo.webp",
@@ -120,9 +133,9 @@
     {
       "name": "Arvin Manuel D. Villalon",
       "role": {
-        "en": "National Museum of the Philippines",
-        "fil": "Pambansang Museo ng Pilipinas",
-        "de": "Nationalmuseum der Philippinen"
+        "en": "Deputy Director General for Museums of the National Museum of the Philippines",
+        "fil": "Pangalawang Direktor-Heneral para sa mga Museo ng Pambansang Museo ng Pilipinas",
+        "de": "Stellvertretender Generaldirektor für Museen des Nationalmuseums der Philippinen"
       },
       "poster": {
         "src": "about/messages/arvin-manuel-villalon.webp",
@@ -146,9 +159,9 @@
     {
       "name": "Jorell Legaspi",
       "role": {
-        "en": "Ayala Foundation, Inc. / Former NMP Deputy Director-General for Museums",
-        "fil": "Ayala Foundation, Inc. / Dating Pangalawang Direktor-Heneral para sa mga Museo ng NMP",
-        "de": "Ayala Foundation, Inc. / Ehemaliger Stellvertretender Generaldirektor für Museen des NMP"
+        "en": "Senior Director, Arts and Culture of the Ayala Foundation, Inc. / Former Deputy Director General for Museums of the National Museum of the Philippines",
+        "fil": "Senior Director, Arts and Culture ng Ayala Foundation, Inc. / Dating Pangalawang Direktor-Heneral para sa mga Museo ng Pambansang Museo ng Pilipinas",
+        "de": "Senior Director, Arts and Culture der Ayala Foundation, Inc. / Ehemaliger Stellvertretender Generaldirektor für Museen des Nationalmuseums der Philippinen"
       },
       "poster": {
         "src": "about/messages/jorell-legaspi.webp",
@@ -157,28 +170,28 @@
       "video": "video/jml.mp4"
     },
     {
-      "name": "Maria Cristina Juan",
+      "name": "Dr. Maria Cristina Martinez-Juan",
       "role": {
-        "en": "Co-curator",
-        "fil": "Katuwang na Kurador",
-        "de": "Ko-Kuratorin"
+        "en": "Research Fellow in Philippine Studies at the School of Oriental and African Studies, University of London",
+        "fil": "Research Fellow sa Philippine Studies sa School of Oriental and African Studies, University of London",
+        "de": "Research Fellow für Philippinische Studien an der School of Oriental and African Studies, University of London"
       },
       "poster": {
         "src": "about/messages/maria-cristina-juan.webp",
-        "alt": "Maria Cristina Juan, from her video message for the exhibition"
+        "alt": "Dr. Maria Cristina Martinez-Juan, from her video message for the exhibition"
       },
       "video": "video/juan.mp4"
     },
     {
-      "name": "Marrianne Ubalde",
+      "name": "Dr. Marrianne F. Ubalde-Baclor",
       "role": {
-        "en": "National Museum of the Philippines",
-        "fil": "Pambansang Museo ng Pilipinas",
-        "de": "Nationalmuseum der Philippinen"
+        "en": "Director II of the National Museum of Anthropology",
+        "fil": "Direktor II ng Pambansang Museo ng Antropolohiya",
+        "de": "Direktorin II des Nationalmuseums für Anthropologie"
       },
       "poster": {
         "src": "about/messages/marrianne-ubalde.webp",
-        "alt": "Marrianne Ubalde, from her video message for the exhibition"
+        "alt": "Dr. Marrianne F. Ubalde-Baclor, from her video message for the exhibition"
       },
       "video": "video/ianne.mp4"
     }

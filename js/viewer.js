@@ -61,6 +61,7 @@ let dialog;
 let osd;
 let osdEl;
 let modelEl;
+let videoEl;
 let modelViewer;
 let zoombarEl;
 let stripEl;
@@ -81,6 +82,7 @@ function buildDialog() {
     <div class="viewer__stage">
       <div class="viewer__osd"></div>
       <div class="viewer__model" hidden></div>
+      <div class="viewer__video" hidden></div>
       <div class="viewer__zoombar">
         <button class="viewer__btn" type="button" data-act="zoom-in">${ICON.zoomIn}<span class="visually-hidden">Zoom in</span></button>
         <button class="viewer__btn" type="button" data-act="zoom-out">${ICON.zoomOut}<span class="visually-hidden">Zoom out</span></button>
@@ -97,6 +99,7 @@ function buildDialog() {
 
   osdEl = dialog.querySelector(".viewer__osd");
   modelEl = dialog.querySelector(".viewer__model");
+  videoEl = dialog.querySelector(".viewer__video");
   zoombarEl = dialog.querySelector(".viewer__zoombar");
   stripEl = dialog.querySelector(".viewer__strip");
   creditEl = dialog.querySelector(".viewer__credit");
@@ -159,12 +162,17 @@ async function ensureOSD() {
 
 function renderStrip() {
   stripEl.innerHTML = images
-    .map(
-      (img, i) =>
-        `<li><button class="viewer__thumb${img.model ? " viewer__thumb--model" : ""}" type="button" data-idx="${i}"${
-          i === index ? ' aria-current="true"' : ""
-        }>${img.model ? '<span class="viewer__thumb-badge" aria-hidden="true">3D</span>' : ""}<img src="${img.thumb}" alt="${escapeHtml(img.alt)}" loading="lazy"></button></li>`,
-    )
+    .map((img, i) => {
+      const kind = img.model ? "model" : img.video ? "video" : "";
+      const badge = img.model
+        ? '<span class="viewer__thumb-badge" aria-hidden="true">3D</span>'
+        : img.video
+          ? '<span class="viewer__thumb-badge" aria-hidden="true">\u25B6</span>'
+          : "";
+      return `<li><button class="viewer__thumb${kind ? ` viewer__thumb--${kind}` : ""}" type="button" data-idx="${i}"${
+        i === index ? ' aria-current="true"' : ""
+      }>${badge}<img src="${img.thumb}" alt="${escapeHtml(img.alt)}" loading="lazy"></button></li>`;
+    })
     .join("");
   const many = images.length > 1;
   stripEl.hidden = !many;
@@ -227,12 +235,54 @@ function showModel(img) {
     });
 }
 
+function hideVideo() {
+  if (!videoEl || videoEl.hidden) return;
+  const v = videoEl.querySelector("video");
+  if (v) {
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
+  }
+  videoEl.hidden = true;
+}
+
+function showVideo(img) {
+  osdEl.hidden = true;
+  zoombarEl.hidden = true;
+  modelEl.hidden = true;
+  videoEl.hidden = false;
+  dialog.classList.remove("is-loading");
+
+  let v = videoEl.querySelector("video");
+  if (!v) {
+    v = document.createElement("video");
+    v.className = "viewer__video-el";
+    v.setAttribute("controls", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("preload", "metadata");
+    videoEl.append(v);
+  }
+
+  // Same display heuristic as the inline pick: only fetch the large rung on big screens.
+  const physical = window.screen.width * (window.devicePixelRatio || 1);
+  const src = img.videoSmall && physical < 1920 ? img.videoSmall : img.video;
+  if (v.getAttribute("src") !== src) {
+    v.setAttribute("src", src);
+    v.load();
+  }
+  if (img.full) v.setAttribute("poster", img.full);
+}
+
 function setImage(i, opts = { push: false }) {
   index = ((i % images.length) + images.length) % images.length;
   const img = images[index];
   if (img.model) {
+    hideVideo();
     showModel(img);
+  } else if (img.video) {
+    showVideo(img);
   } else {
+    hideVideo();
     modelEl.hidden = true;
     zoombarEl.hidden = false;
     osdEl.hidden = false;

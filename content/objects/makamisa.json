@@ -1,0 +1,22 @@
+{
+  "id": "makamisa",
+  "section": "hero",
+  "category": "formation-of-a-hero",
+  "order": 6,
+  "title": {
+    "en": "Makamisa"
+  },
+  "images": [
+    {
+      "src": "makamisa/manuscript.webp",
+      "alt": "Handwritten page from Rizal's Makamisa manuscript in Tagalog, with corrections written between the lines",
+      "deepZoom": true
+    }
+  ],
+  "related": [
+    "noli-me-tangere",
+    "el-filibusterismo"
+  ],
+  "featured": false,
+  "draft": true
+}

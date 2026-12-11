@@ -1,0 +1,25 @@
+{
+  "id": "loteria-nacional-filipina",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 22,
+  "title": {
+    "en": "Loteria Nacional Filipina"
+  },
+  "images": [
+    {
+      "src": "loteria-nacional-filipina/tickets.webp",
+      "alt": "Sheet of Loteria Nacional Filipina tickets printed with serial numbers, prize tables, and decorative borders"
+    },
+    {
+      "src": "loteria-nacional-filipina/ticket-detail.webp",
+      "alt": "Close view of a Loteria Nacional Filipina ticket showing its number, draw details, and printed border"
+    }
+  ],
+  "related": [
+    "deed-of-sale-dapitan",
+    "deed-of-sale-linao"
+  ],
+  "featured": false,
+  "draft": true
+}

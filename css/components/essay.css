@@ -36,8 +36,14 @@
   color: var(--black-cow);
 }
 
-.essay__body > p {
+.essay__body {
+  display: flow-root;
+}
+
+.essay__body p {
   font-size: var(--step-0);
+  /* Keep a floated figure's trailing lines from ending in a lone word. */
+  text-wrap: pretty;
 }
 
 .essay__body > h2 {

@@ -1,0 +1,27 @@
+{
+  "id": "deed-of-sale-dapitan",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 16,
+  "title": {
+    "en": "Deed of Sale of Land in Favor of Rizal in Dapitan"
+  },
+  "images": [
+    {
+      "src": "deed-of-sale-dapitan/page-1.webp",
+      "alt": "First page of the Spanish-language deed of sale for land in Dapitan, written in a notarial hand",
+      "deepZoom": true
+    },
+    {
+      "src": "deed-of-sale-dapitan/page-3.webp",
+      "alt": "Closing page of the Dapitan deed of sale with signatures, seals, and the notary's attestation"
+    }
+  ],
+  "related": [
+    "casa-residencia",
+    "loteria-nacional-filipina",
+    "deed-of-sale-linao"
+  ],
+  "featured": false,
+  "draft": true
+}

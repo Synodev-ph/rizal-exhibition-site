@@ -1,0 +1,21 @@
+{
+  "id": "flambrera",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 20,
+  "title": {
+    "en": "Flambrera"
+  },
+  "images": [
+    {
+      "src": "flambrera/front.webp",
+      "alt": "Blue-enamel flambrera with a fitted lid, side handles, and a woven band around its lower body"
+    }
+  ],
+  "related": [
+    "table",
+    "portable-stove"
+  ],
+  "featured": false,
+  "draft": true
+}

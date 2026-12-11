@@ -37,6 +37,24 @@ export function modelUrl(site, src) {
   return site.basePath + "media/models/" + src;
 }
 
+export function videoUrl(site, src) {
+  // src already carries its "video/" prefix, e.g. "video/casa-cuadrada-exterior.mp4".
+  return site.basePath + src;
+}
+
+export function viewerVideo(site, video) {
+  const item = viewerImage(site, {
+    src: video.poster,
+    alt: video.altText,
+    credit: video.credit,
+  });
+  return {
+    ...item,
+    video: videoUrl(site, video.src),
+    videoSmall: video.srcSmall ? videoUrl(site, video.srcSmall) : null,
+  };
+}
+
 export function viewerModel(site, model) {
   const item = viewerImage(site, {
     src: model.poster,

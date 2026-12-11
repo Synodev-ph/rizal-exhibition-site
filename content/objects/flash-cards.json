@@ -1,0 +1,29 @@
+{
+  "id": "flash-cards",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 21,
+  "title": {
+    "en": "Flash Cards"
+  },
+  "images": [
+    {
+      "src": "flash-cards/card-1.webp",
+      "alt": "Small handwritten teaching card laid on tissue beside a blue and white calibration target"
+    },
+    {
+      "src": "flash-cards/card-2.webp",
+      "alt": "Rectangular flash card with lines of handwriting, photographed beside a colour calibration target"
+    },
+    {
+      "src": "flash-cards/card-3.webp",
+      "alt": "Another handwritten flash card from the teaching set, with a calibration target at the top of the frame"
+    }
+  ],
+  "related": [
+    "relief-map-of-mindanao",
+    "writing-board-and-easel"
+  ],
+  "featured": false,
+  "draft": true
+}

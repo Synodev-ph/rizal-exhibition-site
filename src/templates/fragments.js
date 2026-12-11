@@ -43,38 +43,67 @@ export function renderVtStyle(names) {
 // Input is HTML-escaped first; only the markup added here reaches the page.
 
 function inlineMd(escaped) {
+  // A backslash-escaped asterisk must survive emphasis parsing as a literal "*".
+  const literalStar = "\uE000";
   return escaped
+    .replace(/\\\*/g, literalStar)
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="external">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*(?!\s)([^*]+?)\*/g, "$1<em>$2</em>");
+    .replace(/(^|[^*])\*(?!\s)([^*]+?)\*/g, "$1<em>$2</em>")
+    .replaceAll(literalStar, "*");
 }
 
-function renderProseFigure(site, alt, src, caption) {
+const PROSE_FLOAT_SIDES = { "float-left": "left", "float-right": "right" };
+const FIGURE_BLOCK =
+  /^!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)(?:\{([^}]*)\})?$/;
+
+function proseFloatSide(flags) {
+  const flag = flags?.split(/\s+/).find((f) => PROSE_FLOAT_SIDES[f]);
+  return flag ? PROSE_FLOAT_SIDES[flag] : null;
+}
+
+function renderProseFigure(site, alt, src, caption, flags) {
+  const floatSide = proseFloatSide(flags);
   const img = renderImage({
     site,
     image: { src, alt },
     className: "prose-figure__img",
-    sizes: "(min-width: 60rem) 55rem, 100vw",
+    sizes: floatSide
+      ? "(min-width: 42rem) 34vw, 100vw"
+      : "(min-width: 60rem) 55rem, 100vw",
   });
   const cap = caption
     ? `\n  <figcaption class="prose-figure__caption">${inlineMd(esc(caption))}</figcaption>`
     : "";
-  return `<figure class="prose-figure">${img}${cap}\n</figure>`;
+  const floatClass = floatSide ? ` prose-figure--${floatSide}` : "";
+  return `<figure class="prose-figure${floatClass}">${img}${cap}\n</figure>`;
+}
+
+function renderParagraph(block) {
+  return `<p>${inlineMd(esc(block.replace(/\s*\r?\n\s*/g, " ")))}</p>`;
 }
 
 export function renderMarkdown(raw, { site } = {}) {
-  return raw
+  const blocks = raw
     .split(/\r?\n\r?\n+/)
     .map((block) => block.trim())
-    .filter(Boolean)
-    .map((block) => {
-      const heading = block.match(/^##\s+(.+)$/);
-      if (heading) return `<h2>${inlineMd(esc(heading[1].trim()))}</h2>`;
-      const figure = site && block.match(/^!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)$/);
-      if (figure) return renderProseFigure(site, figure[1], figure[2], figure[3]);
-      return `<p>${inlineMd(esc(block.replace(/\s*\r?\n\s*/g, " ")))}</p>`;
-    })
-    .join("\n");
+    .filter(Boolean);
+  const out = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    const heading = block.match(/^##\s+(.+)$/);
+    if (heading) {
+      out.push(`<h2>${inlineMd(esc(heading[1].trim()))}</h2>`);
+      continue;
+    }
+    const figure = site && block.match(FIGURE_BLOCK);
+    if (figure) {
+      out.push(renderProseFigure(site, figure[1], figure[2], figure[3], figure[4]));
+      continue;
+    }
+    out.push(renderParagraph(block));
+  }
+  return out.join("\n");
 }
 
 export function renderBreadcrumb({ site, section, leaf, leafLang }) {
@@ -172,7 +201,7 @@ export function personCard(site, person) {
   const media = renderImage({
     site,
     image: person.portrait,
-    className: "collection-card__img",
+    className: "collection-card__img collection-card__img--fill",
     sizes: "(min-width: 36rem) 16rem, (min-width: 24.5rem) calc((100vw - 4.5rem) / 2), calc(100vw - 3rem)",
     dataVt: vtName("person", person.id),
   });

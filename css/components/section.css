@@ -114,6 +114,10 @@
     justify-content: center;
   }
 
+  .category-panel__columns--objects-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .category-panel__columns--single .section-panel__subheading {
     text-align: center;
   }

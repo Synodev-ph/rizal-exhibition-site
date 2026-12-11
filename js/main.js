@@ -259,6 +259,14 @@ if (gallery) {
   const zoomBtn = gallery.querySelector("[data-viewer-zoom]");
   let current = 0;
 
+  // Gallery videos ship two rungs; pick one up front. preload="none" means nothing
+  // is fetched until playback, so this only decides which URL the play button uses.
+  for (const video of gallery.querySelectorAll("video[data-src-small]")) {
+    const large = video.getAttribute("src");
+    const selected = pickVideoRung(large, video.getAttribute("data-src-small"));
+    if (selected && selected !== large) video.setAttribute("src", selected);
+  }
+
   const setActive = (i) => {
     current = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((slide, n) => (slide.hidden = n !== current));
@@ -266,6 +274,8 @@ if (gallery) {
       if (n === current) thumb.setAttribute("aria-current", "true");
       else thumb.removeAttribute("aria-current");
     });
+    // Video slides use their own native controls; the zoom viewer would overlap them.
+    if (zoomBtn) zoomBtn.hidden = slides[current]?.classList.contains("object-gallery__slide--video");
     if (caption) {
       const credit = slides[current]?.getAttribute("data-credit");
       caption.textContent = credit || "";
@@ -279,6 +289,8 @@ if (gallery) {
       setActive(Number(thumb.getAttribute("data-slide")) || 0);
     });
   }
+
+  setActive(0);
 
   let viewerModule;
   const loadViewer = () => (viewerModule ??= import("./viewer.js"));
@@ -396,7 +408,10 @@ if (gallery) {
   zoomBtn?.addEventListener("click", openViewer);
   const stage = gallery.querySelector(".object-gallery__slides");
   stage?.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest(".object-gallery__slide--model")) {
+    if (
+      event.target instanceof Element &&
+      event.target.closest(".object-gallery__slide--model, .object-gallery__slide--video")
+    ) {
       return;
     }
     openViewer();

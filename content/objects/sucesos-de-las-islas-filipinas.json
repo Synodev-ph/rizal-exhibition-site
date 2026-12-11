@@ -1,0 +1,25 @@
+{
+  "id": "sucesos-de-las-islas-filipinas",
+  "section": "hero",
+  "category": "formation-of-a-hero",
+  "order": 9,
+  "title": {
+    "en": "Sucesos de las Islas Filipinas"
+  },
+  "images": [
+    {
+      "src": "sucesos-de-las-islas-filipinas/front.webp",
+      "alt": "Gloved hands opening a copy of Rizal's annotated edition of Sucesos de las Islas Filipinas"
+    },
+    {
+      "src": "sucesos-de-las-islas-filipinas/title-page.webp",
+      "alt": "Title page of Sucesos de las Islas Filipinas, edited and annotated by José Rizal, Paris, 1890"
+    }
+  ],
+  "related": [
+    "noli-me-tangere",
+    "el-filibusterismo"
+  ],
+  "featured": false,
+  "draft": true
+}

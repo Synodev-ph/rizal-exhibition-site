@@ -106,6 +106,84 @@
   background-image: linear-gradient(var(--exhibit-frame-dark), var(--exhibit-frame-dark));
 }
 
+/* Tritik and Pañuelo: fill the main gallery frame and thumbnails instead of letterboxing the images. */
+.object-gallery[data-object="tritik"] .object-gallery__img,
+.object-gallery[data-object="tritik"] .object-gallery__thumb-img,
+.object-gallery[data-object="panuelo"] .object-gallery__img,
+.object-gallery[data-object="panuelo"] .object-gallery__thumb-img,
+.object-gallery[data-object="patadion"] .object-gallery__slide[data-slide="2"] .object-gallery__img,
+.object-gallery[data-object="patadion"] .object-gallery__thumb[data-slide="2"] .object-gallery__thumb-img {
+  object-fit: cover;
+}
+
+/* Camisa (Husi): fill the thumbnail boxes. */
+.object-gallery[data-object="camisa-husi"] .object-gallery__thumb-img {
+  object-fit: cover;
+}
+
+/* Detail slides/thumbnails for Kalikut, Pang-ani, Lambong, Cinturón, Camisa (Mujer), Baby Sling, Bakus, Unfinished Camisa, Calzón, Barong, Cuerda, Tapis, Cepillo, Sulpakan, and Salakot: fill the frame; keep the original backgrounds. */
+.object-gallery[data-object="kalikut"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="kalikut"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="pang-ani"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="pang-ani"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="lambong"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="lambong"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="cinturon"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="cinturon"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="camisa-mujer"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="camisa-mujer"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="baby-sling"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="baby-sling"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="bakus"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="bakus"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="unfinished-upper-garment"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="unfinished-upper-garment"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="trousers"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="trousers"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="barong"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="barong"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="chicken-stake"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="chicken-stake"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="tapis"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="tapis"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="tooth-cleaner"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="tooth-cleaner"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="sulpakan"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="sulpakan"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="salakot"] .object-gallery__slide[data-slide="1"] .object-gallery__img,
+.object-gallery[data-object="salakot"] .object-gallery__slide[data-slide="2"] .object-gallery__img,
+.object-gallery[data-object="salakot"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img,
+.object-gallery[data-object="salakot"] .object-gallery__thumb[data-slide="2"] .object-gallery__thumb-img {
+  object-fit: cover;
+}
+
+/* Salakot: the hat sits high in the tall side/front source images. */
+.object-gallery[data-object="salakot"] .object-gallery__slide[data-slide="1"] .object-gallery__img {
+  object-position: center 32%;
+}
+
+.object-gallery[data-object="salakot"] .object-gallery__slide[data-slide="2"] .object-gallery__img {
+  object-position: center 31%;
+}
+
+.object-gallery[data-object="salakot"] .object-gallery__thumb[data-slide="1"] .object-gallery__thumb-img {
+  object-position: center 23%;
+}
+
+.object-gallery[data-object="salakot"] .object-gallery__thumb[data-slide="2"] .object-gallery__thumb-img {
+  object-position: center 22%;
+}
+
+/* Nudge the worn Bakus framing down so the sash sits centred. */
+.object-gallery[data-object="bakus"] .object-gallery__slide[data-slide="1"] .object-gallery__img {
+  object-position: center 45%;
+}
+
+/* Keep the full Calzón back view in the 4:3 crop; the object sits in the upper part of the source. */
+.object-gallery[data-object="trousers"] .object-gallery__slide[data-slide="1"] .object-gallery__img {
+  object-position: center 20%;
+}
+
 .object-gallery__credit {
   margin: 0;
   padding: var(--space-xs) var(--space-s);
@@ -137,6 +215,19 @@
   object-fit: contain;
   background: var(--exhibit-frame);
   background-image: linear-gradient(var(--exhibit-frame-dark), var(--exhibit-frame-dark));
+}
+
+/* Video slides: same 4:3 stage as images, with native controls. */
+.object-gallery__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #000;
+}
+
+.object-gallery__slide--video {
+  cursor: default;
 }
 
 .object-gallery__model {
@@ -329,7 +420,8 @@
 }
 
 .object-gallery__thumb--model,
-.object-gallery__thumb--puzzle {
+.object-gallery__thumb--puzzle,
+.object-gallery__thumb--video {
   position: relative;
 }
 
@@ -543,6 +635,18 @@
   gap: var(--space-l);
 }
 
+/* The Hero collection mixes long book and document titles; hyphenate rather
+   than break mid-word while keeping the shared four-column grid. */
+.section-body--hero .collection-card__native {
+  hyphens: auto;
+}
+
+/* Hero object photography fills the card frame instead of letterboxing. */
+.section-body--hero .collection-card__img {
+  object-fit: cover;
+  background-image: none;
+}
+
 @media (min-width: 30rem) {
   .collection .collection-grid {
     grid-template-columns: repeat(auto-fill, 12.7rem);
@@ -598,6 +702,22 @@
     var(--card-backdrop, var(--exhibit-frame-dark))
   );
   transition: transform var(--duration-slow) var(--ease);
+}
+
+/* Portrait cards fill the frame; the letterboxed studio backdrop is for object photography. */
+.collection-card__img--fill {
+  object-fit: cover;
+  background-image: none;
+}
+
+/* Baby sling is cropped tight to the object on the right; keep its letterbox on the shared frame colour. */
+.collection-card__img[data-vt="obj-baby-sling"] {
+  --card-backdrop: var(--exhibit-frame-dark);
+}
+
+/* Salakot's card image has an edge-touching stand; keep its letterbox on the shared frame colour. */
+.collection-card__img[data-vt="obj-salakot"] {
+  --card-backdrop: var(--exhibit-frame-dark);
 }
 
 .collection-card__link:hover .collection-card__img {

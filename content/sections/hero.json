@@ -15,11 +15,19 @@
     "src": "sections/hero.webp",
     "alt": "Bronze statues in a park depicting José Rizal amid figures from Philippine history"
   },
-  "categories": [],
-  "collectionNote": {
-    "en": "Coming soon on December 30, 2026",
-    "fil": "Malapit na sa Disyembre 30, 2026",
-    "de": "Demnächst, am 30. Dezember 2026"
-  },
+  "categories": [
+    {
+      "id": "early-life",
+      "label": { "en": "Early Life" }
+    },
+    {
+      "id": "formation-of-a-hero",
+      "label": { "en": "Formation of a Hero" }
+    },
+    {
+      "id": "exile-and-martyrdom",
+      "label": { "en": "Exile and Martyrdom" }
+    }
+  ],
   "status": "live"
 }

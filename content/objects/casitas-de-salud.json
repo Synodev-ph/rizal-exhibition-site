@@ -1,0 +1,30 @@
+{
+  "id": "casitas-de-salud",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 14,
+  "title": {
+    "en": "Casitas de Salud"
+  },
+  "images": [
+    {
+      "src": "casitas-de-salud/exterior.webp",
+      "alt": "Cluster of small stilt huts with thatched roofs set among trees at Rizal's Dapitan estate"
+    }
+  ],
+  "videos": [
+    {
+      "src": "video/casitas-de-salud-exterior.mp4",
+      "srcSmall": "video/casitas-de-salud-exterior-small.mp4",
+      "poster": "casitas-de-salud/video-exterior.jpg",
+      "altText": "Video of the cluster of small casitas de salud huts with thatched roofs among trees at Rizal's Dapitan estate"
+    }
+  ],
+  "related": [
+    "casa-residencia",
+    "ophthalmic-tools",
+    "talisay-water-system"
+  ],
+  "featured": false,
+  "draft": true
+}

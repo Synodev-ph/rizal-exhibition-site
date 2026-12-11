@@ -1,0 +1,30 @@
+{
+  "id": "casa-redonda-pequena",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 12,
+  "title": {
+    "en": "Casa Redonda Pequeña"
+  },
+  "images": [
+    {
+      "src": "casa-redonda-pequena/exterior.webp",
+      "alt": "Small round stilt house with a conical thatched roof standing among tall trees in Dapitan"
+    }
+  ],
+  "videos": [
+    {
+      "src": "video/casa-redonda-pequena-exterior.mp4",
+      "srcSmall": "video/casa-redonda-pequena-exterior-small.mp4",
+      "poster": "casa-redonda-pequena/video-exterior.jpg",
+      "altText": "Video of the reconstructed Casa Redonda Pequena, a small round stilt house with a conical thatched roof among tall trees in Dapitan"
+    }
+  ],
+  "related": [
+    "casa-cuadrada",
+    "casa-residencia",
+    "casitas-de-salud"
+  ],
+  "featured": false,
+  "draft": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "noli-me-tangere-signed-karl-ullmer",
+  "section": "hero",
+  "category": "formation-of-a-hero",
+  "order": 8,
+  "title": {
+    "en": "Noli Me Tangere, Inscribed to Karl Ullmer"
+  },
+  "images": [
+    {
+      "src": "noli-me-tangere-signed-karl-ullmer/cover.webp",
+      "alt": "First-edition cover of Noli Me Tangere with Rizal's handwritten dedication to Karl Ullmer across the upper portion",
+      "deepZoom": true
+    },
+    {
+      "src": "noli-me-tangere-signed-karl-ullmer/title-page.webp",
+      "alt": "Title page of the Karl Ullmer copy of Noli Me Tangere, with Rizal's inscription on the facing page"
+    }
+  ],
+  "related": [
+    "noli-me-tangere",
+    "el-filibusterismo-signed-by-rizal"
+  ],
+  "featured": false,
+  "draft": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "relief-map-of-mindanao",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 26,
+  "title": {
+    "en": "Relief Map of Mindanao"
+  },
+  "images": [
+    {
+      "src": "relief-map-of-mindanao/aerial.webp",
+      "alt": "Aerial view of the relief map of Mindanao, its painted contours, rivers, and place names laid out in a courtyard"
+    }
+  ],
+  "videos": [
+    {
+      "src": "video/relief-map-of-mindanao-aerial.mp4",
+      "srcSmall": "video/relief-map-of-mindanao-aerial-small.mp4",
+      "poster": "relief-map-of-mindanao/video-aerial.jpg",
+      "altText": "Aerial video of the relief map of Mindanao, showing its painted contours, rivers, and place names laid out in a courtyard"
+    }
+  ],
+  "related": [
+    "writing-board-and-easel",
+    "flash-cards"
+  ],
+  "featured": true,
+  "draft": true
+}

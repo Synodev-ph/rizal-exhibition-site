@@ -1,0 +1,27 @@
+{
+  "id": "deed-of-sale-linao",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 17,
+  "title": {
+    "en": "Deed of Sale of Land in Linao by Don Cosme Borromeo to Rizal"
+  },
+  "images": [
+    {
+      "src": "deed-of-sale-linao/page-1.webp",
+      "alt": "First page of the deed of sale transferring land in Linao from Don Cosme Borromeo to José Rizal",
+      "deepZoom": true
+    },
+    {
+      "src": "deed-of-sale-linao/page-5.webp",
+      "alt": "Closing page of the Linao deed with signatures and a hand-drawn sketch of the land parcel"
+    }
+  ],
+  "related": [
+    "deed-of-sale-dapitan",
+    "deed-of-sale-carreon",
+    "casa-residencia"
+  ],
+  "featured": false,
+  "draft": true
+}

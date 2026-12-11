@@ -1,0 +1,22 @@
+{
+  "id": "el-filibusterismo-signed-by-rizal",
+  "section": "hero",
+  "category": "formation-of-a-hero",
+  "order": 5,
+  "title": {
+    "en": "El Filibusterismo, Inscribed to José M. Basa"
+  },
+  "images": [
+    {
+      "src": "el-filibusterismo-signed-by-rizal/inscription.webp",
+      "alt": "Opening pages of a first edition of El Filibusterismo with Rizal's dedication to José María Basa and a portrait frontispiece",
+      "deepZoom": true
+    }
+  ],
+  "related": [
+    "el-filibusterismo",
+    "noli-me-tangere-signed-karl-ullmer"
+  ],
+  "featured": false,
+  "draft": true
+}

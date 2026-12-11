@@ -25,4 +25,6 @@ Rizals letzte Tage verbrachte er vor seiner Hinrichtung in einer Zelle in Fort S
 
 ## Rizaliana-Sammlung der Nationalbibliothek
 
-Über diese Gedenkstätten hinaus bewahrt die Nationalbibliothek der Philippinen Rizals geistiges Erbe in ihrer Rizaliana-Sammlung. Zu ihren Schätzen zählen die Originalmanuskripte von Noli Me Tangere, El Filibusterismo und seines Abschiedsgedichts Mi Último Adiós, die allesamt zu Nationalen Kulturschätzen erklärt wurden. Das Leben und das Martyrium José Rizals inspirieren bis heute neue Generationen. Durch diese Gedenkstätten und Sammlungen sorgen die NHCP und ihre Partnerinstitutionen dafür, dass seine Ideale von Vaterlandsliebe, Bildung und sittlichem Mut in den Herzen der Filipinos lebendig bleiben.
+Über diese Gedenkstätten hinaus bewahrt die Nationalbibliothek der Philippinen Rizals geistiges Erbe in ihrer Rizaliana-Sammlung. Zu ihren Schätzen zählen die Originalmanuskripte von Noli Me Tangere, El Filibusterismo und seines Abschiedsgedichts Mi Último Adiós, die allesamt zu Nationalen Kulturschätzen erklärt wurden.
+
+Das Leben und das Martyrium José Rizals inspirieren bis heute neue Generationen. Durch diese Gedenkstätten und Sammlungen sorgen die NHCP und ihre Partnerinstitutionen dafür, dass seine Ideale von Vaterlandsliebe, Bildung und sittlichem Mut in den Herzen der Filipinos lebendig bleiben.

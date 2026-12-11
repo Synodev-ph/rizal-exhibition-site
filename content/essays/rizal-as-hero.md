@@ -32,4 +32,6 @@ Rizal's final days were spent in a cell at Fort Santiago, Manila, before his exe
 
 ## Rizaliana Collection at the National Library
 
-Beyond these shrines, the National Library of the Philippines safeguards Rizal's intellectual legacy through its Rizaliana Collection. Among its treasures are the original manuscripts of Noli Me Tangere, El Filibusterismo, and his farewell poem Mi Último Adiós, all of which have been declared National Cultural Treasures. José Rizal's life and martyrdom continue to inspire generations. Through these shrines and collections, the NHCP and partner institutions ensure that his ideals of patriotism, education, and moral courage remain alive in the hearts of Filipinos.
+Beyond these shrines, the National Library of the Philippines safeguards Rizal's intellectual legacy through its Rizaliana Collection. Among its treasures are the original manuscripts of Noli Me Tangere, El Filibusterismo, and his farewell poem Mi Último Adiós, all of which have been declared National Cultural Treasures.
+
+José Rizal's life and martyrdom continue to inspire generations. Through these shrines and collections, the NHCP and partner institutions ensure that his ideals of patriotism, education, and moral courage remain alive in the hearts of Filipinos.

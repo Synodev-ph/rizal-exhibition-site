@@ -1,0 +1,26 @@
+{
+  "id": "estampita",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 19,
+  "title": {
+    "en": "Estampita"
+  },
+  "images": [
+    {
+      "src": "estampita/front.webp",
+      "alt": "Small devotional card with a gilt floral border framing an oval image of the Virgin Mary",
+      "deepZoom": true
+    },
+    {
+      "src": "estampita/back.webp",
+      "alt": "Reverse of the estampita with a handwritten prayer, displayed beside its ornate front"
+    }
+  ],
+  "related": [
+    "ancora-de-salvacion",
+    "rosary"
+  ],
+  "featured": false,
+  "draft": true
+}

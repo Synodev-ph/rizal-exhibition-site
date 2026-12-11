@@ -1,0 +1,21 @@
+{
+  "id": "clock",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 15,
+  "title": {
+    "en": "Clock"
+  },
+  "images": [
+    {
+      "src": "clock/front.webp",
+      "alt": "Octagonal wooden wall clock with a white dial, black Roman numerals, and a shaped case"
+    }
+  ],
+  "related": [
+    "table",
+    "writing-board-and-easel"
+  ],
+  "featured": false,
+  "draft": true
+}

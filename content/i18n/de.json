@@ -46,6 +46,8 @@
   "scrollToZoom": "Zum Zoomen scrollen",
   "zoomInto": "{name} vergrößern",
   "model3dLabel": "3D-Modell",
+  "videoBadge": "Video",
+  "videoLabel": "Video",
   "relatedObjects": "Verwandte Objekte",
   "relatedPeople": "Verwandte Personen",
   "browseObjects": "Objekte in diesem Bereich durchsuchen",

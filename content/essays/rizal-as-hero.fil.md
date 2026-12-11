@@ -25,4 +25,6 @@ Ang mga huling araw ni Rizal ay ginugol sa isang selda sa Fort Santiago, Maynila
 
 ## Koleksiyong Rizaliana sa Pambansang Aklatan
 
-Bukod sa mga dambanang ito, iniingatan ng Pambansang Aklatan ng Pilipinas ang pamanang intelektwal ni Rizal sa pamamagitan ng Koleksiyong Rizaliana nito. Kabilang sa mga yaman nito ang mga orihinal na manuskrito ng Noli Me Tangere, El Filibusterismo, at ng kanyang huling tulang Mi Último Adiós, na pawang idineklarang Pambansang Yamang Kultural. Patuloy na nagbibigay-inspirasyon sa mga salinlahi ang buhay at pagkamartir ni José Rizal. Sa pamamagitan ng mga dambana at koleksiyong ito, tinitiyak ng NHCP at ng mga katuwang na institusyon na mananatiling buhay sa puso ng mga Pilipino ang kanyang mga adhikain ng pagkamakabayan, edukasyon, at moral na tapang.
+Bukod sa mga dambanang ito, iniingatan ng Pambansang Aklatan ng Pilipinas ang pamanang intelektwal ni Rizal sa pamamagitan ng Koleksiyong Rizaliana nito. Kabilang sa mga yaman nito ang mga orihinal na manuskrito ng Noli Me Tangere, El Filibusterismo, at ng kanyang huling tulang Mi Último Adiós, na pawang idineklarang Pambansang Yamang Kultural.
+
+Patuloy na nagbibigay-inspirasyon sa mga salinlahi ang buhay at pagkamartir ni José Rizal. Sa pamamagitan ng mga dambana at koleksiyong ito, tinitiyak ng NHCP at ng mga katuwang na institusyon na mananatiling buhay sa puso ng mga Pilipino ang kanyang mga adhikain ng pagkamakabayan, edukasyon, at moral na tapang.

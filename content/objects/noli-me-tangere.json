@@ -1,0 +1,27 @@
+{
+  "id": "noli-me-tangere",
+  "section": "hero",
+  "category": "formation-of-a-hero",
+  "order": 7,
+  "title": {
+    "en": "Noli Me Tangere"
+  },
+  "images": [
+    {
+      "src": "noli-me-tangere/cover.webp",
+      "alt": "Dark cloth cover of the first edition of Noli Me Tangere with an ornate illustrated title panel and the author's name",
+      "deepZoom": true
+    },
+    {
+      "src": "noli-me-tangere/title-page.webp",
+      "alt": "Title page of Noli Me Tangere, published in Berlin in 1887, with the publisher's imprint at the foot"
+    }
+  ],
+  "related": [
+    "el-filibusterismo",
+    "noli-me-tangere-signed-karl-ullmer",
+    "sucesos-de-las-islas-filipinas"
+  ],
+  "featured": true,
+  "draft": true
+}

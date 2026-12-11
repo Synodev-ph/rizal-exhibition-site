@@ -1,5 +1,5 @@
 ---
-title: Rizal as an Ethnographer (Essay)
+title: Rizal as an Ethnographer
 slug: rizal-as-ethnographer
 section: ethnographer
 summary: In 1888 Rizal mailed 21 ethnographic objects from London to Berlin, a material argument for Philippine skill, artistry, and cultural richness, offered into an emerging European science of anthropology.
@@ -12,7 +12,13 @@ seoDescription: "In 1888 Rizal sent 21 ethnographic objects from London to Berli
 
 In 1888, José Rizal mailed a small but remarkable group of 21 ethnographic objects from London to the Königliches Museum für Völkerkunde, today the Ethnologisches Museum Berlin, during the early months of his second trip to Europe. The box arrived in July, addressed not to museum director Adolf Bastian, but to Fedor Jagor, whose book on the Philippines he had admired since youth and even learned German to read. The donation was a direct outcome of the heady months Rizal spent in Germany in 1886–1887, years marked by exhilarating intellectual encounters and his first sustained exposure to the emerging science of anthropology. During this period, he also recognized the power of material culture as evidence: tangible proof of cultural complexity, technological skill, and historical depth.
 
-Rizal's donation contains two distinct strands of knowledge. Some objects, especially those from the Tagalog region such as the sulpakan (fire piston), his very own salakot, and a lambong, belonged to the world he knew intimately. He approached these with the casual fluency of someone raised within their cultural logic. His inclusion of the lambong, or his tongue-in-cheek joking about the kalikut, shows his instinctive ability to perceive cultural significance in the everyday.
+![Rizal's handwritten letter to Adolf Bastian, London, 3 July 1888, with a colour bar and measuring ruler along the right edge](essays/rizal-as-ethnographer/letter-1.webp){float-left}
+
+Rizal's donation contains two distinct strands of knowledge. Some objects, especially those from the Tagalog region such as the sulpakan (fire piston), his very own salakot, and a lambong, belonged to the world he knew intimately. He approached these with the casual fluency of someone raised within their cultural logic. His inclusion of the lambong, or his tongue-in-cheek joking about the kalikut and the toothless, shows his instinctive ability to perceive cultural significance in the everyday.
+
+Rizal's time in Germany also sharpened his sense of how a representative collection might be assembled, leading him to include objects from South-Central Mindanao to help complete a fuller material portrait of the archipelago. Even before he had conducted any “ethnographic fieldwork” in Mindanao, Rizal already recognized the technical sophistication of their material traditions, selecting pieces that offered a complete assemblage of weaving and patterning techniques from the ‘Lumad’ region, including beautiful examples of ikat (tie-dye technique with geometric patterns), plangi (tie-dye technique) and tritik (an after-weave stitched design through wax covered threads). Only later, during his exile in Dapitan, would Mindanao become a world Rizal knew more directly: learning its languages, forming friendships, and practicing a grounded, relational ethnography that transformed earlier curiosity into lived understanding.
+
+![Rizal's handwritten list headed “Die Kiste enthält”, numbering the 21 objects with small sketches of a kalikut and a pang-ani](essays/rizal-as-ethnographer/letter-2.webp){float-right}
 
 Taken together, the 21 objects reveal a young thinker navigating between intellectual relationships, agency, and expanding intellectual horizons. They are not souvenirs. They stand as a material argument: Rizal's own reading of Philippine skill, artistry, and cultural richness offered alongside German ethnological interpretations already in circulation. In doing so, he sought to add his voice to the conversation, inserting an insider's perspective, twice removed yet still distinctly emic. Through these objects, he positioned himself not only as a respondent but as a source within an emerging dialogue, contributing to the relational networks of exchange that shaped knowledge of the Philippines.
 

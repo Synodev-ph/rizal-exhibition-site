@@ -36,6 +36,8 @@ Craig, Austin. *The Story of Jose Rizal, the Greatest Man of the Brown Race*, Ph
 
 Joaquin, Nick. *Culture and History*. Solar Publishing Corporation, 1988.
 
+Rizal, José. Letter to Ferdinand Blumentritt. 19 June 1887. *The Rizal-Blumentritt Correspondence*, vol. 1, National Historical Institute, 1961, pp. 105–07. *Internet Archive*, archive.org/details/rizalblumentritt0001riza/page/n3/mode/2up.
+
 San Juan, E. Jr. “Sisa’s Vengeance: Rizal and the Mother of All Insurgencies.” *Archīum Ateneo*, archium.ateneo.edu/kk/vol1/iss17/3.
 
 Tiongson, N. Four values in Filipino drama and film. In C. Lumbera and T. Maceda (Eds.). *Rediscovery*. Manila: National Book Store, Inc., (1983): 317-339.

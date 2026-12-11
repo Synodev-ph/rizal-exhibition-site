@@ -1,0 +1,26 @@
+{
+  "id": "table",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 28,
+  "title": {
+    "en": "Table"
+  },
+  "images": [
+    {
+      "src": "table/front.webp",
+      "alt": "Wooden table with a rectangular top and turned legs, displayed in a gallery with a framed portrait above it"
+    },
+    {
+      "src": "table/detail.webp",
+      "alt": "Three-quarter view of the table showing its stretcher base, worn finish, and simple carved details"
+    }
+  ],
+  "related": [
+    "clock",
+    "flambrera",
+    "writing-board-and-easel"
+  ],
+  "featured": false,
+  "draft": true
+}

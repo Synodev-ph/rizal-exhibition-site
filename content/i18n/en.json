@@ -62,6 +62,8 @@
   "scrollToZoom": "Scroll to zoom",
   "zoomInto": "Zoom into {name}",
   "model3dLabel": "3D model",
+  "videoBadge": "Video",
+  "videoLabel": "Video",
   "relatedObjects": "Related objects",
   "relatedPeople": "Related people",
   "browseObjects": "Browse objects in this section",

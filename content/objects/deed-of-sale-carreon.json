@@ -1,0 +1,27 @@
+{
+  "id": "deed-of-sale-carreon",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 18,
+  "title": {
+    "en": "Deed of Sale of Land in Favor of Rizal in Sixto Carreon"
+  },
+  "images": [
+    {
+      "src": "deed-of-sale-carreon/page-1.webp",
+      "alt": "First page of the deed of sale between Sixto Carreón and José Rizal, in a sloping notarial hand",
+      "deepZoom": true
+    },
+    {
+      "src": "deed-of-sale-carreon/page-5.webp",
+      "alt": "Signature page of the Carreón deed of sale, with the parties' marks and the notary's seal"
+    }
+  ],
+  "related": [
+    "deed-of-sale-dapitan",
+    "deed-of-sale-linao",
+    "casa-residencia"
+  ],
+  "featured": false,
+  "draft": true
+}

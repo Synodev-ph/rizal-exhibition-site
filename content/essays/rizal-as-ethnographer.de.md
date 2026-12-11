@@ -1,5 +1,5 @@
 ---
-title: Rizal als Ethnograf (Essay)
+title: Rizal als Ethnograf
 summary: 1888 sandte Rizal 21 ethnografische Objekte von London nach Berlin – ein materielles Argument für philippinisches Können, Kunstfertigkeit und kulturellen Reichtum, eingebracht in eine entstehende europäische Wissenschaft der Anthropologie.
 ---
 

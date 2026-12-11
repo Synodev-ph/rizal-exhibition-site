@@ -1,0 +1,31 @@
+{
+  "id": "casa-cuadrada",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 11,
+  "title": {
+    "en": "Casa Cuadrada"
+  },
+  "images": [
+    {
+      "src": "casa-cuadrada/exterior.webp",
+      "alt": "Square stilt house with a pyramidal thatched roof, reached by a short path through trees at Rizal's Dapitan estate"
+    }
+  ],
+  "videos": [
+    {
+      "src": "video/casa-cuadrada-exterior.mp4",
+      "srcSmall": "video/casa-cuadrada-exterior-small.mp4",
+      "poster": "casa-cuadrada/video-exterior.jpg",
+      "altText": "Video of the reconstructed Casa Cuadrada, a square stilt house with a pyramidal thatched roof standing among trees at Rizal's Dapitan estate"
+    }
+  ],
+  "related": [
+    "casa-redonda-pequena",
+    "casa-residencia",
+    "casitas-de-salud",
+    "talisay-water-system"
+  ],
+  "featured": false,
+  "draft": true
+}

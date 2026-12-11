@@ -1,0 +1,40 @@
+{
+  "id": "talisay-water-system",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 29,
+  "title": {
+    "en": "Talisay Water System"
+  },
+  "images": [
+    {
+      "src": "talisay-water-system/channel.webp",
+      "alt": "Stone-lined water channel running through dense vegetation at Rizal's Talisay estate"
+    },
+    {
+      "src": "talisay-water-system/cascade.webp",
+      "alt": "Water flowing over rocks in the channel of the Dapitan water system, shaded by trees"
+    }
+  ],
+  "videos": [
+    {
+      "src": "video/talisay-water-system-channel.mp4",
+      "srcSmall": "video/talisay-water-system-channel-small.mp4",
+      "poster": "talisay-water-system/video-channel.jpg",
+      "altText": "Video of the stone-lined water channel of the Talisay water system running through dense vegetation"
+    },
+    {
+      "src": "video/talisay-water-system-basin.mp4",
+      "srcSmall": "video/talisay-water-system-basin-small.mp4",
+      "poster": "talisay-water-system/video-basin.jpg",
+      "altText": "Video of the stone-walled water basin at the end of the Talisay water system, shaded by trees"
+    }
+  ],
+  "related": [
+    "casa-residencia",
+    "casa-cuadrada",
+    "casitas-de-salud"
+  ],
+  "featured": false,
+  "draft": true
+}

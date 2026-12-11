@@ -10,7 +10,7 @@ import {
   vtName,
 } from "./fragments.js";
 import { esc, seoTitle, TITLE_MAX } from "./layout.js";
-import { imageUrl, modelUrl, renderImage, viewerImage, viewerModel } from "./media.js";
+import { imageUrl, modelUrl, renderImage, viewerImage, viewerModel, viewerVideo, videoUrl } from "./media.js";
 import { icons } from "../icons.js";
 import { localizeHref, pick, t } from "../i18n.js";
 
@@ -41,10 +41,12 @@ function jsonScript(className, data) {
 
 function renderGallery(site, object, puzzles) {
   const model = object.model3d;
-  const hasModel = Boolean(model);
+  const videos = object.videos ?? [];
 
   const slides = [];
   const thumbItems = [];
+  const credits = [];
+  let cursor = 0;
 
   if (model) {
     const posterImage = { src: model.poster, alt: model.altText };
@@ -58,7 +60,7 @@ function renderGallery(site, object, puzzles) {
       dataVt: vtName("obj", object.id),
     });
     const modelCredit = model.credit ? ` data-credit="${esc(model.credit)}"` : "";
-    slides.push(`<div class="object-gallery__slide object-gallery__slide--model" data-slide="0"${modelCredit}>
+    slides.push(`<div class="object-gallery__slide object-gallery__slide--model" data-slide="${cursor}"${modelCredit}>
         <div class="object-gallery__model" data-model="${esc(modelUrl(site, model.src))}" data-model-poster="${esc(imageUrl(site, model.poster))}" data-model-alt="${esc(model.altText)}">
           ${posterPic}
           <button class="object-gallery__model-launch" type="button">
@@ -82,13 +84,38 @@ function renderGallery(site, object, puzzles) {
       sizes: "5rem",
     });
     thumbItems.push(
-      `<li><a class="object-gallery__thumb object-gallery__thumb--model" href="${esc(imageUrl(site, model.poster))}" aria-current="true" data-slide="0"><span class="object-gallery__thumb-badge" aria-hidden="true">${icons.cube}3D</span>${posterThumb}<span class="visually-hidden">${esc(t("model3dLabel"))}</span></a></li>`,
+      `<li><a class="object-gallery__thumb object-gallery__thumb--model" href="${esc(imageUrl(site, model.poster))}"${cursor === 0 ? ' aria-current="true"' : ""} data-slide="${cursor}"><span class="object-gallery__thumb-badge" aria-hidden="true">${icons.cube}3D</span>${posterThumb}<span class="visually-hidden">${esc(t("model3dLabel"))}</span></a></li>`,
     );
+    credits.push(model.credit ?? null);
+    cursor += 1;
   }
 
-  const offset = hasModel ? 1 : 0;
+  for (const video of videos) {
+    const posterUrl = imageUrl(site, video.poster);
+    const credit = video.credit ? ` data-credit="${esc(video.credit)}"` : "";
+    const hidden = cursor === 0 ? "" : " hidden";
+    const small = video.srcSmall
+      ? ` data-src-small="${esc(videoUrl(site, video.srcSmall))}"`
+      : "";
+    slides.push(`<div class="object-gallery__slide object-gallery__slide--video" data-slide="${cursor}"${hidden}${credit}>
+        <video class="object-gallery__video" controls playsinline preload="none" src="${esc(videoUrl(site, video.src))}"${small} poster="${esc(posterUrl)}" aria-label="${esc(video.altText)}">${esc(video.altText)}</video>
+      </div>`);
+    const posterThumb = renderImage({
+      site,
+      image: { src: video.poster, alt: "" },
+      className: "object-gallery__thumb-img",
+      sizes: "5rem",
+    });
+    thumbItems.push(
+      `<li><a class="object-gallery__thumb object-gallery__thumb--video" href="${esc(posterUrl)}"${cursor === 0 ? ' aria-current="true"' : ""} data-slide="${cursor}"><span class="object-gallery__thumb-badge" aria-hidden="true">${icons.play}${esc(t("videoBadge"))}</span>${posterThumb}<span class="visually-hidden">${esc(t("videoLabel"))}</span></a></li>`,
+    );
+    credits.push(video.credit ?? null);
+    cursor += 1;
+  }
+
+  const imageStart = cursor;
   object.images.forEach((img, i) => {
-    const idx = offset + i;
+    const idx = imageStart + i;
     const isHero = idx === 0;
     const pic = renderImage({
       site,
@@ -112,6 +139,7 @@ function renderGallery(site, object, puzzles) {
     thumbItems.push(
       `<li><a class="object-gallery__thumb" href="${esc(imageUrl(site, img.src))}"${current} data-slide="${idx}">${thumb}</a></li>`,
     );
+    credits.push(img.credit ?? null);
   });
 
   for (const puzzle of puzzles) {
@@ -127,8 +155,8 @@ function renderGallery(site, object, puzzles) {
     );
   }
 
-  const firstCredit = hasModel ? model.credit ?? null : object.images[0].credit ?? null;
-  const anyCredit = (hasModel && Boolean(model.credit)) || object.images.some((img) => img.credit);
+  const firstCredit = credits.find((credit) => Boolean(credit)) ?? null;
+  const anyCredit = credits.some((credit) => Boolean(credit));
   const caption = anyCredit
     ? `\n    <figcaption class="object-gallery__credit" data-gallery-credit${firstCredit ? "" : " hidden"}>${esc(firstCredit ?? "")}</figcaption>`
     : "";
@@ -147,10 +175,11 @@ ${thumbItems.join("\n")}
 
   const viewerData = jsonScript("object-gallery__data", [
     ...(model ? [viewerModel(site, model)] : []),
+    ...videos.map((video) => viewerVideo(site, video)),
     ...object.images.map((img) => viewerImage(site, img)),
   ]);
 
-  return `<div class="object-gallery" data-viewer>
+  return `<div class="object-gallery" data-viewer data-object="${esc(object.id)}">
   <figure class="object-gallery__main">
     <div class="object-gallery__slides">
       ${slides.join("\n      ")}
@@ -226,8 +255,7 @@ ${renderMarkdown(pick(object.description))}
   object.author && !object.draft
     ? `\n        <p class="object__author">${esc(t("by", { author: object.author }))}</p>`
     : ""
-}
-        <p class="object__rights">${esc(object.rights)}</p>
+}${object.rights && !object.draft ? `\n        <p class="object__rights">${esc(object.rights)}</p>` : ""}
       </div>
     </div>
     </div>

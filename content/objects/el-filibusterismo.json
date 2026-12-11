@@ -1,0 +1,24 @@
+{
+  "id": "el-filibusterismo",
+  "section": "hero",
+  "category": "formation-of-a-hero",
+  "order": 3,
+  "title": {
+    "en": "El Filibusterismo"
+  },
+  "images": [
+    {
+      "src": "el-filibusterismo/cover.webp",
+      "alt": "First-edition cover of El Filibusterismo with a handwritten inscription across the title and a printed ornament below",
+      "deepZoom": true
+    }
+  ],
+  "related": [
+    "noli-me-tangere",
+    "el-filibusterismo-annotated-by-retana",
+    "el-filibusterismo-signed-by-rizal",
+    "makamisa"
+  ],
+  "featured": true,
+  "draft": true
+}

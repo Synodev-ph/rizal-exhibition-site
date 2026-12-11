@@ -1,0 +1,22 @@
+{
+  "id": "el-filibusterismo-annotated-by-retana",
+  "section": "hero",
+  "category": "formation-of-a-hero",
+  "order": 4,
+  "title": {
+    "en": "El Filibusterismo, with Notes by Wenceslao Retana"
+  },
+  "images": [
+    {
+      "src": "el-filibusterismo-annotated-by-retana/spread.webp",
+      "alt": "Title page of El Filibusterismo beside a page of handwritten notes by Wenceslao Retana",
+      "deepZoom": true
+    }
+  ],
+  "related": [
+    "el-filibusterismo",
+    "noli-me-tangere"
+  ],
+  "featured": false,
+  "draft": true
+}

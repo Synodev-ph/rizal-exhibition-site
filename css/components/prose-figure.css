@@ -14,3 +14,22 @@
   font-size: var(--step--1);
   color: var(--black-cow);
 }
+
+/* Opt-in side placement via the `{float-left}` / `{float-right}` markdown flag. */
+@media (min-width: 42rem) {
+  .prose-figure--left,
+  .prose-figure--right {
+    width: 34%;
+    margin-block: 0 var(--space-m);
+  }
+
+  .prose-figure--left {
+    float: left;
+    margin-inline: 0 var(--space-l);
+  }
+
+  .prose-figure--right {
+    float: right;
+    margin-inline: var(--space-l) 0;
+  }
+}

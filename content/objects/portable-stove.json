@@ -1,0 +1,21 @@
+{
+  "id": "portable-stove",
+  "section": "hero",
+  "category": "exile-and-martyrdom",
+  "order": 25,
+  "title": {
+    "en": "Portable Stove"
+  },
+  "images": [
+    {
+      "src": "portable-stove/front.webp",
+      "alt": "Small brass portable stove with a cylindrical body, pierced lid, and curved handle, set on a red display cloth"
+    }
+  ],
+  "related": [
+    "mi-ultimo-adios",
+    "flambrera"
+  ],
+  "featured": false,
+  "draft": true
+}
