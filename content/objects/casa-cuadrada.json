@@ -1,10 +1,20 @@
 {
   "id": "casa-cuadrada",
+  "seoDescription": {
+    "en": "Rizal built this hut as a dormitory for his pupils; the space beneath it served as a workshop for carpentry and farming."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 11,
+  "category": "instruments-of-mission",
+  "order": 29,
   "title": {
     "en": "Casa Cuadrada"
+  },
+  "cardImage": "cards/casa-cuadrada.webp",
+  "objectType": {
+    "en": "Structure"
+  },
+  "description": {
+    "en": "Rizal built this hut to serve as dormitory for his pupils. They used the area below the hut as a workshop for hands-on training in carpentry, farming, and other skills."
   },
   "images": [
     {
@@ -15,17 +25,16 @@
   "videos": [
     {
       "src": "video/casa-cuadrada-exterior.mp4",
-      "srcSmall": "video/casa-cuadrada-exterior-small.mp4",
       "poster": "casa-cuadrada/video-exterior.jpg",
       "altText": "Video of the reconstructed Casa Cuadrada, a square stilt house with a pyramidal thatched roof standing among trees at Rizal's Dapitan estate"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
   "related": [
     "casa-redonda-pequena",
     "casa-residencia",
     "casitas-de-salud",
     "talisay-water-system"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

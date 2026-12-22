@@ -1,10 +1,20 @@
 {
   "id": "noli-me-tangere-signed-karl-ullmer",
+  "seoDescription": {
+    "en": "A signed first edition of Noli Me Tangere dedicated to Pastor Karl Ullmer, who hosted Rizal in Wilhelmsfeld while he finished the novel's final draft."
+  },
   "section": "hero",
-  "category": "formation-of-a-hero",
-  "order": 8,
+  "category": "instruments-of-mission",
+  "order": 18,
   "title": {
     "en": "Noli Me Tangere, Inscribed to Karl Ullmer"
+  },
+  "cardImage": "cards/noli-me-tangere-signed-karl-ullmer.webp",
+  "objectType": {
+    "en": "Novel"
+  },
+  "description": {
+    "en": "In 1886, after finding that the boarding house fees in the University of Heidelberg were expensive, Rizal had to look for a cheaper alternative. Rizal was fortunate to meet Pastor Karl Ullmer, who helped him find a boarding house in his hometown, Wilhelmsfeld. Eventually, Rizal accepted Ullmer’s invitation to settle in his household and treated him as a family member.\n\nAt present, it has its own Rizal Park called José Rizal-Straße, where a life-sized statue of Rizal is erected to commemorate him. Depicted by its maker Anastacio Caedo, the image holds a book on one hand and a quill on another, signifying his time in this place where he completed the final draft of the *Noli Me Tangere*. Upon its publication, Ullmer was one of Rizal’s friends who received a dedicated first copy."
   },
   "images": [
     {
@@ -17,10 +27,11 @@
       "alt": "Title page of the Karl Ullmer copy of Noli Me Tangere, with Rizal's inscription on the facing page"
     }
   ],
+  "rights": "National Library of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse Robes",
   "related": [
     "noli-me-tangere",
     "el-filibusterismo-signed-by-rizal"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

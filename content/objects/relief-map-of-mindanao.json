@@ -1,10 +1,20 @@
 {
   "id": "relief-map-of-mindanao",
+  "seoDescription": {
+    "en": "Built by Rizal and Fr. Francisco de Paula Sanchez in Dapitan in 1892, this relief map is a National Historical Landmark and National Cultural Treasure."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 26,
+  "category": "instruments-of-mission",
+  "order": 25,
   "title": {
     "en": "Relief Map of Mindanao"
+  },
+  "cardImage": "cards/relief-map-of-mindanao.webp",
+  "objectType": {
+    "en": "Relief Map"
+  },
+  "description": {
+    "en": "One of the few familiar people that visited Rizal in Dapitan was Fr. Francisco de Paula Sanchez, his rhetoric instructor at Ateneo Municipal. During his visit, they conducted excavations in a mountain and created a water system and a topographical map of Mindanao.\n\nThis project was supported by Governor Ricardo Carnicero who paid for the materials used, and the lay people and students of the parochial school in 1892. In its creation, Rizal and Fr. Sanchez made use of rocks for mountains, wires for slopes, grass and clay for land masses, and soil for the surrounding sea.\n\nIt is situated at the town plaza in front of St. James the Greater Parish, where it is often viewed from the church’s belfry. The map served to aid Rizal in teaching and motivating his students to learn geography and history. Since then, it has been admired by locals, and can still be seen today in well-maintained condition and fenced by the Americans in the 1920s. By 1925 to 1928, the map underwent reconstruction through the help of Governor Jose Aseniero, one of the students of Rizal.\n\nIt was declared a National Historical Landmark by the National Historical Commission of the Philippines in 2002, and a National Cultural Treasure by the National Museum of the Philippines in 2005.\n\n## References\n\nCraig, Austin. *Lineage, Life and Labors of Jose Rizal.* Philippine Education Company, 1913.\n\nNHCP Museo ni Jose Rizal Dapitan. “Relief Map ng Mindanao na Ginawa ni Rizal”” Facebook, May 31, 2021, https://www.facebook.com/RizalShrineDapitan/posts/relief-map-ng-mindanao-na-ginawa-ni-rizalrizals-relief-map-of-mindanaobilang-pag/337837747758454/\n\nPalma, Celestino. *Jose Rizal, Sculptor*. Reyes Publishing, 2020."
   },
   "images": [
     {
@@ -15,15 +25,15 @@
   "videos": [
     {
       "src": "video/relief-map-of-mindanao-aerial.mp4",
-      "srcSmall": "video/relief-map-of-mindanao-aerial-small.mp4",
       "poster": "relief-map-of-mindanao/video-aerial.jpg",
       "altText": "Aerial video of the relief map of Mindanao, showing its painted contours, rivers, and place names laid out in a courtyard"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / Dapitan City Government / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "writing-board-and-easel",
     "flash-cards"
   ],
-  "featured": true,
-  "draft": true
+  "featured": true
 }

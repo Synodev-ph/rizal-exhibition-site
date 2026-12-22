@@ -167,7 +167,7 @@ function validateImage(errors, file, field, img, assetsDir) {
 
 const OBJECT_KEYS = [
   "id", "section", "category", "order", "title", "objectType", "materials",
-  "dimensions", "accession", "caption", "description", "seoDescription", "condition", "images", "rights",
+  "dimensions", "accession", "caption", "description", "seoDescription", "condition", "images", "cardImage", "rights",
   "videos", "model3d", "related", "featured", "hotspots", "author", "draft", "unpublished",
 ];
 
@@ -214,6 +214,10 @@ function validateObject(errors, file, obj, assetsDir, staticDir) {
   if (reqArray(errors, file, obj, "images")) {
     if (obj.images.length === 0) errors.add(file, "images", "must contain at least one image");
     obj.images.forEach((img, i) => validateImage(errors, file, `images[${i}]`, img, assetsDir));
+  }
+  if (obj.cardImage !== undefined) {
+    if (!isNonEmptyString(obj.cardImage)) errors.add(file, "cardImage", "must be an image path");
+    else checkImagePath(errors, file, "cardImage", obj.cardImage, assetsDir);
   }
 
   if (obj.videos !== undefined) {
@@ -297,7 +301,7 @@ function validateObject(errors, file, obj, assetsDir, staticDir) {
 }
 
 const PERSON_KEYS = [
-  "id", "section", "category", "order", "name", "role", "lifespan", "birthplace", "portrait",
+  "id", "section", "category", "order", "name", "role", "lifespan", "birthplace", "portrait", "cardImage",
   "author", "quote", "quoteSource", "bio", "seoDescription", "relatedObjects", "relatedPeople", "draft",
 ];
 
@@ -323,6 +327,10 @@ function validatePerson(errors, file, person, assetsDir) {
   }
   checkDraft(errors, file, person);
   validateImage(errors, file, "portrait", person.portrait, assetsDir);
+  if (person.cardImage !== undefined) {
+    if (!isNonEmptyString(person.cardImage)) errors.add(file, "cardImage", "must be an image path");
+    else checkImagePath(errors, file, "cardImage", person.cardImage, assetsDir);
+  }
   for (const field of ["relatedObjects", "relatedPeople"]) {
     if (reqArray(errors, file, person, field)) {
       person[field].forEach((id, i) => {
@@ -984,7 +992,11 @@ export function loadContent({ contentDir, assetsDir, staticDir }) {
       if (!obj) errors.add(file, `cards[${i}].object`, `"${card.object}" does not resolve to an object in content/objects/`);
       else if (obj.unpublished) errors.add(file, `cards[${i}].object`, `"${card.object}" is unpublished`);
       else if (!obj.images?.some((img) => img.src === card.image)) {
-        errors.add(file, `cards[${i}].image`, `"${card.image}" is not one of ${card.object}'s images`);
+        if (!String(card.image).startsWith(`${card.object}/`)) {
+          errors.add(file, `cards[${i}].image`, `"${card.image}" is not one of ${card.object}'s images or in its folder`);
+        } else if (!isNonEmptyString(card.alt)) {
+          errors.add(file, `cards[${i}].alt`, "required when the image is not in the object's gallery");
+        }
       }
     });
   }

@@ -19,14 +19,15 @@
 
 .person-portrait {
   margin: 0;
-  background: var(--exhibit-frame);
 }
 
+/* Each portrait keeps its own proportions: no letterbox strips, nothing cropped. */
 .person-portrait__img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
-  background: var(--exhibit-frame);
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
 }
 
 .person-portrait__credit {

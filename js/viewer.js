@@ -149,7 +149,7 @@ async function ensureOSD() {
     navigatorHeight: "104px",
     navigatorWidth: "148px",
     navigatorAutoFade: false,
-    navigatorBackground: "#1a1a1a",
+    navigatorBackground: "#4d4c4c",
     tileSources: [],
     maxZoomPixelRatio: 2,
     visibilityRatio: 1,

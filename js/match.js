@@ -11,6 +11,34 @@ const EASE_OUT = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 
 const animate = () => window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
+let audio = null;
+let flick = null;
+
+function flipSound() {
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    if (!flick) {
+      const length = Math.ceil(audio.sampleRate * 0.06);
+      flick = audio.createBuffer(1, length, audio.sampleRate);
+      const data = flick.getChannelData(0);
+      for (let i = 0; i < length; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 3;
+    }
+    const source = audio.createBufferSource();
+    source.buffer = flick;
+    const filter = audio.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 1600;
+    filter.Q.value = 0.9;
+    const gain = audio.createGain();
+    gain.gain.value = 0.13;
+    source.connect(filter).connect(gain).connect(audio.destination);
+    source.start();
+  } catch {
+    // No Web Audio: play silently.
+  }
+}
+
 function shuffled(list) {
   const out = [...list];
   for (let i = out.length - 1; i > 0; i -= 1) {
@@ -246,6 +274,7 @@ class MatchGame {
     }
 
     const face = card.querySelector(".match-card__front");
+    flipSound();
     card.classList.add("is-open");
     card.setAttribute("aria-label", face?.getAttribute("data-title") ?? "");
     this.open.push(card);
@@ -277,6 +306,7 @@ class MatchGame {
   hideOpen() {
     window.clearTimeout(this.flipBack);
     this.flipBack = null;
+    if (this.open.length) flipSound();
     for (const c of this.open) {
       c.classList.remove("is-open");
       c.setAttribute("aria-label", this.cardLabel(Number(c.dataset.index)));

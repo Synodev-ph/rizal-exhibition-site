@@ -1,15 +1,26 @@
 {
   "id": "flash-cards",
+  "seoDescription": {
+    "en": "Rizal repurposed business cards from his Hong Kong clinic into flash cards for teaching his students at Talisay, Dapitan."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 21,
+  "category": "instruments-of-mission",
+  "order": 23,
   "title": {
     "en": "Flash Cards"
+  },
+  "cardImage": "cards/flash-cards.webp",
+  "objectType": {
+    "en": "Flash Cards"
+  },
+  "description": {
+    "en": "Rizal has always been thrifty and resourceful, like how he managed to save money for the publication of his novels.\n\nIn the 19th century, there was a demand on paper manufacturing and the rise of the printing press. Due to its labor intensive production, paper became expensive. This might have been the reason Rizal repurposed business cards from his clinic in Hong Kong into flash cards bearing words like *hat, house,* and *apples* among others. These flash cards were used by Rizal to teach his students in his home in Talisay, the now-Museo ni Jose Rizal Dapitan.\n\n## References\n\nAdler, Rachel. New America. “The 19th Century Moral Panic Over… Paper Technology.” August 10, 2017. https://www.newamerica.org/insights/19th-century-moral-panic-over-paper-technology/"
   },
   "images": [
     {
       "src": "flash-cards/card-1.webp",
-      "alt": "Small handwritten teaching card laid on tissue beside a blue and white calibration target"
+      "alt": "Small handwritten teaching card laid on tissue beside a blue and white calibration target",
+      "deepZoom": true
     },
     {
       "src": "flash-cards/card-2.webp",
@@ -20,10 +31,11 @@
       "alt": "Another handwritten flash card from the teaching set, with a calibration target at the top of the frame"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "relief-map-of-mindanao",
     "writing-board-and-easel"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

@@ -1,10 +1,20 @@
 {
   "id": "deed-of-sale-carreon",
+  "seoDescription": {
+    "en": "Sixto Borromeo Carreon sold Rizal this Lubungan parcel for 100 pesos after Rizal cured his blindness; he planted it with abaca, corn, rice, and coconuts."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 18,
+  "category": "heirlooms-of-honor",
+  "order": 13,
   "title": {
     "en": "Deed of Sale of Land in Favor of Rizal in Sixto Carreon"
+  },
+  "cardImage": "cards/deed-of-sale-carreon.webp",
+  "objectType": {
+    "en": "Deed of Sale"
+  },
+  "description": {
+    "en": "The true and faithful copy of the deed of sale of land in Lubungan (present day Katipunan) from Sixto Borromeo Carreon was bought by Rizal at 100 pesos and states that:\n\n“...the said amount of one hundred pesos constitutes the fair and just price of the aforesaid parcel of land, the possession thereof and all rights therein being hereby relinquished, ceded and transferred in favor of the purchaser, José Rizal, so that he may dispose of the same as his own property, acquired under just and lawful title, and take possession thereof as is legally his right, and lastly, he undertakes to warrant and defend the title to the property sold against eviction or dispossession in the event of any legal dispute.”\n\nTranslated from the Original Deed of Land by Pamela Bigornia\n\nThe land was offered by Carreon to Rizal after treating him and curing his blindness. Rizal refused the offer and instead paid 100 pesos for the land. It was cultivated during Saturdays and Sundays planted with abaca, corn, rice, and coconut trees.\n\nSince the Spanish authorities failed to confiscate the land upon the denial of its existence by Mariano Hamoy, the land was turned over to Trinidad Rizal before his execution and was put under the care of Fernando Eguia. By 1949, Trinidad Rizal sold the land to Crisostomo Eguia Sr., the son of Fernando and father of Patchito. The sale was finalized in Manila in the presence of all the living siblings of Rizal who acted as witnesses, on the condition that the land would remain within the Eguia Family and not to be sold. This instruction was also passed down to their sons and daughters once they inherited the land. According to Pachito Eguia (present owner of the land), he intends to preserve the land through his children, he assured that his children know about the value of the land and the terms of its ownership.\n\nThe statue memorial together with the marker of the *Sakahan* from the NHCP currently stands on the area of the shared land The marker and the statue were installed and unveiled in 2011.\n\nPresently, corn, rice, and abaca are no longer planted in the land because of the changing demands in the market. The Eguia Family instead planted rambutan, lanzones, mango, and most importantly, coconut because the previous market dominated by abaca was replaced by the demand for copra.\n\n## References\n\nRobes, Reann Clarisse A., Jane Maren M. Dasal, and Jubal Kenneth V. Bernal. *Inventory, Condition Assessment, Photo and Video Documentation at Museo ni Jose Rizal-Dapitan and other sites Relevant to Dr. Rizal* from 28 June 2025 to 4 July 2025. National Museum of the Philippines. [unpublished report]"
   },
   "images": [
     {
@@ -17,11 +27,12 @@
       "alt": "Signature page of the Carreón deed of sale, with the parties' marks and the notary's seal"
     }
   ],
+  "rights": "Lopez Museum and Library / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "deed-of-sale-dapitan",
     "deed-of-sale-linao",
     "casa-residencia"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

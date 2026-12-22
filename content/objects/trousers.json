@@ -32,13 +32,13 @@
   },
   "images": [
     {
-      "src": "trousers/front.webp",
-      "alt": "Red pelangi-dyed cotton trousers with a wide crotch, cream tie-dyed star patterns on the thighs and a braided abaca cord tied at the waist",
+      "src": "trousers/back.webp",
+      "alt": "Reverse of the trousers, showing beaded black-and-white cuffs banding each wide leg hem below more tie-dyed star motifs",
       "deepZoom": true
     },
     {
-      "src": "trousers/back.webp",
-      "alt": "Reverse of the trousers, showing beaded black-and-white cuffs banding each wide leg hem below more tie-dyed star motifs"
+      "src": "trousers/front.webp",
+      "alt": "Red pelangi-dyed cotton trousers with a wide crotch, cream tie-dyed star patterns on the thighs and a braided abaca cord tied at the waist"
     }
   ],
   "rights": "Images courtesy of the Ethnologisches Museum, Staatliche Museen zu Berlin.",

@@ -1,20 +1,32 @@
 {
   "id": "binoculars",
+  "seoDescription": {
+    "en": "Rizal's steel, aluminum, and wood binoculars bear his initials and the inscription 'Berlin, 9 February 1887, Jager-strasse 71.'"
+  },
   "section": "hero",
-  "category": "early-life",
-  "order": 1,
+  "category": "heirlooms-of-honor",
+  "order": 2,
   "title": {
     "en": "Binoculars"
+  },
+  "cardImage": "cards/binoculars.webp",
+  "objectType": {
+    "en": "Binoculars"
+  },
+  "description": {
+    "en": "Binoculars are used to see distant objects in three-dimensional (3D) detail that are generally used for recreational activities like bird watching, sightseeing, etc.\n\nIn the 19th century, during the golden age of opera, patrons used Galilean binoculars or opera glasses to watch in finer detail the expressions and movements of the performers.\n\nDuring Rizal’s time in Germany, he would frequently go for walks in the Unter den Linden Boulevard along the Brandenburg Tor, surrounded by the picturesque and important buildings. It can be inferred that Rizal may have watched theater shows, something that he had mentioned that he did upon his arrival in 1886:\n\n**“In the evening I attended the concert at the Wintergarden [Berlin Wintergarten Theater] which amused me very much. The farce and the tricks of the juggler made all of us laugh: the orchestra was perfect and the singers were accomplished.”**\n\nThis binocular of Rizal is made out of steel and aluminum, with a wooden body that has a wheel between the barrels that appear to be made of plastic. It is engraved with initials of ‘*J. R.’* on the top left cover of the objective lens, and ‘*Berlin, 9 February 1887, Jager-strasse 71’* on the right. In the late 19th century, lightweight designs were introduced with the use of aluminum keeping it durable and stiff.\n\n## References\n\nBenner, Poppy. Home and Antiques. “Collecting antique opera glasses.” Our Media Ltd. April 3, 2022. https://www.homesandantiques.com/antiques/collecting-guides-antiques/collecting-antique-opera-glasses\n\nDomingo, Benjamin. Rizal in Germany. Foreign Service Institute, 1983.\n\nYoung, Michael. Foreseen Manufacturer of Shooting Optics. “Engineering Development History of Telescopes and Binoculars.” January 21, 2026. https://www.foreseenoptics.com/engineering-development-history-of-telescopes-and-binoculars"
   },
   "images": [
     {
       "src": "binoculars/front.webp",
-      "alt": "Pair of binoculars with brass barrels, dark leather grips, and a black strap, resting on a dark display surface"
+      "alt": "Pair of binoculars with brass barrels, dark leather grips, and a black strap, resting on a dark display surface",
+      "deepZoom": true
     }
   ],
+  "rights": "Lopez Museum and Library / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "escritorio"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

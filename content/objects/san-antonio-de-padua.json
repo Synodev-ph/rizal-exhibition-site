@@ -59,8 +59,7 @@
     "poster": "san-antonio-de-padua/model-poster.webp",
     "cardPoster": "san-antonio-de-padua/card-poster.webp",
     "altText": "Interactive 3D model of Rizal's San Antonio de Padua on its stepped base, free to rotate and zoom",
-    "credit": "3D model: photogrammetry by the National Museum of the Philippines",
-    "note": "The base shown in this 3D model was added digitally for display and is not part of the original object."
+    "credit": "Photogrammetry by the National Museum of the Philippines"
   },
   "related": [],
   "featured": false

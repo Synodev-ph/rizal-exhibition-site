@@ -1,25 +1,42 @@
 {
   "id": "sucesos-de-las-islas-filipinas",
+  "seoDescription": {
+    "en": "Rizal hand-copied and annotated Antonio de Morga's 1609 chronicle in London in 1888 to correct misconceptions about Filipino culture."
+  },
   "section": "hero",
-  "category": "formation-of-a-hero",
-  "order": 9,
+  "category": "instruments-of-mission",
+  "order": 16,
   "title": {
     "en": "Sucesos de las Islas Filipinas"
   },
+  "cardImage": "cards/sucesos-de-las-islas-filipinas.webp",
+  "objectType": {
+    "en": "Book"
+  },
+  "description": {
+    "en": "Written by Spanish chronicler Antonio de Morga and published in 1609, the book *Sucesos de las Islas Filipinas* intends to illustrate the country and its people during that time. By late 1888 in London, Rizal visited the British Library after receiving a letter from his dear friend Ferdinand Blumentritt, who informed him that they had a copy of Morga’s book.\n\nRizal copied the book by hand and included his annotations with a foreword:\n\n**“the necessity first of all to provide knowledge about the past in order to better judge the present and measure the road traversed during three centuries.”**\n\n**“... la necesidad de dar primero á conocer el pasado, á fin de poder juzgar mejor el presente y medir el camino recorrido durante tres siglos.”**\n\nAs someone belonging to the group of people described by Morga’s work, Rizal took up the task to correct misconceptions on Filipino culture and tradition.\n\nThe book with his original annotations now reside at the Permanent Gallery of the National Library of the Philippines, while a first edition copy is displayed at the Rizal Library of the Ateneo de Manila University belonging to historian Encarnacion Alzona.\n\n## References\n\nAguilar, Filomeno V. Jr. *José Rizal, Nationhood, and the Anticolonial Imagination*. Ateneo de Manila Univerity Press, 2025."
+  },
   "images": [
     {
+      "src": "sucesos-de-las-islas-filipinas/cover.webp",
+      "alt": "Open copy of Rizal's annotated edition of Sucesos de las Islas Filipinas, showing the inside cover and title page",
+      "deepZoom": true
+    },
+    {
       "src": "sucesos-de-las-islas-filipinas/front.webp",
-      "alt": "Gloved hands opening a copy of Rizal's annotated edition of Sucesos de las Islas Filipinas"
+      "alt": "Gloved hands opening a copy of Rizal's annotated edition of Sucesos de las Islas Filipinas",
+      "deepZoom": true
     },
     {
       "src": "sucesos-de-las-islas-filipinas/title-page.webp",
       "alt": "Title page of Sucesos de las Islas Filipinas, edited and annotated by José Rizal, Paris, 1890"
     }
   ],
+  "rights": "National Museum of the Philippines / Ateneo de Manila University / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "noli-me-tangere",
     "el-filibusterismo"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

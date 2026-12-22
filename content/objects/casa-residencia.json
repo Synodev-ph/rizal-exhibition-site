@@ -1,10 +1,20 @@
 {
   "id": "casa-residencia",
+  "seoDescription": {
+    "en": "Rizal's main residence in Talisay, where his mother, sisters, relatives, and Josephine Bracken lived with him at various times."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 13,
+  "category": "instruments-of-mission",
+  "order": 30,
   "title": {
     "en": "Casa Residencia"
+  },
+  "cardImage": "cards/casa-residencia.webp",
+  "objectType": {
+    "en": "Structure"
+  },
+  "description": {
+    "en": "This was Rizal’s main residence. His mother, sisters, and some relatives lived with him for different periods of time. Rizal and Josephine also lived here as a couple."
   },
   "images": [
     {
@@ -23,29 +33,26 @@
   "videos": [
     {
       "src": "video/casa-residencia-approach.mp4",
-      "srcSmall": "video/casa-residencia-approach-small.mp4",
       "poster": "casa-residencia/video-approach.jpg",
       "altText": "Video following the paved path toward the Casa Residencia beneath tall trees"
     },
     {
       "src": "video/casa-residencia-garden.mp4",
-      "srcSmall": "video/casa-residencia-garden-small.mp4",
       "poster": "casa-residencia/video-garden.jpg",
       "altText": "Video of the garden in front of the Casa Residencia, with a white monument on the walkway and the long thatched house behind"
     },
     {
       "src": "video/casa-residencia-monument.mp4",
-      "srcSmall": "video/casa-residencia-monument-small.mp4",
       "poster": "casa-residencia/video-monument.jpg",
       "altText": "Video of the white monument and walkway outside the reconstructed Casa Residencia"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
   "related": [
     "casa-cuadrada",
     "casa-redonda-pequena",
     "casitas-de-salud",
     "talisay-water-system"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

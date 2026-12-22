@@ -1,10 +1,20 @@
 {
   "id": "el-filibusterismo-signed-by-rizal",
+  "seoDescription": {
+    "en": "Rizal's dedicated first-edition copy of El Filibusterismo for Jose M. Basa, the friend and patriot to whom he confided during its publication."
+  },
   "section": "hero",
-  "category": "formation-of-a-hero",
-  "order": 5,
+  "category": "instruments-of-mission",
+  "order": 20,
   "title": {
     "en": "El Filibusterismo, Inscribed to José M. Basa"
+  },
+  "cardImage": "cards/el-filibusterismo-signed-by-rizal.webp",
+  "objectType": {
+    "en": "Novel"
+  },
+  "description": {
+    "en": "In this dedicated copy of Rizal’s second novel, Rizal called Jose M. Basa as “a great Filipino patriot.” Having faced many hardships in the publication of the book, it was Basa who Rizal constantly confided with. Rizal was disheartened, close to becoming penniless, and thinking that publishing the work was pointless. But through the likes of Basa, *Fili* came into fruition, as Rizal described in his letter to him on 9 July 1891:\n\n**“I tell you that if it were not for you, if I did not believe that there are still good Filipinos, I feel like sending to the devil, countrymen and everything!”**\n\n**“¡Ah! Le digo á V., que si no fuera por V., si no fuera porque creo que hay todavía verdaderos buenos filipinos, ¡me dan ganas de enviar al diablo paisanos y todo!”**\n\nA few months later, by 18 September 1891, the publication was successful. Rizal informed Basa that he intended to leave Ghent on 4 October and bring with him his dedicated copy, along with 800 copies to be distributed.\n\nSuch encounters prove that the existence of camaraderie and patriotism will benefit all. Rizal was fortunate enough to be surrounded by likeminded individuals who also sought reforms for the country.\n\n## References\n\n*Jose Rizal: Correspondence with Fellow Reformist*. National Historical Commission of the Philippines, 2011."
   },
   "images": [
     {
@@ -13,10 +23,11 @@
       "deepZoom": true
     }
   ],
+  "rights": "Lopez Museum and Library / National Museum of the Philippines",
+  "author": "Reann Clarisse Robes",
   "related": [
     "el-filibusterismo",
     "noli-me-tangere-signed-karl-ullmer"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

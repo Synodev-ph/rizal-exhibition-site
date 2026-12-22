@@ -1,10 +1,20 @@
 {
   "id": "makamisa",
+  "seoDescription": {
+    "en": "Rizal's unfinished Tagalog novel survives as a 20-folio working manuscript, linked by Ambeth Ocampo to a 245-page Spanish draft."
+  },
   "section": "hero",
-  "category": "formation-of-a-hero",
-  "order": 6,
+  "category": "instruments-of-mission",
+  "order": 22,
   "title": {
     "en": "Makamisa"
+  },
+  "cardImage": "cards/makamisa.webp",
+  "objectType": {
+    "en": "Manuscript"
+  },
+  "description": {
+    "en": "The Tagalog manuscript of *Makamisa* is an unfinished draft by Rizal. Measuring approximately 21 cm x 34 cm, it consists of 20 folios written on one side only. Black ink, erasures, and the documented brittleness of the pages identify it as a working manuscript rather than a clean copy intended for publication.\n\nThe uncertainty surrounding the title is part of the object’s history. In his 1907 *Vida y escritos de Dr. José Rizal*, Wenceslao Emilio Retana listed Mariano Ponce’s description of *Makamisa* as the title of some quarter sheets that began a Tagalog novel. Ponce did not know whether the word named a single chapter or the whole project, although he believed that it was probably a chapter title. Rizal left no title page that could settle the question.\n\nLater bibliographies repeated this uncertainty. Rafael Palma’s 1949 biography listed *Makamisa* as an incomplete Tagalog novel in a light ironic style, comprising two chapters and 20 pages. The José Rizal National Centennial Commission’s 1961 bibliography also called it an incomplete Tagalog novel, while noting that the manuscript carried neither a date nor a place of composition. Such descriptions are brief, but they show how little was known about the work even after decades of Rizal scholarship.\n\nThe manuscript itself provides a different kind of evidence. Rizal crossed out words, inserted replacements, and altered sentences as the narrative developed. Some revisions are minor corrections, while others reshape descriptions and narrative details. The text retains 19th century orthography, with forms such as “*nguni’t*,” “*datapua’t*,” and “*niaong*.” Formal narration moves alongside the speech of townspeople, whose questions, complaints, jokes, and gossip give the pages a crowded and conversational rhythm.\n\nThe Tagalog draft later became central to Ambeth Ocampo’s recovery of related Spanish material. In 1987, Ocampo examined a 245-page bundle in the National Library that had long been catalogued as *Borrador incompleto del Noli Me Tangere*. The label had been supplied by an earlier librarian who was dealing with loose, undated papers. Ocampo initially expected to find drafts of *Noli*, but the familiar characters of that novel did not appear during transcription. The absence led him to reconsider what the bundle contained.\n\nOcampo eventually connected the Spanish papers to *Makamisa* through their plot, situations, and manuscript evidence. He confirmed the handwriting with Rizal descendants and scholars. The research was demanding because the bound volume also contained unrelated notes, passages in Latin and French, and pages that may not have been written by Rizal.\n\nThe Spanish material did not form a ready-made novel. Repetitions, corrections, and shifting details made the sequence difficult to follow. Ocampo arranged the principal sections around page groups marked “a, b, c, and d,” then prepared an English translation that favored readability over strict literalness.\n\nThe Tagalog manuscript remains necessary to this editorial history because it preserves the original Tagalog beginning in a more polished form. The Spanish papers record another stage of the same project, but they required modern arrangement before readers could encounter them as a continuous narrative. Together, the documents show both the fragility of archival survival and the care required to turn scattered drafts into a readable text."
   },
   "images": [
     {
@@ -13,10 +23,11 @@
       "deepZoom": true
     }
   ],
+  "rights": "National Library of the Philippines / National Museum of the Philippines",
+  "author": "Danilo P. Ellamil, Jr.",
   "related": [
     "noli-me-tangere",
     "el-filibusterismo"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

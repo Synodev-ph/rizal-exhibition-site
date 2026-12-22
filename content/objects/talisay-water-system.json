@@ -1,10 +1,20 @@
 {
   "id": "talisay-water-system",
+  "seoDescription": {
+    "en": "Rizal built this water system in 1895 with his pupils to supply clean water year-round to his farm and home in Talisay, Dapitan."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 29,
+  "category": "instruments-of-mission",
+  "order": 26,
   "title": {
     "en": "Talisay Water System"
+  },
+  "cardImage": "cards/talisay-water-system.webp",
+  "objectType": {
+    "en": "Water System"
+  },
+  "description": {
+    "en": "Rizal built this in 1895, with the help of his pupils, to bring adequate and clean water all year round for his farm and home."
   },
   "images": [
     {
@@ -19,22 +29,20 @@
   "videos": [
     {
       "src": "video/talisay-water-system-channel.mp4",
-      "srcSmall": "video/talisay-water-system-channel-small.mp4",
       "poster": "talisay-water-system/video-channel.jpg",
       "altText": "Video of the stone-lined water channel of the Talisay water system running through dense vegetation"
     },
     {
       "src": "video/talisay-water-system-basin.mp4",
-      "srcSmall": "video/talisay-water-system-basin-small.mp4",
       "poster": "talisay-water-system/video-basin.jpg",
       "altText": "Video of the stone-walled water basin at the end of the Talisay water system, shaded by trees"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
   "related": [
     "casa-residencia",
     "casa-cuadrada",
     "casitas-de-salud"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

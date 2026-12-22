@@ -10,7 +10,7 @@ import {
   vtName,
 } from "./fragments.js";
 import { esc, seoTitle, TITLE_MAX } from "./layout.js";
-import { imageUrl, modelUrl, renderImage, viewerImage, viewerModel, viewerVideo, videoUrl } from "./media.js";
+import { imageAspect, imageUrl, modelUrl, renderImage, viewerImage, viewerModel, viewerVideo, videoUrl } from "./media.js";
 import { icons } from "../icons.js";
 import { localizeHref, pick, t } from "../i18n.js";
 
@@ -98,7 +98,7 @@ function renderGallery(site, object, puzzles) {
       ? ` data-src-small="${esc(videoUrl(site, video.srcSmall))}"`
       : "";
     slides.push(`<div class="object-gallery__slide object-gallery__slide--video" data-slide="${cursor}"${hidden}${credit}>
-        <video class="object-gallery__video" controls playsinline preload="none" src="${esc(videoUrl(site, video.src))}"${small} poster="${esc(posterUrl)}" aria-label="${esc(video.altText)}">${esc(video.altText)}</video>
+        <video class="object-gallery__video${object.section === "hero" ? " object-gallery__video--wide" : ""}" controls playsinline preload="none" src="${esc(videoUrl(site, video.src))}"${small} poster="${esc(posterUrl)}" aria-label="${esc(video.altText)}">${esc(video.altText)}</video>
       </div>`);
     const posterThumb = renderImage({
       site,
@@ -120,7 +120,10 @@ function renderGallery(site, object, puzzles) {
     const pic = renderImage({
       site,
       image: img,
-      className: "object-gallery__img",
+      className:
+        object.section === "hero" && imageAspect(img.src) > 4 / 3
+          ? "object-gallery__img object-gallery__img--wide"
+          : "object-gallery__img",
       loading: isHero ? "eager" : "lazy",
       fetchpriority: isHero ? "high" : undefined,
       sizes: "(min-width: 60rem) 46rem, 100vw",

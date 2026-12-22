@@ -1,10 +1,20 @@
 {
   "id": "el-filibusterismo",
+  "seoDescription": {
+    "en": "Rizal's second novel, published in Ghent in 1891, follows Crisostomo Ibarra as Simoun in his failed quest for revenge and revolution."
+  },
   "section": "hero",
-  "category": "formation-of-a-hero",
-  "order": 3,
+  "category": "instruments-of-mission",
+  "order": 19,
   "title": {
     "en": "El Filibusterismo"
+  },
+  "cardImage": "cards/el-filibusterismo.webp",
+  "objectType": {
+    "en": "Novel"
+  },
+  "description": {
+    "en": "*El Filibusterismo* is the second novel in Jose Rizal’s two-novel series, following *Noli me Tangere*.\n\nThe story follows Crisostomo Ibarra once again, who returns as the wealthy jeweler Simoun to seek revenge against the Spanish colonial regime and the friars, and to rescue Maria Clara. His plans to ignite a revolution unravel when Isagani prevents the bombing that was meant to trigger the uprising. Devastated by the failure of his schemes and the death of Maria Clara, Simoun confesses his actions to Father Florentino before dying. The novel concludes with Father Florentino throwing Simoun's treasure into the sea, hoping that this will not be used for evil cause.\n\nRizal started writing the *Fili* in 1887 in Calamba, Laguna. It was during this time that *Noli* got infamous and was received negatively by the friars and Spanish officials. This forced Rizal to leave the country for the second time and traveled back to Europe. Jose Rizal continued writing the chapters of *Fili* in Paris, Brussels, and Madrid, and eventually finished it in Biarritz, France where he stayed in the Bousteds’ villa in 1891.\n\nAfter finishing the manuscript, Rizal went to Ghent along with Jose Alejandrino to publish the *Fili* as printing was much cheaper compared to other cities in Europe. During this period, Rizal experienced hardships. He and Alejandrino lived meagerly in order to allocate money for printing. Rizal even pawned his jewelries just to pay for the downpayment and also cut the length of the novel. In his letter to Jose Ma. Basa in 1891, Rizal even thought of burning the manuscripts due to his frustrations with people who had promised him of funding the publication and the lack of money.\n\nUpon knowing of Jose Rizal’s conundrum, Valentin Ventura sent 150 pesos to cover the remaining amount for printing. Due to this, the printing commenced and was finished on September 18, 1891. As a sign of gratitude, Rizal later gave Ventura a printed copy as well as the original manuscript of the *Fili*. After printing, Rizal sent copies of the *Fili* to his friends and colleagues in Europe, most of whom praised the novel. In a letter from Graciano Lopez Jaena in 1891, he described the novel as superior to *Noli* but remarked that the novel “left the problem unsolved.” While satisfied with what Rizal wrote, he commented that the demise of Simoun would have been better if it would be similar to Porthos’ death, a character in the novels of Alexandre Dumas.\n\nIn a letter to Basa in the same year, Rizal mentioned that he intended to travel to Hong Kong along with 600 copies of the book. Unfortunately, the books were confiscated, making the first edition prints rare. Only few surviving copies exist today, such as the signed copy of Trinidad Pardo de Tavera that was sold in auction for 21 million pesos in 2026, the dedicated signed copy to Basa at the Lopez Museum and Library, and a first edition copy with notes from Wenceslao Retana at the National Library of the Philippines.\n\n## References\n\nGuerrero, Leon Ma. 1998. *The First Filipino: A Biography of Jose Rizal.* Pasig City: Anvil. Accessed August 2026. https://archive.org/details/firstfilipinobio0000guer/page/n7/mode/2up.\n\nLopez Jaena, Graciano. 2011. \"Letter to Jose Rizal, Barcelona, 2 October 1891.\" *Jose Rizal: Correspondence with Fellow Reformist.* Compiled by the National Historical Commission of the Philippines. National Historical Commission of the Philippines.\n\nRizal, Jose. 2011. \"Letter to Jose Maria Basa, 18 September 1891, Ghent, Belgium.\" *Jose Rizal: Correspondence with Fellow Reformist.* Compiled by the National Historical Commission of the Philippines. National Historical Commission of the Philippines.\n\n—. 2011. \"Letter to Jose Ma. Basa, 9 July 1891, Ghent, Belgium.\" *Jose Rizal: Correspondence with Fellow Reformist.* Compiled by the National Historical Commission of the Philippines. National Historical Commission of the Philippines.\n\nZaide, Gregorio. 2003. *Jose Rizal: Life, Works, and Writings.* Revised Millenium Edition. Mandaluyong City: National Bookstore Press. Accessed August 2026. https://archive.org/details/joserizallifewor0000greg/page/n5/mode/2up."
   },
   "images": [
     {
@@ -13,12 +23,13 @@
       "deepZoom": true
     }
   ],
+  "rights": "National Library of the Philippines / National Museum of the Philippines",
+  "author": "Leodivico C. Masuli, II",
   "related": [
     "noli-me-tangere",
     "el-filibusterismo-annotated-by-retana",
     "el-filibusterismo-signed-by-rizal",
     "makamisa"
   ],
-  "featured": true,
-  "draft": true
+  "featured": true
 }

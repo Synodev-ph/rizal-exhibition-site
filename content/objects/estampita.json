@@ -1,10 +1,20 @@
 {
   "id": "estampita",
+  "seoDescription": {
+    "en": "Rizal gave this die-cut devotional card to his niece Angelica on the day of his execution in 1896, inscribing it in Spanish and signing it."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 19,
+  "category": "heirlooms-of-honor",
+  "order": 15,
   "title": {
     "en": "Estampita"
+  },
+  "cardImage": "cards/estampita.webp",
+  "objectType": {
+    "en": "Prayer Card"
+  },
+  "description": {
+    "en": "*Estampa religiosa* or *estampitas* are small prayer cards, often depicting an image of the Virgin Mary or saints, that were manufactured using lithography or mechanical printing. These prints were produced in Spain, Italy, Germany, France, and Mexico in the 19th and 20th century and were often used in festivals or feasts of patron saints.\n\nRizal’s *estampita*, however, was manufactured using die-cut technique, creating a *calado* or openwork design on the edges that added to its overall aesthetic appeal. Instead of having a religious iconography or a prayer text, it is an assembly of different materials such as the following: rectangular paper with *calado* on all sides where Rizal’s inscription was written (verso); the *calado* that is presumably made of paper and painted with gold; a brown, oval, velvet-like material placed at the center; a wreath made of cut paper and painted with green for the leaves, and blue and pink for the flowers; and a tiny paper, painted with a pink outline to make it look like an envelope, that opens to reveal a typewritten inscription inside that says ‘RECUERDO.’\n\nRizal gave this *estampita* to his niece Angelica, his sister Narcisa’s eldest daughter, on his day of execution in 1896, as inscribed on the verso, written in Spanish, with his signature. Another inscription in German was observed behind the oval centerpiece that writes,\n\n‘Ich gratuliere zum neuen Jahre [name]\n\nBerlin, d. 31.12.1886’\n\nthat literally translates to “I congratulate to the new year [name]”\n\nWith the dedications, the *estampita* was perhaps used as a postcard rather than the usual prayer card made in that style. It is part of the Rizaliana Collection of the Lopez Museum and Library.\n\n## References\n\nLedesma-Arvizu, Myrna. “Biografía cultural de la estampa religiosa leonesa”. Master’s thesis, Jesuit University of Guandalajara, 2011. ITESO (http://hdl.handle.net/11117/2428)"
   },
   "images": [
     {
@@ -17,10 +27,11 @@
       "alt": "Reverse of the estampita with a handwritten prayer, displayed beside its ornate front"
     }
   ],
+  "rights": "Lopez Museum and Library / National Museum of the Philippines",
+  "author": "Mariah Camille T. Calanno",
   "related": [
     "ancora-de-salvacion",
     "rosary"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

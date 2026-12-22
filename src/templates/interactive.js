@@ -233,7 +233,7 @@ function matchCards({ interactive, objectById }) {
   return (interactive.cards ?? []).flatMap((card) => {
     const object = objectById.get(card.object);
     if (!object) return [];
-    const image = object.images.find((img) => img.src === card.image) ?? { src: card.image, alt: "" };
+    const image = object.images.find((img) => img.src === card.image) ?? { src: card.image, alt: card.alt ?? "" };
     return [{ object, image }];
   });
 }

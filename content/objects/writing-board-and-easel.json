@@ -1,22 +1,35 @@
 {
   "id": "writing-board-and-easel",
+  "seoDescription": {
+    "en": "Rizal made his own teaching aids for his Dapitan community school for boys aged 12 to 16, including this writing board."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 30,
+  "category": "instruments-of-mission",
+  "order": 7,
   "title": {
     "en": "Writing Board and Easel"
+  },
+  "cardImage": "cards/writing-board-and-easel.webp",
+  "objectType": {
+    "en": "Writing Board"
+  },
+  "description": {
+    "en": "It was in January 1894 when Rizal opened his private residence in Dapitan to boys ages 12 to 16 years old for his community school.\n\nComing from Luzon and Mindanao, the boys were taken in as *internos* (boarders) and stayed at the Casa Cuadrada and Casa Redonda, both of which were made by Rizal himself.\n\nRizal taught them reading, writing, geography, history, mathematics, industrial work, nature study, morals, and gymnastics. A curriculum was devised by Rizal as he believed that it will holistically shape the mind of the learners. Such practical knowledge and skills will be useful to them as they navigate everyday life.\n\nTo do this, Rizal had to make his own teaching aids including the flash cards repurposed from business cards, writing tools, blackboards, map, and this writing board.\n\nAt present, it is exhibited at Museo ni Jose Rizal Dapitan and serves as a reminder of how Rizal values education.\n\n## References\n\nNational Historical Commission of the Philippines. “Los Chicos de Rizal: Jose Rizal’s Students and Dapitan Community School.” June 3, 2022. https://nhcp.gov.ph/los-chicos-de-rizal-jose-rizals-students-and-dapitan-community-school/"
   },
   "images": [
     {
       "src": "writing-board-and-easel/front.webp",
-      "alt": "Dark writing board mounted on a wooden easel, surrounded by framed photographs in a gallery"
+      "alt": "Dark writing board mounted on a wooden easel, surrounded by framed photographs in a gallery",
+      "credit": "Only the Writing Board is Original",
+      "deepZoom": true
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "relief-map-of-mindanao",
     "table",
     "escritorio"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

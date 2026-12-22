@@ -1,21 +1,33 @@
 {
   "id": "clock",
+  "seoDescription": {
+    "en": "This wall clock used by Rizal's family in Calamba is displayed at Museo ni Jose Rizal Fort Santiago and permanently reads 7:03 AM."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 15,
+  "category": "remnants-of-sacrifice",
+  "order": 9,
   "title": {
     "en": "Clock"
+  },
+  "cardImage": "cards/clock.webp",
+  "objectType": {
+    "en": "Wall Clock"
+  },
+  "description": {
+    "en": "As recounted by Bantug (2012), Rizal’s execution came with the sound of drums by order of the commanding officer that if Rizal attempted to speak, the beat of the drum would drown out his voice. With the signal of *fuego*, Rizal toppled forward with a thud, with his face turned toward the sky.\n\nOne of the numerous artifacts on display at the Museo ni Jose Rizal Fort Santiago is a wall clock that was used by Rizal's family in Calamba, Laguna, and permanently strikes at the time of his demise, 7:03 AM.\n\nIn the 19th century, such octagonal clocks were sought after, made from various kinds of wood such as mahogany, oak, or walnut. It is usually a drop-dial type clock with a swinging pendulum hanging below.\n\n## References\n\nBantug, Asuncion L. *Lolo José: An intimate and illustrated portrait of José Rizal*. Second Edition. Vibal, 2008."
   },
   "images": [
     {
       "src": "clock/front.webp",
-      "alt": "Octagonal wooden wall clock with a white dial, black Roman numerals, and a shaped case"
+      "alt": "Octagonal wooden wall clock with a white dial, black Roman numerals, and a shaped case",
+      "deepZoom": true
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "table",
     "writing-board-and-easel"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

@@ -6,6 +6,9 @@
     "fil": "Si Rizal bilang Bayani",
     "de": "Rizal als Held"
   },
+  "heroTitle": {
+    "en": "Confronting and Championing: Rizal’s Heroic Ordeal"
+  },
   "intro": {
     "en": "José Rizal proved that the pen can cut deeper than any sword. Through his writings, he sparked the flames of revolution and inspired generations to stand against injustice, marking the rise of a hero whose words continue to resonate through the nation's history.",
     "fil": "Pinatunayan ni José Rizal na ang panulat ay maaaring tumagos nang mas malalim kaysa sa anumang espada. Sa pamamagitan ng kanyang mga akda, pinagningas niya ang apoy ng rebolusyon at nag-udyok sa mga henerasyon na tumindig laban sa kawalang-katarungan, tanda ng pagsulpot ng isang bayani na ang mga salita ay patuloy na dumadagundong sa kasaysayan ng bansa.",
@@ -17,16 +20,16 @@
   },
   "categories": [
     {
-      "id": "early-life",
-      "label": { "en": "Early Life" }
+      "id": "heirlooms-of-honor",
+      "label": { "en": "Heirlooms of Honor" }
     },
     {
-      "id": "formation-of-a-hero",
-      "label": { "en": "Formation of a Hero" }
+      "id": "instruments-of-mission",
+      "label": { "en": "Instruments of Mission" }
     },
     {
-      "id": "exile-and-martyrdom",
-      "label": { "en": "Exile and Martyrdom" }
+      "id": "remnants-of-sacrifice",
+      "label": { "en": "Remnants of Sacrifice" }
     }
   ],
   "status": "live"

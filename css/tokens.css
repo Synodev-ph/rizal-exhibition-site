@@ -17,7 +17,7 @@
   --heading-on-light: var(--deep-cove);
   --surface-secondary: var(--black-cow);
   --exhibit-frame: #eceef2;
-  --exhibit-frame-dark: #585848;
+  --exhibit-frame-dark: var(--black-cow);
 
 
   --font-heading: "Alice", "Iowan Old Style", "Times New Roman", serif;
@@ -52,8 +52,8 @@
   --focus-ring-on-dark: var(--squash);
   --focus-ring-on-light: var(--deep-cove);
 
-  --model-stage-start: #4b4840;
-  --model-stage-end: #4b4840;
+  --model-stage-start: var(--exhibit-frame-dark);
+  --model-stage-end: var(--exhibit-frame-dark);
   --model-stage-gradient: linear-gradient(
     45deg,
     var(--model-stage-start),

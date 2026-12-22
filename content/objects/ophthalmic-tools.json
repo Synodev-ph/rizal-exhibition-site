@@ -1,15 +1,26 @@
 {
   "id": "ophthalmic-tools",
+  "seoDescription": {
+    "en": "Rizal's ivory-handled ophthalmic instruments, used mainly for cataract extraction, were made in Paris by Mon Charriere Collin and Maison Lüer."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 24,
+  "category": "instruments-of-mission",
+  "order": 5,
   "title": {
     "en": "Ophthalmic Tools"
+  },
+  "cardImage": "cards/ophthalmic-tools.webp",
+  "objectType": {
+    "en": "Medical Instruments"
+  },
+  "description": {
+    "en": "Rizal’s determination to study medicine was motivated by the fact that his mother lost her eye sight. Upon his return to their home in Calamba, Laguna during his Christmas vacation in 1879, she could not recognize him except after much effort.\n\nRizal’s humble beginnings in the world of ophthalmology can be traced back to serving as an assistant of two renowned European ophthalmologists, Louis de Wecker in Paris, France; and Otto Becker in Berlin, Germany. Through their guidance, Rizal was able to hone his skill that he was able to treat the main reason he chose to study medicine—his mother, Doña Teodora Alonzo.\n\nHis medical practice started in his hometown Calamba, Laguna in August 1887 until February 1888, where he is said to have performed the preliminary cataract extraction of his mother. From November 1891 until June 1892, Rizal was treating patients in No. 2 Rednaxela Terrace in Hong Kong, where he successfully removed his mother’s cataract. A month later in July 1892 until July 1896 while in exile in Dapitan, Zamboanga del Norte, he treated various local and foreign patients. It is also here that he fully extracted the cataract on Doña Teodora’s right eye.\n\nRizal’s operating instruments are made with ivory handles in a leather casing from the Mon Charriere Collin, Paris. There are two ophthalmic instruments, however, that came from Maison Lüer, a famous Parisian manufacturer of surgical and medical instruments.\n\nDealing with cataracts, Rizal’s ophthalmic instruments were mainly used for extraction:\n\n• Three (3) Desmarres lid retractors\n\n• Five (5) Graefe’s knives\n\n• One (1) Capsule hook and spoon\n\n• One (1) straight keratome\n\n• Three (3) angular keratomes\n\n• One (1) lens spoon (shell)\n\n• One (1) metal lens spoon and rasp\n\n• Two (2) needle holders\n\n• Two (2) strabismus hooks\n\n• One (1) angular capsular hook\n\n• Four (4) discission knife needles\n\n• Two (2) eye specula\n\n• Two (2) angular straight scissors (right and left)\n\n• One (1) curved iris scissors\n\n• One (1) de Wecker’s forceps\n\n• One (1) straight utility scissors\n\n• One (1) curved iris forceps\n\n• One (1) fixation forceps\n\n• One (1) instrument holder\n\nHis ophthalmic tools can be viewed at Museo ni Jose Rizal Dapitan, along with the spectacles of Doña Teodora.\n\n## References\n\nDe Ocampo, Geminiano. “Rizaliana on Cataract.” Read at the Annual Convention of the Philippine College of Surgeons, Manila, December 5, 1957.\n\nRavin, Tracy B. “José Rizal Philippine National Hero and Ophthalmologist.” *JAMA Ophthalmology* Vol. 119, No. 2 (2000): 280-284. https://jamanetwork.com/journals/jamaophthalmology/fullarticle/265463"
   },
   "images": [
     {
       "src": "ophthalmic-tools/instrument-1.webp",
-      "alt": "Slender metal ophthalmic instrument with a long handle, laid on white tissue beside a calibration target"
+      "alt": "Slender metal ophthalmic instrument with a long handle, laid on white tissue beside a calibration target",
+      "deepZoom": true
     },
     {
       "src": "ophthalmic-tools/instrument-2.webp",
@@ -24,10 +35,11 @@
       "alt": "Pair of ophthalmic forceps with thin arms, laid on tissue beside a calibration target"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "casitas-de-salud",
     "portable-stove"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

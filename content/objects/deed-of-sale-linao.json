@@ -1,10 +1,20 @@
 {
   "id": "deed-of-sale-linao",
+  "seoDescription": {
+    "en": "Dated 10 January 1896, this deed records Rizal's purchase of land in Lubungan (now Katipunan) for his abaca plantation."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 17,
+  "category": "heirlooms-of-honor",
+  "order": 12,
   "title": {
     "en": "Deed of Sale of Land in Linao by Don Cosme Borromeo to Rizal"
+  },
+  "cardImage": "cards/deed-of-sale-linao.webp",
+  "objectType": {
+    "en": "Deed of Sale"
+  },
+  "description": {
+    "en": "The document is the first copy of the original document for the sale of land in the locality of Lubungan (present day Katipunan). The deed was signed on 10 January 1896, which Rizal would later on use for his abaca plantation business with Mariano Hamoy.\n\nTranslated from the Original Deed of Land by Pamela Bigornia"
   },
   "images": [
     {
@@ -17,11 +27,12 @@
       "alt": "Closing page of the Linao deed with signatures and a hand-drawn sketch of the land parcel"
     }
   ],
+  "rights": "Lopez Museum and Library / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "deed-of-sale-dapitan",
     "deed-of-sale-carreon",
     "casa-residencia"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

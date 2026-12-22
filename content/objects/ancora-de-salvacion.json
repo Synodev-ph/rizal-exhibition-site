@@ -1,10 +1,20 @@
 {
   "id": "ancora-de-salvacion",
+  "seoDescription": {
+    "en": "Published around 1865 by Fr. José Mach, SJ, this prayer book appears in Noli Me Tangere and was given by Rizal to his sister Trinidad."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 10,
+  "category": "heirlooms-of-honor",
+  "order": 14,
   "title": {
     "en": "Ancora de Salvacion"
+  },
+  "cardImage": "cards/ancora-de-salvacion.webp",
+  "objectType": {
+    "en": "Prayer Book"
+  },
+  "description": {
+    "en": "This prayer book contains daily prayers, meditations, and novenas dedicated to particular saints. Written by Fr. José Mach, SJ and published around 1865, the book aims to serve as a guide to Catholic faithfuls to help them grow in faith and journey to holiness.\n\nThe *Ancora de Salvacion* was mentioned in the opening of Chapter 7, *An Idyl on an Azotea* of the *Noli Me Tangere*, where Tia Isabel was described to have brought the prayer book in the mass she was to attend together with Maria Clara.\n\nSuch a prayer book will later on appear in the hands of his sister Trinidad Rizal, when he gave it to her in Fort Santiago, Intramuros hours before his execution."
   },
   "images": [
     {
@@ -13,10 +23,11 @@
       "deepZoom": true
     }
   ],
+  "rights": "Lopez Museum and Library / National Museum of the Philippines",
+  "author": "Reann Clarisse Robes",
   "related": [
     "estampita",
     "rosary"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

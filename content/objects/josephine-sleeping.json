@@ -1,6 +1,8 @@
 {
   "id": "josephine-sleeping",
-  "seoDescription": { "en": "Dubbed Rizal's Mona Lisa, this sleeping figure was molded in Dapitan and signed by Rizal; the National Museum acquired it in 2024." },
+  "seoDescription": {
+    "en": "Dubbed Rizal's Mona Lisa, this sleeping figure was molded in Dapitan and signed by Rizal; the National Museum acquired it in 2024."
+  },
   "section": "artist",
   "category": "of-clay-and-resistance",
   "order": 8,
@@ -53,8 +55,7 @@
     "poster": "josephine-sleeping/model-poster.webp",
     "cardPoster": "josephine-sleeping/card-poster.webp",
     "altText": "Interactive 3D model of Rizal's Josephine Sleeping, the reclining figure free to rotate and zoom",
-    "credit": "3D model: photogrammetry by the National Museum of the Philippines",
-    "note": "The base shown in this 3D model was added digitally for display and is not part of the original object."
+    "credit": "Photogrammetry by the National Museum of the Philippines"
   },
   "related": [],
   "featured": false

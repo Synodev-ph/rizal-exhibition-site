@@ -1,26 +1,38 @@
 {
   "id": "table",
+  "seoDescription": {
+    "en": "Rizal's students paid for their lessons through chores and farming; this table witnessed their classes at his Dapitan community school."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 28,
+  "category": "instruments-of-mission",
+  "order": 6,
   "title": {
     "en": "Table"
+  },
+  "cardImage": "cards/table.webp",
+  "objectType": {
+    "en": "Table"
+  },
+  "description": {
+    "en": "Given that the Dapitan community school is free, Rizal’s students pay him through labor—specifically household chores and farming.\n\nLater on, these same students ended up being successful. Like his nephew to his sister, Lucia Rizal, Estanislao Herbosa became a businessman. There were those who entered politics like Lucas Adasa as Municipal Treasurer of Dapitan, Jose Aseniero as Governor of Zamboanga, and Jose Dalman as Town Mayor. Some followed his footsteps in sculpture like Tomas and Mateo Edjawan, and Jose Caancan.\n\nThe table they once shared during class had been a witness to the students' dreams, early beginnings, and moments shared with their Maestro Rizal.\n\nAt present, this table which Rizal used in teaching his students is exhibited at Museo ni Jose Rizal Dapitan.\n\n## References\n\nBantug, Asuncion L. *Lolo José: An intimate and illustrated portrait of José Rizal*. Second Edition. Vibal, 2008.\n\nNational Historical Commission of the Philippines. “Los Chicos de Rizal: Jose Rizal’s Students and Dapitan Community School.” June 3, 2022. https://nhcp.gov.ph/los-chicos-de-rizal-jose-rizals-students-and-dapitan-community-school/"
   },
   "images": [
     {
       "src": "table/front.webp",
-      "alt": "Wooden table with a rectangular top and turned legs, displayed in a gallery with a framed portrait above it"
+      "alt": "Wooden table with a rectangular top and turned legs, displayed in a gallery with a framed portrait above it",
+      "deepZoom": true
     },
     {
       "src": "table/detail.webp",
       "alt": "Three-quarter view of the table showing its stretcher base, worn finish, and simple carved details"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "clock",
     "flambrera",
     "writing-board-and-easel"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

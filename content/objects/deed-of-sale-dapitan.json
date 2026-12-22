@@ -1,10 +1,20 @@
 {
   "id": "deed-of-sale-dapitan",
+  "seoDescription": {
+    "en": "This deed records Rizal's purchase of land in Talisay, Dapitan, where he later built his residence, dormitories, and water system."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 16,
+  "category": "heirlooms-of-honor",
+  "order": 11,
   "title": {
     "en": "Deed of Sale of Land in Favor of Rizal in Dapitan"
+  },
+  "cardImage": "cards/deed-of-sale-dapitan.webp",
+  "objectType": {
+    "en": "Deed of Sale"
+  },
+  "description": {
+    "en": "When Rizal won the lottery in 1892, a portion of his winnings was put to acquire a property in Talisay. Where he built his Casa Residencia, Casa Cuadrada and Casa Redonda. Also situated in the area is the waterworks made by Rizal with the help of his students in 1895. This supplied water to his farm and house.\n\nIn a deed of sale of land, the area was owned by Cosme Borromeo, a native from Cebu and resident of Dapitan. Originally, the land was prized at 90 pesos but was reduced to 60 pesos:\n\n**“We hereby declare, as a consequence of this transfer of the land in Linao and several other parcels of lesser importance, the amount of ninety pesos (90) previously owned by Cosmeo Borromeo y Galan to Jose Rizal is hereby reduced to sixty pesos (60) only, and the receipt issued by the said Cosme Borromeo in respect of the former amount is consequently rendered null and void.”**\n\nTranslated from the Original Deed of Land by Pamela Bigornia"
   },
   "images": [
     {
@@ -17,11 +27,12 @@
       "alt": "Closing page of the Dapitan deed of sale with signatures, seals, and the notary's attestation"
     }
   ],
+  "rights": "Lopez Museum and Library / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "casa-residencia",
     "loteria-nacional-filipina",
     "deed-of-sale-linao"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

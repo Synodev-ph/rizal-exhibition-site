@@ -1,25 +1,37 @@
 {
   "id": "loteria-nacional-filipina",
+  "seoDescription": {
+    "en": "Rizal shared a 20,000-peso lottery win with Captain Ricardo Carnicero in Dapitan in 1892; his 6,200-peso share helped buy land in Talisay."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 22,
+  "category": "heirlooms-of-honor",
+  "order": 10,
   "title": {
     "en": "Loteria Nacional Filipina"
+  },
+  "cardImage": "cards/loteria-nacional-filipina.webp",
+  "objectType": {
+    "en": "Lottery Tickets"
+  },
+  "description": {
+    "en": "As an *ilustrado* studying abroad, Rizal had many pastimes, which include playing the lottery. Later on, he proved his luck while in exile in Dapitan, Zamboanga del Norte in August 1892. Together with Captain Ricardo Carnicero and a Spaniard residing in Dipolog, Zamboanga del Norte, they won the lottery amounting to 20,000.00 pesos.\n\nRizal’s total share is 6,200 pesos. The 2,000 pesos was given to his father Don Francisco, paid his 200 pesos debt to Jose Basa, and the rest for investing in business and buying a land in Talisay, where the Museo ni Jose Rizal Dapitan now stands.\n\nBy March 1893, he lived in Talisay and was later joined by his family and some relatives from Calamba, Laguna until 1896.\n\n## References\n\nCity of Dapitan Local Government Unit. “Rizal Shrine.” City of Dapitan Local Government Unit. Accessed on September 8, 2026. https://dapitancity.gov.ph/rizal-shrine/\n\nCraig, Austin. *Lineage, Life and Labors of José Rizal, Philippine Patriot.* Philippine Education Company, 1913."
   },
   "images": [
     {
       "src": "loteria-nacional-filipina/tickets.webp",
-      "alt": "Sheet of Loteria Nacional Filipina tickets printed with serial numbers, prize tables, and decorative borders"
+      "alt": "Sheet of Loteria Nacional Filipina tickets printed with serial numbers, prize tables, and decorative borders",
+      "deepZoom": true
     },
     {
       "src": "loteria-nacional-filipina/ticket-detail.webp",
       "alt": "Close view of a Loteria Nacional Filipina ticket showing its number, draw details, and printed border"
     }
   ],
+  "rights": "Bayanihan Collectors Club / National Museum of the Philippines",
+  "author": "Reann Clarisse Robes",
   "related": [
     "deed-of-sale-dapitan",
     "deed-of-sale-linao"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

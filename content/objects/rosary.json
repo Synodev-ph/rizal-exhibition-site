@@ -1,22 +1,34 @@
 {
   "id": "rosary",
+  "seoDescription": {
+    "en": "Owned by Rizal's father and kept by Rizal in Fort Santiago, this wooden-bead rosary later passed to his sister Maria and the Ateneo de Manila archives."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 27,
+  "category": "heirlooms-of-honor",
+  "order": 4,
   "title": {
     "en": "Rosary"
+  },
+  "cardImage": "cards/rosary.webp",
+  "objectType": {
+    "en": "Rosary"
+  },
+  "description": {
+    "en": "In a 1998 letter of donation addressed to the archivist of the University Archives, Fr. Jose Cruz, S.J., former President of Ateneo de Manila University, wrote that the rosary was originally owned by Rizal’s father and kept by Rizal while he was in confinement in Fort Santiago. After Rizal’s execution, it was kept by Maria Rizal, Rizal’s sister and Fr. Cruz’s grandmother, who then handed the rosary to him since he was the one who took on the religious vocation in their family. Moreover, having a rosary in the pocket has been an Atenean tradition as a symbol of devotion to the Virgin Mary until the present.\n\nRizal’s rosary is a five-decade rosary made of wooden beads and copper-based chains, a crucifix, and a centerpiece. The recto side of the crucifix has embossed icons or symbols of the following, from top to bottom: ‘INRI’ which is an acronym of the Latin phrase ‘*Iesus Nazarenus, Rex Iudaeorum,’* which translates to ‘Jesus of Nazareth, King of the Jews’; the Crucified Christ with rays behind His head and drops of blood dripping from both hands; and a skull with crossbones underneath it which symbolize Christ’s victory over death and reminder of mortality (*memento mori*) commonly seen in Christian art.\n\nOn the other hand, the verso side of the crucifix has the following symbols, from top to bottom: a crown of thorns that was placed on Jesus’ head to mock Him as the King of the Jews; carpentry tools used in the crucifixion that are placed on the left (hammer) and right (pliers) of the inscription ‘MISSION,’ which probably refers to the Jesuit missions during the 19th century; a ladder probably referencing Jacob’s dream in Genesis Chapter 18 where he saw a ladder reaching the heavens and later on fulfilled by Jesus as the Son of Man (the “Ladder”), connecting humanity and God, as He testified in John Chapter 1 Verse 51; and three spears which presumably symbolize the following: one with a sponge containing the sour wine for Jesus to drink when He said “I thirst”; one with a metal point used to pierce the side of Jesus where blood and water flowed out; and one that is bent which seems to be a flagrum whip or Roman scourge that was used when Jesus was scourged at a pillar. These symbols are written on the four Gospels—Mark, Matthew, John, and Luke—describing the passion and death of Jesus.\n\nThe centerpiece is a traditional Catholic Marian symbol that is an openwork monogram of combined letters A and M to stand for *Auspice Maria,* a Latin phrase that means ‘under the protection of Mary,’ and topped with a crown symbolizing the Queenship of Mary.\n\nWith these symbols, it is possible that the rosary is made by the Jesuits who returned to the Philippines in the late 19th century and who were known to have influences on Rizal in his younger years and even before his death.\n\nIt is currently displayed at the University Archives of the Ateneo de Manila University with caption as follows:\n\nThe rosary used by Dr. Jose Rizal while in his cell in Fort Santiago awaiting his execution. This rosary was later kept by his sister, Maria, the grandmother of Rev. Jose A. Cruz, SJ.\n\n## References\n\nArcilla, Jose. \"Jesuit Mission Policies in the Philippines (1859 - 1899),\" Philippine Studies: Historical and Ethnographic Viewpoints: Vol. 27: No. 2, Article 4. Ateneo de Manila University, 2013. DOI: https://doi.org/10.13185/2244-1638.3986\n\nBantug, Asuncion L. *Lolo José: An intimate and illustrated portrait of José Rizal*. Second Edition. Vibal, 2008.\n\nFyre, Peggy. Catholic Answers. Accessed on 25 September 2026. https://www.catholic.com/qa/why-skulls-are-depicted-in-catholic-artwork\n\nMagadia, Jojo. Ateneo de Manila. Accessed on 25 September 2026. https://www.ateneo.edu/about/culture-traditions/mary-for-you\n\nThierfelder, Grace. The Catholic Company. March 14, 2026. https://www.catholiccompany.com/blogs/get-fed/what-is-the-auspice-maria\n\nUnited States Conference of Catholic Bishops. Accessed on 25 September 2026. https://bible.usccb.org/bible/john/19"
   },
   "images": [
     {
       "src": "rosary/front.webp",
-      "alt": "Rosary of dark round beads with a silver crucifix and connecting chain, laid on white tissue"
+      "alt": "Rosary of dark round beads with a silver crucifix and connecting chain, laid on white tissue",
+      "deepZoom": true
     }
   ],
+  "rights": "Ateneo de Manila University / National Museum of the Philippines",
+  "author": "Mariah Camille T. Calanno",
   "related": [
     "mi-ultimo-adios",
     "estampita",
     "ancora-de-salvacion"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

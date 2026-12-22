@@ -74,6 +74,11 @@ function entryFor(src) {
   return entry;
 }
 
+export function imageAspect(src) {
+  const { width, height } = entryFor(src);
+  return width / height;
+}
+
 export function imageUrl(site, src) {
   return site.basePath + entryFor(src).fullUrl;
 }

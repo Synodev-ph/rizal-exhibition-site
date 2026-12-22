@@ -1,15 +1,26 @@
 {
   "id": "escritorio",
+  "seoDescription": {
+    "en": "Believed to be Rizal's own writing desk, this 19th-century hardwood tambour desk is displayed in the Boy's Room gallery of his Calamba home."
+  },
   "section": "hero",
-  "category": "early-life",
-  "order": 2,
+  "category": "heirlooms-of-honor",
+  "order": 1,
   "title": {
     "en": "Escritorio"
+  },
+  "cardImage": "cards/escritorio.webp",
+  "objectType": {
+    "en": "Writing Desk"
+  },
+  "description": {
+    "en": "In the quiet town of Calamba, Laguna, beside the St. John the Baptist Church stands the *Museo ni Jose Rizal*. Known to locals as the *Bahay ni Rizal*, the house was a restoration—led by National Artist for Architecture Juan F. Nakpil—of the Mercados’ ancestral *Bahay na Bato* where the Philippine National Hero, Jose Rizal, was born. After its reconstruction and inauguration in 1950, the house was declared as a National Shrine by the Philippines Historical Committee (now the National Historical Commission of the Philippines) in recognition of its significance to the life of Rizal, and the events leading to the nation’s struggle for freedom and independence. Today, the house-turned-museum stands among the three (3) National Shrines dedicated to the National Hero.\n\nThe *Museo ni Jose Rizal* features six (6) galleries depicting Rizal’s life from birth until his martyrdom. It houses many relics of the National Hero—his works, photographs, and personnel effects. Among them, sitting atop a table by the window in the Boy’s Room gallery, is an *escritorio* (writing desk) believed to be used by Rizal.\n\nThe *escritorio* is a 19th century tambour writing desk made of hardwood, measuring about 23 cm tall and 46.4 cm long, and shaped like a modern typewriter. The desk’s wooden parts were fixed using half-blind dovetail joints, save from the front cover which is attached to the body using two hinges on each side. Its top cover features a roll-type shutter composed of a series of wooden sticks, few of which were missing, supported by a hole-punctured fabric underneath. Just below the shutter on the front cover’s middle section is a tarnished blank brass cartouche meant for engraving the owner's name or symbols. Directly below it, along the lower edge is a rectangular brass plate with the faded engraving of the words “Rizal’s Writing Desk.” On its base is a drawer adorned with a tarnished brass plate with a keyhole and a missing handle.\n\nOver the years, the *escritorio* has lost its functionality. Yet, even with its drawers remaining closed, it provides a window into a bygone era—offering a view of Rizal's education and literary endeavors. It serves as a reminder of the hero’s journey, from his early writing lessons given by his mother, to his first works that earned him acclaim, culminating in his *magnum opus* that awakened and inspired a nation.\n\n## References\n\nNakpil, Juan F. “A Home Restored For A Hero.” *The Sunday Times Magazine*. January 3, 1971."
   },
   "images": [
     {
       "src": "escritorio/front.webp",
-      "alt": "Wooden escritorio opened to show its sloping writing surface, small drawers, and fitted compartments"
+      "alt": "Wooden escritorio opened to show its sloping writing surface, small drawers, and fitted compartments",
+      "deepZoom": true
     },
     {
       "src": "escritorio/view-1.webp",
@@ -24,10 +35,11 @@
       "alt": "Close view of the escritorio's ribbed writing surface and the small compartments beneath the lid"
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
+  "author": "Bernie A. Eroles",
   "related": [
     "binoculars",
     "writing-board-and-easel"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

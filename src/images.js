@@ -40,7 +40,7 @@ const DZ_TILE_SIZE = 254;
 const DZ_OVERLAP = 1;
 const DZ_CODEC = { quality: 80, mozjpeg: true };
 // JPEG tiles have no alpha: flatten cut-outs onto the viewer background.
-const DZ_BACKGROUND = "#151616";
+const DZ_BACKGROUND = "#4d4c4c";
 
 const DZ_CONFIG_KEY = createHash("md5")
   .update(JSON.stringify({ DZ_TILE_SIZE, DZ_OVERLAP, DZ_CODEC, DZ_BACKGROUND }))

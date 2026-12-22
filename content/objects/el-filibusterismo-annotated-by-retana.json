@@ -1,10 +1,20 @@
 {
   "id": "el-filibusterismo-annotated-by-retana",
+  "seoDescription": {
+    "en": "This copy of El Filibusterismo bears a 1892 note by Wenceslao Retana, the journalist and critic who later wrote a biography of Rizal."
+  },
   "section": "hero",
-  "category": "formation-of-a-hero",
-  "order": 4,
+  "category": "instruments-of-mission",
+  "order": 21,
   "title": {
     "en": "El Filibusterismo, with Notes by Wenceslao Retana"
+  },
+  "cardImage": "cards/el-filibusterismo-annotated-by-retana.webp",
+  "objectType": {
+    "en": "Novel"
+  },
+  "description": {
+    "en": "Apart from the original manuscript of the *Fili* under the holdings of the National Library of the Philippines, this specific copy bears utmost importance with a note from Wenceslao Retana:\n\n***Cerca de un año he estado buscando en […] este libro; mi librero, Fé, lo pidió inútilmente a los principales establecimientos de Europa. «... por uña...», pensé; y al terminar la impresión del tomo Avisos y Profecías, determiné no ponerlo a la venta pública, reservándome el derecho de venderlo tan solo a quien yo quisiera. La noche del 27 de este mes vino a visitarme Changco, cura indio, y me pidió un ejemplar de Avisos; manifestéle que solo se lo daría a cambio de un ejemplar de El Filibusterismo. Prometiómelo, y en la noche del 29, o sea a las 48 horas, vino a verme Dominador Gómez, mestizo, de parte de Changco, y me presentó este ejemplar. A cambio del mismo, dile yo uno de Avisos y Profecías.***\n\n***Madrid, 30 de noviembre de 1892.***\n\n***W. E. Retana***\n\nTranslated by Victor Blanco\n\n**For nearly a year I searched for this book in [vain?]; my bookseller, Fé, requested it without success from the principal establishments of Europe. [... for a...], I thought; and when the printing of the volume Avisos y Profecías was completed, I decided not to put it on public sale, reserving for myself the right to sell it only to whomever I chose. On the night of the 27th of this month, Changco, an Indian priest, came to visit me and asked me for a copy of Avisos: I told him I would only give him one in exchange for a copy of El Filibusterismo: he promised me one, and on the night of the 29th, that is, 48 hours later, Dominador Gómez, a mestizo, came to see me on Changco’s behalf and presented me with this copy. In exchange for it, I gave him one of Avisos y Profecías.**\n\n**Madrid, 30 November 1892.**\n\n**W. E. Retana**\n\nRetana is a Spanish journalist who accused Rizal’s family for not paying rent, which led to their eviction from their Calamba residence, which he published through *La Politica*. This led to Rizal challenging him in a duel, and Retana eventually apologized.\n\nBy 1907, Retana published his biography on Rizal, *Vida y escritos del Dr. Jose Rizal*. The book contained letters to and from Rizal, most of which were first seen in his book.\n\nHis search for the *Fili* showed how the novel was sought after not just by supporters or interested in Rizal, but as well as his critics. Retana may not have been Rizal’s friend at first and his contemporary, but he was able to provide the first biographical account of Rizal’s life in the lens of a Spaniard.\n\n## References\n\nBunye, Ignacio R. “The aborted Rizal-Antonio Luna duel.” Manila Bulletin (Manila), January 4, 2021. https://mb.com.ph/2021/1/4/the-aborted-rizal-antonio-luna-duel\n\nSchumacher, John N. \"Wenceslao E. Retana: An Histioriographical Study.\" Philippine Studies: Historical and Ethnographic Viewpoints Vol. 10: No. 4, Article 2 (1962): 550-576. https://doi.org/10.13185/2244-1638.2852."
   },
   "images": [
     {
@@ -13,10 +23,11 @@
       "deepZoom": true
     }
   ],
+  "rights": "National Library of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse Robes",
   "related": [
     "el-filibusterismo",
     "noli-me-tangere"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

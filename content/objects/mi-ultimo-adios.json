@@ -1,10 +1,20 @@
 {
   "id": "mi-ultimo-adios",
+  "seoDescription": {
+    "en": "Rizal's farewell poem, written in Fort Santiago and hidden in his alcohol stove, was published in 1898 and translated worldwide."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 23,
+  "category": "remnants-of-sacrifice",
+  "order": 24,
   "title": {
     "en": "Mi Último Adiós"
+  },
+  "cardImage": "cards/mi-ultimo-adios.webp",
+  "objectType": {
+    "en": "Manuscript"
+  },
+  "description": {
+    "en": "This final literary piece of Rizal was written under the confines of Fort Santiago, Intramuros. It is a fourteen-stanza poem of five lines each, handwritten in fine script on a small sheet of paper measuring 15.5 cm x 9.5 cm.\n\nRizal hid it in his portable alcohol stove and turned it over to her sisters on the day before his execution. Mariano Ponce was the first to publish the work and went out to Hong Kong with an initial title of *Mi Ultimo Pensamiento* (My Last Thought). On 25 September 1898, the work was published through *La Independencia* with a new title, *Mi Ultimo Adios* (My Last Farewell). This title was attributed to Fr. Mariano Dacanay and a Mr. Vargas from Tondo, Manila, who added it to the copy that was distributed in Bilibid Prison in January 1897 where they are being detained.\n\nThe work has been translated in many languages, but it is in the Tagalog language that had much of an impact. This illumined and resuscitated Andres Bonifacio and the rest of the Katipunan (KKK) for their desire of freedom. His last farewell served as a catalyst for people who value nobleness, justice, and harmony.\n\nIt should be noted, however, that Rizal’s influence did not end in his death. This masterpiece reached Indonesia in a time when the country came into the hands of the Japanese. The poem was translated by Rosihan Anwar in 1944 and was recited by Indonesian freedom fighters.\n\nThe original copy of the poem is now displayed at the Permanent Gallery of the National Library of the Philippines, along with his novels *Noli Me Tangere* and *El Filibusterismo.*\n\n## References\n\nSta. Maria, Felice Prudente. *In Excelsis: The Mission of Jose P. Rizal, Humanist, and the Philippine National Hero.* Studio 5 Designs, 1996.\n\nNery, John. *Revolutionary Spirit: Jose Rizal in Southeast Asia*. ISEAS Publishing, 2011.\n\n—. “Forward, attack, lunge!” Inquirer.Net. Inquirer Interactive, Inc. August 2, 2011. https://opinion.inquirer.net/9119/forward-attack-lunge"
   },
   "images": [
     {
@@ -17,11 +27,12 @@
       "alt": "Second page of the Mi Último Adiós manuscript with the poem's closing lines"
     }
   ],
+  "rights": "National Library of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "portable-stove",
     "rosary",
     "estampita"
   ],
-  "featured": true,
-  "draft": true
+  "featured": true
 }

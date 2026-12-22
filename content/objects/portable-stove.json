@@ -1,21 +1,33 @@
 {
   "id": "portable-stove",
+  "seoDescription": {
+    "en": "Rizal hid his final poem Mi Ultimo Adios in this alcohol stove, a gift from the Pardo de Taveras; the original is at the Ateneo de Manila University."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 25,
+  "category": "remnants-of-sacrifice",
+  "order": 8,
   "title": {
     "en": "Portable Stove"
+  },
+  "cardImage": "cards/portable-stove.webp",
+  "objectType": {
+    "en": "Alcohol Stove"
+  },
+  "description": {
+    "en": "On the eve of his execution, Rizal made his final poem *Mi Ultimo Adios* (My Last Farewell), folded neatly and hidden inside the portable alcohol stove—a gift to him by the Pardo de Taveras as a food warmer while in prison.\n\nThe original alcohol stove now resides at the Rizal Library of the Ateneo de Manila University, which forms part of their *Jose Rizal and the Rizal Library* Exhibition. A replica from the same period is exhibited at Silid Kabayanihan of Museo ni Jose Rizal Fort Santiago.\n\n## References\n\nSta. Maria, Felice Prudente. *In Excelsis: The Mission of Jose P. Rizal, Humanist, and the Philippine National Hero.* Studio 5 Designs, 1996."
   },
   "images": [
     {
       "src": "portable-stove/front.webp",
-      "alt": "Small brass portable stove with a cylindrical body, pierced lid, and curved handle, set on a red display cloth"
+      "alt": "Small brass portable stove with a cylindrical body, pierced lid, and curved handle, set on a red display cloth",
+      "deepZoom": true
     }
   ],
+  "rights": "Ateneo de Manila University / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "mi-ultimo-adios",
     "flambrera"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

@@ -1,21 +1,33 @@
 {
   "id": "flambrera",
+  "seoDescription": {
+    "en": "This two-tiered lunch box carried Rizal's meals during his detention at Fort Santiago; his sister Trinidad kept it and donated it in 1948."
+  },
   "section": "hero",
-  "category": "exile-and-martyrdom",
-  "order": 20,
+  "category": "heirlooms-of-honor",
+  "order": 3,
   "title": {
     "en": "Flambrera"
+  },
+  "cardImage": "cards/flambrera.webp",
+  "objectType": {
+    "en": "Lunch Box"
+  },
+  "description": {
+    "en": "This two-tiered lunch box was used by Jose Rizal during his imprisonment at Fort Santiago, Intramuros. After his execution, it was kept by his sister Trinidad and, in 1948, donated by Purisima Villaroman, a descendant of Saturnina Rizal, to the National Historical Commission.\n\nThe typewritten description is placed on the body of the lunchbox describing its story during Rizal’s imprisonment.\n\n***Historica Flambrera Fue usada para llevar las comidas del Dr. Jose Rizal, mientras estuvo detenido en la Fuerza de Santiago el año 1896. Despues de su fusilamiento esta FIAMBRERA lo guardó para si con grari afecto su hermana la Srta. TRINIDAD RIZAL. Recientemente dicha FIAMBRERA ha sido ideatificada por aqurl que fué uno de sus ex-discípulos en Dapitan, el difruto Gobernador JOSE ASENIERO de Zamboanga, qui (…) afirma que él era entonces quien servía de conductor diario de las comidas de(..)nuestro compatriota, esta misma FIAMBRERA, es objeto de espontánea donación a la “Colección Rizaliana” de nuestro Gobierno, por los que fueron herederos y protegidos de la ya citada hermana de nuestro Héroe Nacional. José Monte Cruz y Josefa Eguía de Monte Cruz Manila, Julio 1954***\n\nTranslated by Victor Blanco\n\n**This fiambrera was used to carry the meals of Dr José Rizal during his detention at Fort Santiago in 1896. After his execution by firing squad, his sister, Miss Trinidad Rizal, kept it for herself with great affection.**\n\n**The fiambrera was recently identified by one of Rizal's former pupils in Dapitan, the late Governor José Aseniero of Zamboanga, who [...] states that he was at that time the one who delivered our compatriot's meals each day. This same fiambrera is now voluntarily donated to the \"Rizaliana Collection\" of our Government by those who were the heirs and protégés of the aforementioned sister of our National Hero.**\n\n**José Monte Cruz and Josefa Eguía de Monte Cruz**\n\n**Manila, July 1954**"
   },
   "images": [
     {
       "src": "flambrera/front.webp",
-      "alt": "Blue-enamel flambrera with a fitted lid, side handles, and a woven band around its lower body"
+      "alt": "Blue-enamel flambrera with a fitted lid, side handles, and a woven band around its lower body",
+      "deepZoom": true
     }
   ],
+  "rights": "National Historical Commission of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "table",
     "portable-stove"
   ],
-  "featured": false,
-  "draft": true
+  "featured": false
 }

@@ -1,10 +1,20 @@
 {
   "id": "noli-me-tangere",
+  "seoDescription": {
+    "en": "Printed in Berlin in 1887, Rizal's first novel exposed colonial abuses and was condemned and censored by church and Spanish authorities."
+  },
   "section": "hero",
-  "category": "formation-of-a-hero",
-  "order": 7,
+  "category": "instruments-of-mission",
+  "order": 17,
   "title": {
     "en": "Noli Me Tangere"
+  },
+  "cardImage": "cards/noli-me-tangere.webp",
+  "objectType": {
+    "en": "Novel"
+  },
+  "description": {
+    "en": "In a small printing shop in Berlin, Germany named *Berliner Buchdruckerei-Aktien-Gesellschaft Strerinnen-Schule des Lette-Vereins,* the *Noli Me Tangere* was published.\n\nIn the earlier months of its publication in 1887, Rizal wondered about the effect of his novel citing the present situation of his country parallel to Johannes Nordmann’s novel *Frühlingsnächte in Salamanca* (Spring Nights in Salamanca).\n\nIn a letter to Nordmann in June 1887, Rizal asked the journalist:\n\n**“You have written an excellent description of the past of the monasteries and yet you suffered so much. What will I suffer for having written about the present situation of our monasteries in a mediocre novel?”**\n\n**“Sie haben eine vortreffliche Schilderung der Vergangenheit der Klöster geschrieben und dennoch mussten Sie so viel leiden; was werde ich leiden, ich der die Gegenwart unserer Klöster in einem mittelmässigen Romane geschrieben habe?”**\n\nAs a form of gratitude, one of the first people in Rizal’s life to receive a fresh-from-the-press and autographed copy was Dr. Maximo Viola, who lent Rizal money for its publication. Not only that, Rizal also gave him the galley proofs of the novel.\n\nRizal also sent copies to Blumentritt, his German scientist friends, the Filipinos of the Propaganda Movement, and other expatriates.\n\nHowever, the celebration for its publication did not last long. In the Philippines, the novel was deemed taboo and was censored by the church. Monsignor Pedro Payo, O.P. ordered a committee to review the book and garnered a unanimous verdict of heretical, impious, scandalous, antipatriotic, subversive to public order, and injurious to the Spanish government. They believed that its circulation would cause damage to the faith and morals of the natives for Spain.\n\nAccording to the family legend described by Bantug (2008), Doña Concha Leyba de Martinez, Rizal’s aunt, who, upon receiving an early volume, buried many copies to the ground and only unearthed them to trusted compatriots.\n\nHaving been censored, there were those who suffered the Spanish government’s wrath and were either jailed or raided for having possessed the novel. Laurencio Viado, a medical student, was the first to be jailed. There were those who had their houses ransacked over the suspicion of possessing the novel. This led Rizal to ask his friend, Jose Basa, in his letter in January 1889 to stop sending copies of the novel from Hong Kong to the Philippines, as he believed that it may be burned.\n\nThis ignited a worldwide movement to defend Rizal and his novel: Minister Segismundo Moret in Spain; Ferdinand Blumentritt in Germany; William Dean Howells in the United States; and in various Filipino colonies by Basa, Juan Luna, Mariano Ponce, and Graciano Lopez Jaena.\n\nBut there was one who made a lot of noise—Marcelo H. del Pilar, who said that the censorship wanted *Noli me Tangere* (Touch me Not) to be *Noli me Legere* (Read me Not).\n\nDespite this, Rizal’s morale did not waver. He may have expected the reaction, as he stated in a letter to Blumentritt on 21 March 1887:\n\n**“The government and the friars will probably attack the work, refuting my arguments; but I trust in the God of Truth and in the persons who have seen our sufferings at close range. Here I answer all the false concepts which have been formed against us and all the insults which have been intended to belittle us.”**\n\nRizal’s first novel marked the beginning of a more serious persecution he had to face, but he welcomed it all for his motherland and his fellow Filipinos deserving of mutual respect.\n\n## References\n\nBantug, Asuncion L. *Lolo José: An intimate and illustrated portrait of José Rizal*. Second Edition. Vibal, 2008.\n\nBacareza, Hermógenes E. “Rizal, the Initiator of Philippine-German Cultural Relations.” In *Jose Rizal in Germany*. Inter Nationes, 1986.\n\nDomingo, Benjamin. Rizal in Germany. Foreign Service Institute, 1983.\n\n*Jose Rizal: Correspondence with Fellow Reformist*. National Historical Commission of the Philippines, 2011.\n\nPeñafuerte, Andy III. “Rare Jose Rizal letter discovered in Austria.” GMA News Online. GMA Network, Inc. January 31, 2025. https://www.gmanetwork.com/news/pinoyabroad/dispatch/934738/rare-jose-rizal-letter-discovered-vienna-austria/story/"
   },
   "images": [
     {
@@ -17,11 +27,12 @@
       "alt": "Title page of Noli Me Tangere, published in Berlin in 1887, with the publisher's imprint at the foot"
     }
   ],
+  "rights": "National Library of the Philippines / National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
   "related": [
     "el-filibusterismo",
     "noli-me-tangere-signed-karl-ullmer",
     "sucesos-de-las-islas-filipinas"
   ],
-  "featured": true,
-  "draft": true
+  "featured": true
 }

@@ -140,18 +140,16 @@ export function renderPager({ prev, next, hrefFor, nameFor, nameLang, langFor, a
 </nav>`;
 }
 
-export function renderCollectionCard({ href, media, title, titleLang, subtitle, subtitleLang, has3d }) {
+export function renderCollectionCard({ href, media, title, titleLang, has3d }) {
   const langAttr = titleLang ? ` lang="${esc(titleLang)}"` : "";
-  const subLangAttr = subtitleLang ? ` lang="${esc(subtitleLang)}"` : "";
-  const subtitleEl = `\n      <span class="collection-card__en"${subLangAttr}>${subtitle ? esc(subtitle) : ""}</span>`;
-  const badge = has3d ? `\n      <span class="collection-card__badge">3D</span>` : "";
+  const badge = has3d ? `\n        <span class="collection-card__badge">3D</span>` : "";
   return `<li class="collection-card">
   <a class="collection-card__link" href="${esc(href)}">
     <span class="collection-card__media">${media}</span>
     <span class="collection-card__body">
       <span class="collection-card__title-row">
         <span class="collection-card__native"${langAttr}>${esc(title)}</span>${badge}
-      </span>${subtitleEl}
+      </span>
     </span>
   </a>
 </li>`;
@@ -180,7 +178,7 @@ export function objectLead(obj) {
 export function objectCard(site, obj) {
   const media = renderImage({
     site,
-    image: obj.images[0],
+    image: obj.cardImage ? { ...obj.images[0], src: obj.cardImage, credit: undefined } : obj.images[0],
     className: "collection-card__img",
     sizes: "(min-width: 36rem) 16rem, (min-width: 24.5rem) calc((100vw - 4.5rem) / 2), calc(100vw - 3rem)",
     dataVt: vtName("obj", obj.id),
@@ -191,8 +189,6 @@ export function objectCard(site, obj) {
     media,
     title: lead.name,
     titleLang: lead.lang,
-    subtitle: lead.lang ? (obj.title.en ?? "") : (obj.title.note ?? ""),
-    subtitleLang: undefined,
     has3d: Boolean(obj.model3d),
   });
 }
@@ -200,7 +196,7 @@ export function objectCard(site, obj) {
 export function personCard(site, person) {
   const media = renderImage({
     site,
-    image: person.portrait,
+    image: person.cardImage ? { ...person.portrait, src: person.cardImage, credit: undefined } : person.portrait,
     className: "collection-card__img collection-card__img--fill",
     sizes: "(min-width: 36rem) 16rem, (min-width: 24.5rem) calc((100vw - 4.5rem) / 2), calc(100vw - 3rem)",
     dataVt: vtName("person", person.id),
@@ -209,6 +205,5 @@ export function personCard(site, person) {
     href: localizeHref(`/${person.section}/${person.id}/`),
     media,
     title: person.name,
-    subtitle: pick(person.role),
   });
 }

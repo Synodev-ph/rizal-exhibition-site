@@ -392,7 +392,7 @@
 
 .match {
   --puzzle-ar: 1.5;
-  --match-photo-bg: #4f504a;
+  --match-photo-bg: var(--exhibit-frame-dark);
   --match-tray-h: 5rem;
 }
 
@@ -684,7 +684,7 @@
   min-height: 0;
   overflow: hidden;
   padding: var(--space-m);
-  background: var(--match-photo-bg, #4f504a);
+  background: var(--match-photo-bg, var(--exhibit-frame-dark));
   border-radius: 12px;
   box-shadow: 0 12px 48px rgb(0 0 0 / 45%);
 }
