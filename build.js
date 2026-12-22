@@ -399,7 +399,7 @@ export async function build() {
         path: `/essays/${essay.slug}/`,
         title: essayTitle(essay, site),
         description: essayDescription(essay),
-        image: ogImage(site, { src: essay.heroImage, alt: essay.heroImageAlt }),
+        image: essay.heroImage ? ogImage(site, { src: essay.heroImage, alt: essay.heroImageAlt }) : undefined,
         content: renderEssay({ site, essay, section, prev, next }),
       }),
     });

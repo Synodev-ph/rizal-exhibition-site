@@ -543,11 +543,15 @@ function validateEssay(errors, file, essay, assetsDir) {
   if (fm.heroImageFit !== undefined && !ESSAY_HERO_FITS.includes(fm.heroImageFit)) {
     errors.add(file, "heroImageFit", `must be one of ${ESSAY_HERO_FITS.join(", ")}`);
   }
-  if (reqString(errors, file, fm, "heroImage")) {
-    checkImagePath(errors, file, "heroImage", fm.heroImage, assetsDir);
-  }
-  if (!isNonEmptyString(fm.heroImageAlt)) {
-    errors.add(file, "heroImageAlt", "missing or empty alt text for heroImage");
+  if (fm.heroImage !== undefined) {
+    if (reqString(errors, file, fm, "heroImage")) {
+      checkImagePath(errors, file, "heroImage", fm.heroImage, assetsDir);
+    }
+    if (!isNonEmptyString(fm.heroImageAlt)) {
+      errors.add(file, "heroImageAlt", "missing or empty alt text for heroImage");
+    }
+  } else if (fm.heroImageAlt !== undefined) {
+    errors.add(file, "heroImageAlt", "present without heroImage - remove it or add a heroImage");
   }
   if (!isNonEmptyString(essay.body)) {
     errors.add(file, "body", "essay has no body text");

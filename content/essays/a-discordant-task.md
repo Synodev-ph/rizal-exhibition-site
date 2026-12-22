@@ -1,0 +1,25 @@
+---
+title: "A Discordant Task"
+slug: a-discordant-task
+section: hero
+summary: "Historian Regalado Trota Jose Jr. reflects on Renato Constantino's challenge to make Rizal obsolete and what Rizal's unfinished task of social justice through education demands today."
+order: 0
+author: Regalado Trota Jose Jr.
+seoDescription: "Regalado Trota Jose Jr. on Renato Constantino's challenge to make Rizal obsolete, Spanish-era sources, and education for social justice."
+---
+
+There will be no end to the extolling of Jose Rizal and his contributions to the country and to humanity. Similarly, there will be no end to calls to emulate Rizal and his ideals. We may ask the question, "And how far have we gone in realizing Rizal's dreams?"
+
+One discordant note that resounds in my mind whenever José Rizal is commemorated and praised, is an article by the eminent historian Renato Constantino, first published in *This Week* (*Manila Chronicle*), June 14, 1959, 67 years ago. It has the rather upsetting title “Our Task: to Make Rizal obsolete.” According to Constantino, "That the comments [Rizal] made on that [Spanish] period are applicable to ours shows that Philippine society has changed very little from his time." Therefore, "if we want to follow his [Rizal's] footsteps, our task is clear. That task is to make Rizal obsolete. To do this, we must eradicate the ills of present-day society so that Rizal's teachings will become what they were meant to be, a mirror of the past; and the future Philippine society, a realization of Rizal's dream." Following this, "Rizal would then be obsolete as a critic of the present although he will forever remain the courageous and wise commentator of the past whose life and works guided his people to worthy achievements."
+
+This thought keys in with the words delivered by a president of a Philippine university a few weeks ago, at the Bantayog ng mga Bayani (Monument of the Heroes) in Quezon City. The Bantayog enshrines the names of those who gave up their lives (or whose bodies could not be found) in the struggle against the dictatorship during the Martial Law years. The president wished that a former president of the same university newly inscribed in the shrine would be the last such president to be included in the Bantayog. This was because the conditions that brought about the oppression that called for martyrs then should in the future have been made obsolete through the active role of the University, that would then produce a new breed of heroes.
+
+With this background, I would like to reflect very briefly on two aspects that impact our society. First, our hospitality, which is our pride and prime tourist-drawer. If we are hospitable, then why do out-of-towners (the so-called *promdi*) feel intimidated in our universities, such that they have to join exclusive clubs that resort to extraordinary initiation rites in order to feel 'accepted'? To this day, there are so many societies that thrive on an exclusiveness, pomp, and ostentation that would dissuade Rizal from joining them if he were alive today.
+
+Second, Rizal's call to study our culture has fallen on various soils, fertile and then less so. Ironically, Filipinos know Rizal through his translations into English and other languages, but not through his original Spanish. We steadfastly refuse to study our history using original sources in Spanish—'the language of our oppressors'—so that we lag far behind foreign scholars earning their PhDs writing about us with so much more nuance and depth because of their discipline.
+
+Even the religious orders in the Philippines—for whom it would be to their best interest that critical studies be made on their work in colonial times—are ominously silent. The universities and institutes of higher learning administered by the religious congregations are forfeiting their right to a more balanced view of their role in colonial history, by their flaccid promotion and study of their unmatched rare bibliographical and archival collections. The archival sources preserved in many parts of the country—albeit in various stages between decay and conservation—that have yet to be mined by local scholars, are now slowly becoming the beneficiaries of foreign agencies. And when they are digitized and made accessible, Rizal would grimace at looking who will be the first ones to avail of these resources.
+
+Thanks to Rizal, we are making—have been making—great strides in recovering our cultural heritage. But this is only as far as we are willing to lift off the veil of illiteracy in Spanish. Paraphrasing the New Testament, the publicans and the harlots—our former colonizers and masters (Spanish, American, and yes Japanese)—are proceeding posthaste to the kingdom—knowledge of the Philippines—ahead of us, who are blinded by our self-righteousness.
+
+And that is why the singular goal that Rizal set for us more than a century ago—social justice through education—is still way beyond the horizon. If we are to continue honoring Rizal as a hero, what task are we then to take on?
