@@ -2,6 +2,10 @@
   position: relative;
 }
 
+.object-gallery__stage {
+  position: relative;
+}
+
 .object-gallery__slides {
   cursor: zoom-in;
 }
@@ -199,6 +203,32 @@
   padding: var(--space-s) var(--space-m);
   background: #0d0d0d;
   border-top: 1px solid color-mix(in srgb, var(--ghost-white) 12%, transparent);
+}
+
+.viewer__caption {
+  max-width: 72ch;
+  margin: 0 auto var(--space-xs);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ghost-white) 82%, transparent);
+  text-align: center;
+}
+
+.viewer__caption[hidden] {
+  display: none;
+}
+
+.viewer__caption p {
+  margin: 0 0 var(--space-2xs);
+}
+
+.viewer__caption p:first-child {
+  font-weight: 600;
+  color: var(--ghost-white);
+}
+
+.viewer__caption p:last-child {
+  margin-bottom: 0;
 }
 
 .viewer__credit {

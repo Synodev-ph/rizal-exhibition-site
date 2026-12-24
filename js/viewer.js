@@ -65,6 +65,7 @@ let videoEl;
 let modelViewer;
 let zoombarEl;
 let stripEl;
+let captionEl;
 let creditEl;
 let navPrev;
 let navNext;
@@ -92,6 +93,7 @@ function buildDialog() {
       <button class="viewer__btn viewer__nav viewer__nav--next" type="button" data-act="next">${ICON.next}<span class="visually-hidden">Next image</span></button>
     </div>
     <div class="viewer__footer">
+      <div class="viewer__caption" hidden></div>
       <p class="viewer__credit"></p>
       <ul class="viewer__strip"></ul>
     </div>`;
@@ -102,6 +104,7 @@ function buildDialog() {
   videoEl = dialog.querySelector(".viewer__video");
   zoombarEl = dialog.querySelector(".viewer__zoombar");
   stripEl = dialog.querySelector(".viewer__strip");
+  captionEl = dialog.querySelector(".viewer__caption");
   creditEl = dialog.querySelector(".viewer__credit");
   navPrev = dialog.querySelector(".viewer__nav--prev");
   navNext = dialog.querySelector(".viewer__nav--next");
@@ -182,6 +185,15 @@ function renderStrip() {
 
 function updateChrome() {
   const img = images[index];
+  const lines = Array.isArray(img.caption) ? img.caption : img.caption ? [img.caption] : [];
+  captionEl.replaceChildren(
+    ...lines.map((line) => {
+      const p = document.createElement("p");
+      p.textContent = line;
+      return p;
+    }),
+  );
+  captionEl.hidden = !lines.length;
   creditEl.textContent = img.credit || "";
   creditEl.hidden = !img.credit;
   for (const b of stripEl.querySelectorAll("[data-idx]")) {

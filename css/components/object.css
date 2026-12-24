@@ -190,11 +190,41 @@
   object-position: center 20%;
 }
 
+.object-gallery__caption {
+  padding: var(--space-s) var(--space-s) 0;
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--black-cow);
+}
+
+.object-gallery__caption[hidden] {
+  display: none;
+}
+
+.object-gallery__caption p {
+  margin: 0 0 var(--space-xs);
+  max-width: 72ch;
+}
+
+.object-gallery__caption p:first-child {
+  font-weight: 600;
+  color: var(--heading-on-light);
+}
+
+.object-gallery__caption p:last-child {
+  margin-bottom: 0;
+}
+
 .object-gallery__credit {
   margin: 0;
   padding: var(--space-xs) var(--space-s);
   font-size: var(--step--1);
   color: var(--black-cow);
+}
+
+/* Academic records are document scans: show every page whole, never cropped. */
+.object-gallery[data-object="academic-records"] .object-gallery__thumb-img {
+  object-fit: contain;
 }
 
 .object-gallery__thumbs {

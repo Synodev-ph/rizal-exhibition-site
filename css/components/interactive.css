@@ -1556,12 +1556,6 @@
   display: none;
 }
 
-/* On mobile the fullscreen control lives outside the zoom stack; drop the
-   matching reset-zoom icon so there is only one fullscreen-style button. */
-.ispy.is-mobile .ispy__zoom [data-ispy-zoom-reset] {
-  display: none;
-}
-
 .ispy__start-btn {
   min-width: 9rem;
   padding: 0.85rem 2rem;
@@ -2124,6 +2118,7 @@ html.ispy-cinema-open body {
   gap: var(--space-m);
   width: min(62rem, 100%);
   height: min(38rem, 100%);
+  min-height: 0;
 }
 
 .ispy-card__stage {

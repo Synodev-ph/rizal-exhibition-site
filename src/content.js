@@ -145,7 +145,7 @@ function validateImage(errors, file, field, img, assetsDir) {
     errors.add(file, field, "must be an object { src, alt, credit?, deepZoom?, position? }");
     return;
   }
-  checkKeys(errors, file, img, ["src", "alt", "credit", "deepZoom", "position"], field);
+  checkKeys(errors, file, img, ["src", "alt", "credit", "caption", "deepZoom", "position"], field);
   if (reqString(errors, file, img, "src") === false) {
     errors.add(file, `${field}.src`, "missing image source");
   } else {
@@ -156,6 +156,12 @@ function validateImage(errors, file, field, img, assetsDir) {
   }
   if (img.credit !== undefined && !isNonEmptyString(img.credit)) {
     errors.add(file, `${field}.credit`, "present but empty — omit the field or fill it in");
+  }
+  if (
+    img.caption !== undefined &&
+    !(Array.isArray(img.caption) && img.caption.length && img.caption.every(isNonEmptyString))
+  ) {
+    errors.add(file, `${field}.caption`, "must be a non-empty array of non-empty strings (one per paragraph)");
   }
   if (img.deepZoom !== undefined && typeof img.deepZoom !== "boolean") {
     errors.add(file, `${field}.deepZoom`, "must be a boolean");

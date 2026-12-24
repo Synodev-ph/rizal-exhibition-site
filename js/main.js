@@ -254,6 +254,7 @@ for (const cta of document.querySelectorAll(".hero-btn[data-video]")) {
 const gallery = document.querySelector(".object-gallery[data-viewer]");
 if (gallery) {
   const slides = [...gallery.querySelectorAll(".object-gallery__slide")];
+  const captions = [...gallery.querySelectorAll("[data-gallery-caption]")];
   const thumbs = [...gallery.querySelectorAll(".object-gallery__thumb[data-slide]")];
   const caption = gallery.querySelector("[data-gallery-credit]");
   const zoomBtn = gallery.querySelector("[data-viewer-zoom]");
@@ -276,6 +277,9 @@ if (gallery) {
     });
     // Video slides use their own native controls; the zoom viewer would overlap them.
     if (zoomBtn) zoomBtn.hidden = slides[current]?.classList.contains("object-gallery__slide--video");
+    for (const el of captions) {
+      el.hidden = (Number(el.getAttribute("data-slide")) || 0) !== current;
+    }
     if (caption) {
       const credit = slides[current]?.getAttribute("data-credit");
       caption.textContent = credit || "";

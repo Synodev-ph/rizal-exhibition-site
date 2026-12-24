@@ -1,0 +1,35 @@
+{
+  "id": "de-la-imitacion-de-cristo",
+  "seoDescription": {
+    "en": "Rizal's personal copy of the Imitation of Christ, given to Josephine Bracken with a handwritten dedication hours before his execution in 1896."
+  },
+  "section": "hero",
+  "category": "heirlooms-of-honor",
+  "order": 32,
+  "title": {
+    "en": "De la Imitación de Cristo y Menosprecio del Mundo"
+  },
+  "cardImage": "cards/de-la-imitacion-de-cristo.webp",
+  "objectType": {
+    "en": "The Imitation of Christ"
+  },
+  "description": {
+    "en": "Hours before Rizal’s execution in Bagumbayan (present day Luneta Park) on 30 December 1896, he married Josephine Bracken in his prison cell. Afterwards, he gave this devotional book with a dedication:\n\n*“To my dear and unhappy wife, Josephine.”*\n\nThis dedicated page was only shown to the public on two occasions in 2019—his 159th birth anniversary and his 123rd death anniversary—due to conservation and preservation reasons.\n\nThe devotional book is attributed to German monk scholar Thomas à Kempis and has been translated in over 50 languages. He copied the Bible by hand four times and immersed himself with the Holy Scripture that led to the creation of the *Imitation of Christ*.\n\nIt is divided into four chapters:\n\n**Admonitions Useful for a Spiritual Life** focuses on renouncing the worldly and stresses the importance of prayer, silence and solitude to achieve this.\n\n**Admonitions Tending to Things Internal** advocates to carry our own crosses and submit to the will of God to attain peace and purity.\n\n**The Inward Speaking of Christ to a Faithful Soul** highlights the importance of trusting Christ fully and not leaning on our own understanding.\n\n**Concerning the Sacrament** explains the significance of the eucharist and how it replenishes one’s soul.\n\nThis copy of Rizal handed over to Josephine was donated to the National Museum of the Philippines in 2016 by Oliver Patrick and Jaimie Eugenio. Although the dedication is no longer shown, the book can still be viewed by the public at Spoliarium Hall, National Museum of Fine Arts, along with the sculpture *Josephine Sleeping* made by Rizal while in exile in Dapitan, Zamboanga del Norte.\n\n## References\n\nHadley, Cheryl. *The Catholic Company*. James Hetzel and Whitley Hetzel. November 22, 2019. https://www.catholiccompany.com/blogs/magazine/imitation-christ-medieval-classic-for-todays-catholic-6546\n\nKempis, Thomas. *The Imitation of Christ*. Translated by Richard Whitford. Peter Pauper Press, 1556. https://archive.org/details/theimitationchri00unknuoft/mode/2up"
+  },
+  "images": [
+    {
+      "src": "de-la-imitacion-de-cristo/front.webp",
+      "alt": "Open copy of De la Imitación de Cristo y Menosprecio del Mundo showing the printed title page and Rizal's handwritten dedication to his wife Josephine, dated 30 December 1896",
+      "deepZoom": true
+    }
+  ],
+  "rights": "National Museum of the Philippines",
+  "author": "Reann Clarisse A. Robes",
+  "related": [
+    "ancora-de-salvacion",
+    "estampita",
+    "josephine-sleeping"
+  ],
+  "featured": false,
+  "unpublished": true
+}

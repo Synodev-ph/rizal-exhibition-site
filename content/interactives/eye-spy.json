@@ -12,21 +12,21 @@
       "object": "rosary",
       "clue": "Beads that counted his prayers.",
       "term": "Rosaryo / Rosario",
-      "at": [1122, 681, 153]
+      "at": [1142, 712, 153]
     },
     {
       "id": "stove",
       "object": "portable-stove",
       "clue": "I kept something warm, and something secret.",
       "term": "Lamparilla or cocinilla de alcohol",
-      "at": [657, 497, 60]
+      "at": [596, 452, 60]
     },
     {
       "id": "poem",
       "object": "mi-ultimo-adios",
       "clue": "His last words, folded small and hidden away.",
       "term": "“My Last Farewell”",
-      "at": [641, 525, 27],
+      "at": [580, 480, 27],
       "inside": "stove"
     },
     {
@@ -34,14 +34,14 @@
       "object": "flambrera",
       "clue": "His meals came to him inside me.",
       "term": "Fiambrera, a food carrier",
-      "at": [150, 718, 104]
+      "at": [150, 742, 104]
     },
     {
       "id": "estampita",
       "object": "estampita",
       "clue": "A small picture, framed in paper lace.",
       "term": "Holy card",
-      "at": [614, 503, 36]
+      "at": [549, 478, 36]
     },
     {
       "id": "imitacion",
@@ -53,21 +53,21 @@
       "image": "eye-spy/imitacion.png",
       "imageAlt": "Illustration of a small devotional book with a gilded cross on its dark cover",
       "href": "/essays/hagase-su-voluntad/",
-      "at": [505, 546, 53]
+      "at": [296, 446, 53]
     },
     {
       "id": "clock",
       "object": "clock",
       "clue": "I counted down his final hours.",
       "term": "Reloj / Orasan",
-      "at": [372, 526, 96]
+      "at": [360, 188, 96]
     },
     {
       "id": "ancora",
       "object": "ancora-de-salvacion",
       "clue": "A prayer book he signed for his sister.",
       "term": "“Anchor of Salvation”, a prayer book",
-      "at": [520, 647, 78]
+      "at": [424, 650, 78]
     }
   ]
 }

@@ -469,7 +469,7 @@ function renderIspy(p) {
   const title = gameTitle(interactive);
   const items = ispyResolveItems(p);
   const sceneUrl = imageUrl(site, interactive.image);
-  const depthUrl = `${site.basePath}img/eye-spy/cell-depth-v3.png`;
+  const depthUrl = `${site.basePath}img/eye-spy/cell-depth-v6.png`;
   const count = items.length;
   const introLines = Array.from({ length: 8 }, (_, i) => `<p>${esc(t(`ispyIntroNarr${i}`))}</p>`).join("");
 
@@ -567,7 +567,6 @@ function renderIspy(p) {
             <button class="ispy__zoom-btn" type="button" data-ispy-zoom-in aria-label="${esc(t("ispyZoomIn"))}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
             <span class="ispy__zoom-level" data-ispy-zoom-level>1×</span>
             <button class="ispy__zoom-btn" type="button" data-ispy-zoom-out aria-label="${esc(t("ispyZoomOut"))}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-            <button class="ispy__zoom-btn" type="button" data-ispy-zoom-reset aria-label="${esc(t("ispyZoomReset"))}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           </div>
           <div class="ispy__start" data-ispy-start>
             <button class="puzzle-btn puzzle-btn--primary ispy__start-btn" type="button" data-ispy-start-btn>${esc(t("ispyStart"))}</button>

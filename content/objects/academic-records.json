@@ -1,0 +1,77 @@
+{
+  "id": "academic-records",
+  "seoDescription": {
+    "en": "Handwritten University of Santo Tomas class lists and grade records documenting Jose Rizal's medical studies from 1878 to 1881."
+  },
+  "section": "hero",
+  "category": "heirlooms-of-honor",
+  "order": 31,
+  "title": {
+    "en": "Academic Records in UST"
+  },
+  "cardImage": "cards/academic-records.webp",
+  "objectType": {
+    "en": "Academic Records"
+  },
+  "description": {
+    "en": "The Universidad de Santo Tomas that Rizal attended was not situated in the now-España, Manila. It was in the confines of Intramuros, particularly in Plaza de Santo Tomas near the original site of Santo Domingo Church.\n\nUpon enrolling in 1877, Rizal's interest was still leaning more on literature than medicine. Like many of his contemporaries who pursued law, Rizal through his father took preparatory courses in Metaphysics, as Don Francisco envisioned his son to have a career and degree in Civil Law, much like his other son, Paciano.\n\nThis would change in 1879, when Rizal chose medicine upon learning about his mother’s deteriorating eyesight. It should be noted, however, that like his classmates, Rizal struggled with medicine. Yet interestingly, Rizal was allowed by the university to take both the *Ampliación* (preparatory courses) and first year of Medicine courses, something that other students were not allowed to do, being among the fortunate ones alongside Agustín Monasterio, Carlos Gatmaitan and Justo Panis.\n\nGiven Rizal’s academic situation, one might pose that he had no time for other things as he focused on his academic endeavors. Yet, Rizal managed to work on his *Memorias de un estudiante de Manila* and also honed his painting skills.\n\nAmidst balancing medicine and art, Rizal managed to obtain one *aprobado* (passed), eight *bueno* (good), six *aprovechado* (very good), and six *sobresaliente* (excellent) grades.\n\n## References\n\nVillaroel, Fidel. Jose Rizal and the University of Santo Tomas. University of Santo Tomas Publishing House, 2020."
+  },
+  "images": [
+    {
+      "src": "academic-records/first-year-1878-1879.webp",
+      "alt": "Handwritten roster of Jose Rizal's first year medicine class at the University of Santo Tomas, 1878–1879, with Rizal's name listed at the bottom as Jose Mercado y Alonso",
+      "deepZoom": true,
+      "caption": [
+        "Jose Rizal's First Year Medicine Class, 1878-1879",
+        "Rizal was allowed to combine his Pre-Med Class (Physics, Chemistry, and Natural History) simultaneously with his First Year Medicine Class, which was not normally allowed. His name is at the bottom of the list because the decision to accept him came late; only three other classmates were allowed the same privilege.",
+        "Rizal used his name thus: Jose Mercado y Alonso. This goes against what he wrote later to Blumentritt, probably in 1889, that since Paciano had used the family name of Mercado at the University, he (Jose) was advised to use the other family name, that is Rizal, in order to avoid identification with his brother."
+      ]
+    },
+    {
+      "src": "academic-records/second-year-1879-1880.webp",
+      "alt": "Handwritten grade sheet for Jose Rizal's second year medicine class at the University of Santo Tomas, 1879–1880, showing his grade of Bueno",
+      "deepZoom": true,
+      "caption": [
+        "Grades of Jose Rizal's 2nd Year Medicine Class, 1879-1880",
+        "Jose Rizal M. y Alonso, Bueno (Good [2.0])"
+      ]
+    },
+    {
+      "src": "academic-records/third-year-general-pathology-1880-1881.webp",
+      "alt": "Handwritten University of Santo Tomas grade sheet for Rizal's third year medicine class, 1880–1881, listing his Aprobado in General Pathology and Its Clinic, and Pathologic Histology",
+      "deepZoom": true,
+      "caption": [
+        "Grades of Jose Rizal's 3rd Year Medicine Class, 1880-1881: General Pathology and Its Clinic, and Pathologic Histology",
+        "Jose Rizal M. y Alonso, Aprobado (Passed [3.0])",
+        "This was his lowest grade; however all his other classmates received the same grade, with the notable exception of Juan Luna's brother Jose who obtained a Sobresaliente (Excellent, 1.0), and another who received a Notable (Very Good, 1.5)."
+      ]
+    },
+    {
+      "src": "academic-records/third-year-therapeutics-1880-1881.webp",
+      "alt": "Handwritten University of Santo Tomas grade sheet for 1880–1881 listing Jose Rizal M. y Alonso with Sobresaliente in Therapeutics, Medical Matter and Art of Prescribing",
+      "deepZoom": true,
+      "caption": [
+        "Grades of Jose Rizal's 3rd Year Medicine Class, 1880-1881: Therapeutics, Medical Matter and Art of Prescribing",
+        "Jose Rizal M. y Alonso, Sobresaliente (Excellent [1.0])",
+        "This was one of Rizal's six Sobresalientes."
+      ]
+    },
+    {
+      "src": "academic-records/third-year-surgical-anatomy-1880-1881.webp",
+      "alt": "Handwritten University of Santo Tomas grade sheet for 1880–1881 listing Jose Rizal M. y Alonso with Aprobado in Surgical Anatomy, Operations, and External Medical Applications and Bandages",
+      "deepZoom": true,
+      "caption": [
+        "Grades of Jose Rizal's 3rd Year Medicine Class, 1880-1881: Surgical Anatomy, Operations, and External Medical Applications and Bandages",
+        "Jose Rizal M. y Alonso, Aprobado (Bueno [2.0])"
+      ]
+    }
+  ],
+  "rights": "Courtesy of Archivo de la Universidad de Santo Tomas, University of Santo Tomas, Manila, Philippines",
+  "author": "Reann Clarisse A. Robes",
+  "related": [
+    "escritorio",
+    "diploma-bachelor-of-arts"
+  ],
+  "featured": false,
+  "unpublished": true
+}

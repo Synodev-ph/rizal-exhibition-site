@@ -44,6 +44,7 @@ function renderGallery(site, object, puzzles) {
   const videos = object.videos ?? [];
 
   const slides = [];
+  const captions = [];
   const thumbItems = [];
   const credits = [];
   let cursor = 0;
@@ -132,6 +133,12 @@ function renderGallery(site, object, puzzles) {
     const hidden = idx === 0 ? "" : " hidden";
     const credit = img.credit ? ` data-credit="${esc(img.credit)}"` : "";
     slides.push(`<div class="object-gallery__slide" data-slide="${idx}"${hidden}${credit}>${pic}</div>`);
+    if (img.caption?.length) {
+      const capHidden = idx === 0 ? "" : " hidden";
+      captions.push(
+        `<div class="object-gallery__caption" data-gallery-caption data-slide="${idx}"${capHidden}>${img.caption.map((line) => `<p>${esc(line)}</p>`).join("")}</div>`,
+      );
+    }
     const current = idx === 0 ? ' aria-current="true"' : "";
     const thumb = renderImage({
       site,
@@ -184,10 +191,14 @@ ${thumbItems.join("\n")}
 
   return `<div class="object-gallery" data-viewer data-object="${esc(object.id)}">
   <figure class="object-gallery__main">
-    <div class="object-gallery__slides">
-      ${slides.join("\n      ")}
+    <div class="object-gallery__stage">
+      <div class="object-gallery__slides">
+        ${slides.join("\n        ")}
+      </div>
+      ${zoomBtn}
     </div>
-    ${zoomBtn}${caption}
+    ${captions.join("\n    ")}
+    ${caption}
   </figure>${thumbs}
   ${viewerData}
 </div>`;

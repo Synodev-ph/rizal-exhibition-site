@@ -20,6 +20,7 @@ export function viewerImage(site, image) {
     thumb: site.basePath + entry.webp[0].file,
     alt: image.alt,
     credit: image.credit ?? null,
+    caption: image.caption ?? null,
     dz: dz
       ? {
           url: site.basePath + dz.tilesUrl,
