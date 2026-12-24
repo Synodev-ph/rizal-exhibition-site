@@ -10,13 +10,13 @@ author: Bryan Anthony Paraiso and Eufemio Agbayani III
 seoDescription: "Rizal's writings challenged colonial injustice, and his execution at Bagumbayan sealed his legacy; this essay traces his heroism and martyrdom."
 ---
 
-José Rizal's heroism was rooted in his unwavering commitment to truth, education, and reform. Through his writings, most notably Noli Me Tángere and El Filibusterismo, he exposed the injustices of colonial rule and inspired a movement for change. His advocacy for peaceful reform and intellectual empowerment set him apart as a visionary leader. Yet, his martyrdom on December 30, 1896, when he faced execution at Bagumbayan, sealed his place in history. Rizal's death was not in vain; it ignited the flames of revolution and united Filipinos in the struggle for independence. His life reminds us that true heroism lies in selfless service and courage in the face of oppression.
+José Rizal's heroism was rooted in his unwavering commitment to truth, education, and reform. Through his writings, most notably *Noli Me Tángere* and *El Filibusterismo*, he exposed the injustices of colonial rule and inspired a movement for change. His advocacy for peaceful reform and intellectual empowerment set him apart as a visionary leader. Yet, his martyrdom on December 30, 1896, when he faced execution at Bagumbayan, sealed his place in history. Rizal's death was not in vain; it ignited the flames of revolution and united Filipinos in the struggle for independence. His life reminds us that true heroism lies in selfless service and courage in the face of oppression.
 
 ## Museo ni José Rizal Calamba
 
 ![The reconstructed Rizal family bahay-na-bato in Calamba: a stone ground floor under a wooden upper storey of sliding capiz windows, draped with a Philippine flag banner beneath a red tiled roof](hero/museo-calamba.webp "Museo ni José Rizal Calamba")
 
-Rizal's story begins in Calamba, Laguna, where he was born in a traditional bahay-na-bato near the town plaza. Though the original house was lost in a land dispute in 1890, the present structure, reconstructed in 1950 by National Artist Juan Nakpil, stands as a tribute to his roots. Inside, visitors find facsimiles of manuscripts, drawings, and household artifacts that reflect the family's lifestyle and deep familial bonds.
+Rizal's story begins in Calamba, Laguna, where he was born in a traditional *bahay-na-bato* near the town plaza. Though the original house was lost in a land dispute in 1890, the present structure, reconstructed in 1950 by National Artist Juan Nakpil, stands as a tribute to his roots. Inside, visitors find facsimiles of manuscripts, drawings, and household artifacts that reflect the family's lifestyle and deep familial bonds.
 
 ## Museo ni José Rizal Dapitan
 
@@ -32,6 +32,6 @@ Rizal's final days were spent in a cell at Fort Santiago, Manila, before his exe
 
 ## Rizaliana Collection at the National Library
 
-Beyond these shrines, the National Library of the Philippines safeguards Rizal's intellectual legacy through its Rizaliana Collection. Among its treasures are the original manuscripts of Noli Me Tangere, El Filibusterismo, and his farewell poem Mi Último Adiós, all of which have been declared National Cultural Treasures.
+Beyond these shrines, the National Library of the Philippines safeguards Rizal's intellectual legacy through its Rizaliana Collection. Among its treasures are the original manuscripts of *Noli Me Tangere*, *El Filibusterismo*, and his farewell poem *Mi Último Adiós*, all of which have been declared National Cultural Treasures.
 
 José Rizal's life and martyrdom continue to inspire generations. Through these shrines and collections, the NHCP and partner institutions ensure that his ideals of patriotism, education, and moral courage remain alive in the hearts of Filipinos.

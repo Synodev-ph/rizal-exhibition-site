@@ -4,8 +4,9 @@ slug: the-schoolmaster-of-talisay
 section: hero
 category: instruments-of-mission
 summary: "How Rizal turned exile in Dapitan into a school for boys, teaching with a blackboard, calling cards, and lessons in citizenship."
-heroImage: writing-board-and-easel/front.webp
+heroImage: essays/the-schoolmaster-of-talisay.webp
 heroImageAlt: "Dark writing board mounted on a wooden easel, surrounded by framed photographs in a gallery"
+heroImageFit: contain
 order: 10
 author: Drew Ashley Paige Rabadon
 seoDescription: "Rizal’s school in Talisay, Dapitan, where a blackboard and calling cards turned exile into a classroom for young boys."

@@ -558,8 +558,66 @@ function validateEssay(errors, file, essay, assetsDir) {
   }
 }
 
-const INTERACTIVE_KEYS = ["id", "type", "object", "image", "cards", "sizes", "draft", "cardTitle", "seoDescription", "ogImageAlt"];
-export const INTERACTIVE_TYPES = ["puzzle", "match"];
+const INTERACTIVE_KEYS = ["id", "type", "object", "image", "cards", "sizes", "draft", "cardTitle", "seoDescription", "ogImageAlt", "items"];
+const ISPY_ITEM_KEYS = ["id", "object", "clue", "term", "title", "description", "image", "imageAlt", "where", "href", "at", "inside"];
+export const INTERACTIVE_TYPES = ["puzzle", "match", "ispy"];
+
+function validateIspy(errors, file, item, assetsDir) {
+  if (reqString(errors, file, item, "image")) {
+    checkImagePath(errors, file, "image", item.image, assetsDir);
+  }
+  if (!Array.isArray(item.items) || item.items.length < 2) {
+    errors.add(file, "items", "must list at least 2 hidden objects");
+    return;
+  }
+  const ids = new Set();
+  item.items.forEach((entry, i) => {
+    const key = `items[${i}]`;
+    if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
+      errors.add(file, key, "must be an object");
+      return;
+    }
+    checkKeys(errors, file, entry, ISPY_ITEM_KEYS, key);
+    if (reqString(errors, file, entry, "id")) {
+      checkKebab(errors, file, `${key}.id`, entry.id);
+      if (ids.has(entry.id)) errors.add(file, `${key}.id`, `duplicate item id "${entry.id}"`);
+      ids.add(entry.id);
+    }
+    reqLocalized(errors, file, entry, "clue");
+    for (const field of ["term", "title", "description", "where"]) {
+      optLocalized(errors, file, entry, field);
+    }
+    optString(errors, file, entry, "object");
+    const at = entry.at;
+    if (!Array.isArray(at) || at.length !== 3 || !at.every((n) => typeof n === "number" && Number.isFinite(n))) {
+      errors.add(file, `${key}.at`, "must be [x, y, size] numbers in scene coordinates");
+    }
+    optString(errors, file, entry, "inside");
+    if (entry.href !== undefined) {
+      if (!isNonEmptyString(entry.href)) errors.add(file, `${key}.href`, "present but empty");
+      else if (!entry.href.startsWith("/")) errors.add(file, `${key}.href`, "must be a site path starting with /");
+    }
+    if (entry.object === undefined) {
+      reqLocalized(errors, file, entry, "title");
+      reqLocalized(errors, file, entry, "description");
+      if (reqString(errors, file, entry, "image")) {
+        checkImagePath(errors, file, `${key}.image`, entry.image, assetsDir);
+      }
+      if (!isNonEmptyString(entry.imageAlt)) errors.add(file, `${key}.imageAlt`, "missing or empty alt text for the item image");
+    } else if (entry.image !== undefined) {
+      if (reqString(errors, file, entry, "image")) {
+        checkImagePath(errors, file, `${key}.image`, entry.image, assetsDir);
+      }
+      if (!isNonEmptyString(entry.imageAlt)) errors.add(file, `${key}.imageAlt`, "missing or empty alt text for the item image");
+    }
+  });
+  item.items.forEach((entry, i) => {
+    if (entry?.inside !== undefined && isNonEmptyString(entry.inside)) {
+      if (entry.inside === entry.id) errors.add(file, `items[${i}].inside`, "an item cannot be inside itself");
+      else if (!ids.has(entry.inside)) errors.add(file, `items[${i}].inside`, `"${entry.inside}" is not another item id`);
+    }
+  });
+}
 
 function validateInteractive(errors, file, item, assetsDir) {
   checkKeys(errors, file, item, INTERACTIVE_KEYS);
@@ -570,6 +628,10 @@ function validateInteractive(errors, file, item, assetsDir) {
   optString(errors, file, item, "ogImageAlt");
   if (reqString(errors, file, item, "type") && !INTERACTIVE_TYPES.includes(item.type)) {
     errors.add(file, "type", `"${item.type}" is not a known type (${INTERACTIVE_TYPES.join(", ")})`);
+  }
+  if (item.type === "ispy") {
+    validateIspy(errors, file, item, assetsDir);
+    return;
   }
   if (item.type === "match") {
     const cards = Array.isArray(item.cards) ? item.cards : [];
@@ -1002,6 +1064,12 @@ export function loadContent({ contentDir, assetsDir, staticDir }) {
           errors.add(file, `cards[${i}].alt`, "required when the image is not in the object's gallery");
         }
       }
+    });
+    (Array.isArray(data.items) ? data.items : []).forEach((entry, i) => {
+      if (!isNonEmptyString(entry?.object)) return;
+      const obj = objects.find((o) => o.data.id === entry.object)?.data;
+      if (!obj) errors.add(file, `items[${i}].object`, `"${entry.object}" does not resolve to an object in content/objects/`);
+      else if (obj.unpublished) errors.add(file, `items[${i}].object`, `"${entry.object}" is unpublished`);
     });
   }
 

@@ -291,6 +291,51 @@
   }
 }
 
+/* Tablet-width desktop nav: keep brand + links on one row between the
+   hamburger breakpoint (52rem) and the full desktop header (68rem). */
+@media (min-width: 52rem) and (max-width: 68rem) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+    gap: var(--space-s);
+  }
+
+  .site-header__logo {
+    height: 3.25rem;
+    margin-inline-start: calc(3.25rem * -376 / 1570);
+  }
+
+  .site-header__brand-title {
+    margin-top: 0.2rem;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .site-header__brand-subtitle {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .site-header .site-nav {
+    flex: none;
+    gap: var(--space-s);
+  }
+
+  .site-header .site-nav__list {
+    flex-wrap: nowrap;
+    gap: var(--space-s);
+  }
+
+  .site-header .site-nav a {
+    font-size: 0.78rem;
+    letter-spacing: 0.055em;
+  }
+
+  .site-header .site-nav__search .nav-icon-wrap svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
 .hero {
   position: relative;
   overflow: hidden;

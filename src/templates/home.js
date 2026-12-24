@@ -96,10 +96,16 @@ function interactiveCard(site, interactive, obj) {
     className: "models3d__img models3d__img--cover",
     sizes: "min(18rem, 78vw)",
   });
-  const lead = obj ? objectLead(obj) : { name: t("interactiveMatchTitle"), lang: undefined };
+  const lead = obj
+    ? objectLead(obj)
+    : interactive.type === "ispy"
+      ? { name: t("interactiveIspyTitle"), lang: undefined }
+      : { name: t("interactiveMatchTitle"), lang: undefined };
   const badge = interactive.type === "match"
     ? `${icons.cards}${esc(t("cardGameBadge"))}`
-    : `${icons.grid}${esc(t("puzzleBadge"))}`;
+    : interactive.type === "ispy"
+      ? `${icons.eye}${esc(t("ispyBadge"))}`
+      : `${icons.grid}${esc(t("puzzleBadge"))}`;
   return `<li class="models3d__item">
   <a class="models3d__link" href="${esc(localizeHref(`/interactive/${interactive.id}/`))}">
     <span class="models3d__media">${media}
@@ -115,7 +121,7 @@ function interactiveCard(site, interactive, obj) {
 function renderInteractives(site, interactives, objects) {
   const byId = new Map(objects.map((o) => [o.id, o]));
   const cards = hubInteractives(interactives, byId)
-    .filter((i) => i.type === "match" || (i.type === "puzzle" && byId.has(i.object ?? "")))
+    .filter((i) => i.type === "match" || i.type === "ispy" || (i.type === "puzzle" && byId.has(i.object ?? "")))
     .map((i) => interactiveCard(site, i, byId.get(i.object ?? "")));
   if (!cards.length) return "";
   return `<div class="band home-3d home-interactives">

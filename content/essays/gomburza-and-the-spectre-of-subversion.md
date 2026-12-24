@@ -6,6 +6,7 @@ category: instruments-of-mission
 summary: "The memory of GOMBURZA, the meaning of filibustero, and how El Filibusterismo answered the spectre of subversion."
 heroImage: el-filibusterismo/cover.webp
 heroImageAlt: "First-edition cover of El Filibusterismo with a handwritten inscription across the title and a printed ornament below"
+heroImageFit: contain
 order: 7
 author: Leodivicio C. Masuli, II
 seoDescription: "GOMBURZA’s execution and the meaning of filibustero in El Filibusterismo, the novel Rizal dedicated to the three priests."

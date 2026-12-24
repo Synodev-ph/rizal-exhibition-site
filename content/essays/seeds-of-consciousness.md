@@ -4,8 +4,8 @@ slug: seeds-of-consciousness
 section: hero
 category: heirlooms-of-honor
 summary: "Rizal’s years at the Universidad de Santo Tomás, his shift to medicine, and the friendships and experiences that shaped his political awakening."
-heroImage: escritorio/detail.webp
-heroImageAlt: "Close view of the escritorio's ribbed writing surface and the small compartments beneath the lid"
+heroImage: escritorio/view-2.webp
+heroImageAlt: "Three-quarter view of the escritorio, showing its brass fittings, worn wood grain, and rectangular body"
 order: 3
 author: Angelique Justine M. Sy
 seoDescription: "Rizal’s student years at the Universidad de Santo Tomás, from law and surveying to medicine and the memoir he began in 1878."

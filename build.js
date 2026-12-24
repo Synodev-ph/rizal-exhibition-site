@@ -147,7 +147,7 @@ export async function build() {
   const viewerJs = readFileSync(path.join(root, "js/viewer.js"), "utf8");
   writeFileSync(path.join(dist, "assets/viewer.js"), viewerJs);
 
-  for (const name of ["game", "puzzle", "match"]) {
+  for (const name of ["game", "puzzle", "match", "sfx", "ispy", "ispy-walk", "ispy-motion"]) {
     writeFileSync(path.join(dist, `assets/${name}.js`), readFileSync(path.join(root, `js/${name}.js`), "utf8"));
   }
 

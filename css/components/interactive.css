@@ -260,6 +260,19 @@
   display: none;
 }
 
+.puzzle__control--sound .puzzle__control-icon {
+  display: inline-flex;
+}
+
+.puzzle__control--sound .puzzle__control-icon--off,
+.puzzle__control--sound[aria-pressed="false"] .puzzle__control-icon--on {
+  display: none;
+}
+
+.puzzle__control--sound[aria-pressed="false"] .puzzle__control-icon--off {
+  display: inline-flex;
+}
+
 .puzzle__controls .puzzle-btn,
 .puzzle__nav .puzzle-btn {
   padding-inline: var(--space-s);
@@ -407,6 +420,82 @@
   display: grid;
   grid-template-columns: repeat(var(--cols-now), 1fr);
   gap: var(--space-xs);
+}
+
+.match-start {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-m);
+  aspect-ratio: 3 / 2;
+  padding: var(--space-s);
+}
+
+.match-start[hidden] {
+  display: none;
+}
+
+.match-clump {
+  position: relative;
+  width: 1.9em;
+  height: 1.7em;
+  font-size: clamp(4.2rem, 2rem + 6vw, 6.6rem);
+}
+
+.match-clump__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1em;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  transform: translate(-50%, -50%) translate(var(--cx, 0em), var(--cy, 0em)) rotate(var(--rot, 0deg));
+}
+
+.match-clump__card:nth-child(1) {
+  --cx: -0.29em;
+  --cy: 0.04em;
+  --rot: -17deg;
+}
+
+.match-clump__card:nth-child(2) {
+  --cx: 0.265em;
+  --cy: 0.025em;
+  --rot: 14deg;
+}
+
+.match-clump__card:nth-child(3) {
+  --cx: -0.14em;
+  --cy: -0.045em;
+  --rot: -8deg;
+}
+
+.match-clump__card:nth-child(4) {
+  --cx: 0.14em;
+  --cy: 0.045em;
+  --rot: 7deg;
+}
+
+.match-clump__card:nth-child(5) {
+  --cx: -0.04em;
+  --cy: 0.015em;
+  --rot: -3deg;
+}
+
+.match-clump__card:nth-child(6) {
+  --cx: 0.03em;
+  --cy: -0.015em;
+  --rot: 2deg;
+}
+
+.match-clump__card .match-card__back {
+  box-shadow: 0 0.08em 0.2em rgb(0 0 0 / 28%);
+}
+
+.match-start__btn {
+  padding: var(--space-s) var(--space-2xl);
+  font-size: var(--step-0);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 22%);
 }
 
 .match-card {
@@ -695,7 +784,6 @@
 }
 
 .match-reveal .match-reveal__img,
-.match-tray .match-tray__item img,
 .match .match-card__img {
   background: none;
 }
@@ -1102,3 +1190,1922 @@
   color: var(--accent-on-light);
 }
 
+
+/* --------------------------------------------------------------------------
+   Eye Spy: Rizal's Cell (hidden-object game)
+   -------------------------------------------------------------------------- */
+
+.ispy {
+  --puzzle-ar: 1.5;
+}
+
+.ispy [hidden] {
+  display: none !important;
+}
+
+/* Give the scene roughly 70% of the page width to the panel's 30%. */
+@media (min-width: 80rem) {
+  .ispy .puzzle__layout {
+    grid-template-columns: minmax(0, 7fr) minmax(20rem, 3fr);
+    column-gap: var(--space-xl);
+  }
+}
+
+.ispy__scene-wrap {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--chinese-black);
+}
+
+.ispy__scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--chinese-black);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ispy__scene[hidden] {
+  display: none;
+}
+
+.ispy__scene:focus-visible {
+  outline: 2px solid var(--squash);
+  outline-offset: -4px;
+}
+
+.ispy__scene image {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Step inside (depth-parallax WebGL view) */
+
+.ispy__walk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ispy__walk[hidden] {
+  display: none;
+}
+
+.ispy__walk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at center, transparent 64%, rgb(4 4 3 / 30%) 100%);
+  box-shadow: inset 0 0 2.5rem rgb(4 4 3 / 38%);
+  pointer-events: none;
+}
+
+.ispy__walk-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--chinese-black);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ispy__walk.is-dragging .ispy__walk-canvas {
+  cursor: grabbing;
+}
+
+.ispy__walk-canvas:focus-visible {
+  outline: 2px solid var(--squash);
+  outline-offset: -4px;
+}
+
+.ispy__walk-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ispy__walk-tip {
+  position: absolute;
+  bottom: var(--space-s);
+  left: 50%;
+  z-index: 3;
+  max-width: calc(100% - 1.5rem);
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chinese-black) 74%, transparent);
+  color: var(--ghost-white);
+  font-size: var(--step--1);
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.35s var(--ease);
+}
+
+.ispy__walk-tip.is-hidden {
+  opacity: 0;
+}
+
+.ispy__modes {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--ghost-white) 20%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--chinese-black) 78%, transparent);
+  color: var(--ghost-white);
+}
+
+.ispy__mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0.35rem 0.55rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--duration-quick) var(--ease),
+    color var(--duration-quick) var(--ease);
+}
+
+.ispy__mode-btn svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ispy__mode-btn:hover {
+  background: color-mix(in srgb, var(--ghost-white) 16%, transparent);
+}
+
+.ispy__mode-btn.is-active {
+  background: var(--squash);
+  color: var(--chinese-black);
+}
+
+.ispy__mode-btn:focus-visible {
+  outline: 2px solid var(--squash);
+  outline-offset: 2px;
+}
+
+.ispy__mode-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ispy__mode-status {
+  margin: 0;
+  max-width: 32rem;
+  font-size: var(--step--1);
+  color: var(--black-cow);
+}
+
+.ispy__mode-status.is-error {
+  color: var(--falu-red);
+}
+
+.ispy__mode-status[hidden] {
+  display: none;
+}
+
+.ispy__mark {
+  fill: none;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ispy__mark--ring {
+  stroke: var(--squash);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgb(242 172 29 / 70%));
+}
+
+.ispy__mark--ring.ispy__mark--new {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ispy__mark--ring.ispy__mark--new {
+    animation: ispy-ring-pop 0.45s var(--ease);
+  }
+}
+
+@keyframes ispy-ring-pop {
+  from {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ispy__mark--hint {
+  stroke: var(--squash);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 8;
+  filter: drop-shadow(0 0 5px rgb(242 172 29 / 55%));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ispy__mark--miss {
+  stroke: var(--ghost-white);
+  stroke-width: 2.5;
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ispy__mark--hint {
+    animation: ispy-hint-spin 9s linear infinite;
+  }
+  .ispy__mark--miss {
+    animation: ispy-miss 0.62s var(--ease) forwards;
+  }
+}
+
+@keyframes ispy-hint-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ispy-miss {
+  from {
+    transform: scale(0.4);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* Zoom controls */
+
+.ispy__zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--ghost-white) 20%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--chinese-black) 78%, transparent);
+  color: var(--ghost-white);
+}
+
+.ispy__zoom-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--duration-quick) var(--ease);
+}
+
+.ispy__zoom-btn:hover {
+  background: color-mix(in srgb, var(--ghost-white) 16%, transparent);
+}
+
+.ispy__zoom-btn:focus-visible {
+  outline: 2px solid var(--squash);
+  outline-offset: -2px;
+}
+
+.ispy__zoom-level {
+  min-width: 2.5rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: center;
+  color: color-mix(in srgb, var(--ghost-white) 88%, transparent);
+}
+
+/* Blank opening stage + Begin button */
+
+.ispy__start {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: var(--space-m);
+  background: var(--chinese-black);
+  color: var(--ghost-white);
+  text-align: center;
+}
+
+.ispy__start[hidden] {
+  display: none;
+}
+
+.ispy:not(.is-playing) .ispy__zoom,
+.ispy:not(.is-playing) .ispy__modes {
+  visibility: hidden;
+}
+
+.ispy[data-mode="walk"] .ispy__zoom {
+  display: none;
+}
+
+/* On mobile the fullscreen control lives outside the zoom stack; drop the
+   matching reset-zoom icon so there is only one fullscreen-style button. */
+.ispy.is-mobile .ispy__zoom [data-ispy-zoom-reset] {
+  display: none;
+}
+
+.ispy__start-btn {
+  min-width: 9rem;
+  padding: 0.85rem 2rem;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 28%);
+}
+
+/* Cinematic opening */
+
+html.ispy-cinema-open,
+html.ispy-cinema-open body {
+  overflow: hidden;
+}
+
+.ispy.is-cinematic .ispy__topbar,
+.ispy.is-cinematic .ispy__hud,
+.ispy.is-cinematic .ispy__exit,
+.ispy.is-cinematic .ispy__modes,
+.ispy.is-cinematic .ispy__zoom,
+.ispy.is-cinematic .ispy__dots,
+.ispy.is-cinematic .ispy__coach,
+.ispy.is-cinematic .puzzle__panel {
+  visibility: hidden;
+}
+
+.ispy-cine[hidden] {
+  display: none;
+}
+
+.ispy-cine {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: block;
+  overflow: hidden;
+  background: #000;
+  color: #f2eadc;
+  font-family: var(--font-body);
+  touch-action: none;
+}
+
+.ispy-cine__bg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 150vh);
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%);
+}
+
+.ispy-cine__cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 46% 53%;
+  opacity: 0;
+}
+
+.ispy-cine__cam img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.ispy-cine.run .ispy-cine__cam {
+  animation: ispy-cine-push 34s cubic-bezier(0.3, 0, 0.4, 1) forwards;
+}
+
+@keyframes ispy-cine-push {
+  0% {
+    opacity: 0;
+    transform: scale(1.02) translate(-2%, 0);
+    filter: brightness(0.12) sepia(0.35) blur(2px);
+  }
+  12% {
+    opacity: 1;
+  }
+  60% {
+    filter: brightness(0.55) sepia(0.2) blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.55) translate(2%, 1%);
+    filter: brightness(0.72) sepia(0.15);
+  }
+}
+
+.ispy-cine__glow {
+  position: absolute;
+  left: 45.7%;
+  top: 53%;
+  width: 16%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 170 70 / 55%) 0%, rgb(255 130 40 / 22%) 35%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: ispy-cine-glow 2.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes ispy-cine-glow {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  35% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+}
+
+.ispy-cine__flame {
+  position: absolute;
+  left: 45.7%;
+  top: 54.3%;
+  width: 2.2%;
+  height: 2%;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.ispy-cine__flame i {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  transform-origin: 50% 100%;
+  mix-blend-mode: screen;
+}
+
+.ispy-cine__flame .f1 {
+  width: 100%;
+  height: 100%;
+  margin-left: -50%;
+  background: radial-gradient(ellipse at 50% 85%, #9ad4ff 0%, #3b7bff 35%, rgb(40 90 255 / 0%) 70%);
+  animation: ispy-cine-flick 0.35s ease-in-out infinite alternate;
+}
+
+.ispy-cine__flame .f2 {
+  width: 80%;
+  height: 170%;
+  margin-left: -40%;
+  background: radial-gradient(ellipse at 50% 80%, #fff3c0 0%, #ffb347 40%, rgb(255 120 20 / 0%) 72%);
+  animation: ispy-cine-flick 0.27s ease-in-out infinite alternate-reverse;
+}
+
+.ispy-cine__flame .f3 {
+  width: 45%;
+  height: 120%;
+  margin-left: -10%;
+  background: radial-gradient(ellipse at 50% 80%, #ffe6a0, rgb(255 140 30 / 0%) 70%);
+  animation: ispy-cine-flick2 0.43s ease-in-out infinite alternate;
+}
+
+@keyframes ispy-cine-flick {
+  0% {
+    transform: scaleY(0.85) skewX(-4deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.1) skewX(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.95) skewX(-2deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ispy-cine-flick2 {
+  0% {
+    transform: translateX(-30%) scaleY(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(20%) scaleY(1.15);
+    opacity: 1;
+  }
+}
+
+.ispy-cine__vig {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 52% 55%, transparent 25%, rgb(0 0 0 / 85%) 80%);
+  pointer-events: none;
+}
+
+.ispy-cine__bars::before,
+.ispy-cine__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 9vh;
+  background: #000;
+  pointer-events: none;
+}
+
+.ispy-cine__bars::before {
+  top: 0;
+}
+
+.ispy-cine__bars::after {
+  bottom: 0;
+}
+
+.ispy-cine:focus,
+.ispy-cine__title:focus {
+  outline: none;
+}
+
+.ispy-cine__roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9vh;
+  bottom: 9vh;
+  z-index: 3;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 22%, #000 72%, transparent 92%);
+  mask-image: linear-gradient(transparent 0%, #000 22%, #000 72%, transparent 92%);
+  touch-action: none;
+  cursor: ns-resize;
+  transition: opacity 0.6s;
+}
+
+.ispy-cine.is-titled .ispy-cine__roll {
+  opacity: 0;
+}
+
+.ispy-cine__rolltext {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(92vw, 900px);
+  transform: translate(-50%, 82vh);
+  text-align: center;
+  will-change: transform;
+}
+
+.ispy-cine__roll p {
+  margin: 0 0 3.5vh;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3.2vw, 2.7rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #f2eadc;
+  text-shadow: 0 2px 18px #000, 0 0 4px #000;
+}
+
+.ispy-cine__roll p:last-child {
+  font-style: normal;
+  color: #f6c98a;
+}
+
+.ispy-cine__rollhint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(9vh + 1.4rem + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  width: max-content;
+  max-width: 90vw;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: rgb(232 220 200 / 70%);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 1s;
+}
+
+.ispy-cine__skip {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: calc(9vh + 1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 45%);
+  color: #e8dcc8;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    opacity 0.6s,
+    background 0.2s,
+    visibility 0s linear 0s;
+}
+
+.ispy-cine.is-titled .ispy-cine__skip {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.6s,
+    background 0.2s,
+    visibility 0s linear 0.6s;
+}
+
+.ispy-cine__skip[hidden] {
+  display: none;
+}
+
+.ispy-cine__skip:hover {
+  background: rgb(0 0 0 / 68%);
+}
+
+.ispy-cine__skip:focus-visible,
+.ispy-cine__go:focus-visible {
+  outline: 3px solid var(--squash);
+  outline-offset: 3px;
+}
+
+.ispy-cine__title {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 11vh 1rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s;
+}
+
+.ispy-cine__title.in {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ispy-cine__kicker {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-style: italic;
+  color: #e8dcc8;
+  text-shadow: 0 2px 12px #000;
+}
+
+.ispy-cine .ispy-cine__heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #f2eadc;
+  text-shadow: 0 4px 30px #000;
+  text-wrap: balance;
+}
+
+.ispy-cine__go {
+  min-height: 3rem;
+  padding: 0.65rem 1.5rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 51.999rem) {
+  .ispy-cine__skip {
+    top: max(0.75rem, calc(9vh / 2 - 1.375rem + env(safe-area-inset-top, 0px)));
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ispy-cine.run .ispy-cine__cam {
+    opacity: 1;
+    filter: brightness(0.55);
+    animation: none;
+  }
+
+  .ispy-cine__flame i,
+  .ispy-cine__glow {
+    animation: none;
+  }
+
+  .ispy-cine__title {
+    transition: none;
+  }
+}
+
+/* Clue list */
+
+.ispy__clues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  max-width: 34rem;
+}
+
+.ispy__clues-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--step-1);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--heading-on-light);
+}
+
+.ispy__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ispy__clue-item {
+  margin: 0;
+}
+
+.ispy__clue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--black-cow) 22%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--black-cow) 5%, transparent);
+  color: var(--text-on-light);
+  font: inherit;
+  font-size: var(--step--1);
+  line-height: 1.35;
+  text-align: left;
+  cursor: default;
+  touch-action: manipulation;
+  transition:
+    background var(--duration-quick) var(--ease),
+    border-color var(--duration-quick) var(--ease);
+}
+
+.ispy__clue.is-named {
+  border-color: color-mix(in srgb, var(--squash) 45%, transparent);
+}
+
+.ispy__clue.is-found {
+  border-color: color-mix(in srgb, var(--squash) 60%, var(--black-cow));
+  background: color-mix(in srgb, var(--squash) 12%, var(--ghost-white));
+  cursor: pointer;
+}
+
+.ispy__clue.is-found:hover {
+  border-color: var(--accent-on-light);
+}
+
+.ispy__clue-art {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+.ispy__clue-art picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ispy__clue-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+  background: transparent;
+  transition:
+    filter var(--duration-quick) var(--ease),
+    opacity var(--duration-quick) var(--ease);
+}
+
+.ispy__clue-art .ispy__clue-img--silhouette {
+  filter: brightness(0) opacity(0.72);
+}
+
+.ispy__clue-art .ispy__clue-img--color {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ispy__clue.is-named .ispy__clue-art .ispy__clue-img--silhouette {
+  filter: brightness(0) opacity(0.82);
+}
+
+.ispy__clue.is-found .ispy__clue-art .ispy__clue-img--silhouette {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ispy__clue.is-found .ispy__clue-art .ispy__clue-img--color {
+  visibility: visible;
+  opacity: 1;
+}
+
+.ispy__clue-text {
+  min-width: 0;
+}
+
+.ispy__clue-name {
+  display: none;
+  font-weight: 600;
+}
+
+.ispy__clue-riddle {
+  display: block;
+}
+
+.ispy__clue.is-named .ispy__clue-name,
+.ispy__clue.is-found .ispy__clue-name {
+  display: block;
+}
+
+.ispy__clue.is-named .ispy__clue-riddle {
+  display: block;
+  font-style: italic;
+  color: var(--black-cow);
+}
+
+.ispy__clue.is-found .ispy__clue-riddle {
+  display: none;
+}
+
+.ispy .puzzle-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Object card dialog */
+
+.ispy-card__card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-m);
+  width: min(62rem, 100%);
+  height: min(38rem, 100%);
+}
+
+.ispy-card__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-m);
+  overflow: hidden;
+  background: var(--exhibit-frame-dark);
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgb(0 0 0 / 45%);
+}
+
+.ispy-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.ispy-card__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.ispy-card .ispy-card__img {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+.ispy-card__text {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-l) var(--space-l) 0;
+  background: var(--bg-light);
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgb(0 0 0 / 45%);
+}
+
+.ispy-card__got {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.ispy-card__got:empty {
+  display: none;
+}
+
+.ispy-card .ispy-card__title {
+  margin-bottom: var(--space-xs);
+  line-height: 1.1;
+  text-wrap: balance;
+  color: var(--heading-on-light);
+}
+
+.ispy-card__term {
+  margin: 0 0 var(--space-m);
+  color: var(--black-cow);
+  font-style: italic;
+}
+
+.ispy-card__content p {
+  margin: 0 0 var(--space-s);
+}
+
+.ispy-card__content p:last-child {
+  margin-bottom: 0;
+}
+
+.ispy-card__where {
+  margin-top: var(--space-m);
+  font-size: var(--step--1);
+  color: var(--black-cow);
+}
+
+.ispy-card__link {
+  margin-top: var(--space-m);
+  padding-inline: var(--space-m);
+  text-decoration: none;
+}
+
+.ispy-card__actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+  padding-block: var(--space-m);
+  background: linear-gradient(to bottom, transparent, var(--bg-light) 35%);
+}
+
+/* Result dialog */
+
+.ispy-result__card {
+  width: min(34rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.ispy-result__card .puzzle-dialog__title {
+  text-wrap: balance;
+}
+
+
+@media (max-width: 59.999rem) {
+  .ispy .puzzle__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ispy__clues {
+    align-items: stretch;
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  .ispy__clues-title {
+    text-align: center;
+  }
+}
+
+@media (max-width: 51.999rem) {
+  .ispy__start-btn {
+    padding: 0.75rem 1.75rem;
+  }
+
+  .ispy__modes {
+    top: 8px;
+    left: 8px;
+    padding: 3px;
+  }
+
+  .ispy__mode-btn {
+    gap: 0.25rem;
+    min-height: 2.1rem;
+    padding: 0.3rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .ispy__mode-btn svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .ispy__walk-tip {
+    bottom: 0.4rem;
+    max-width: calc(100% - 1rem);
+    padding: 0.25rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .ispy-card {
+    padding: var(--space-s);
+  }
+
+  /* One unified object modal: image header + scrollable text in a single card. */
+  .ispy-card__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    max-height: 80vh;
+    max-height: 80dvh;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--bg-light);
+    box-shadow: 0 12px 48px rgb(0 0 0 / 45%);
+  }
+
+  .ispy-card__stage {
+    flex: 0 0 auto;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ispy-card__card.is-portrait .ispy-card__stage {
+    aspect-ratio: 4 / 5;
+    max-height: 44dvh;
+  }
+
+  .ispy-card .ispy-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+  }
+
+  .ispy-card__text {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--space-m) var(--space-m) 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ispy-card__link {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .ispy-card__actions {
+    justify-content: center;
+  }
+
+  .ispy-result__card {
+    padding: var(--space-l) var(--space-m);
+  }
+}
+
+/* Mobile scene-only immersive mode (native fullscreen or pseudo fallback) */
+
+html.ispy-immersive-open,
+html.ispy-immersive-open body {
+  overflow: hidden;
+}
+
+.ispy__exit,
+.ispy__hud,
+.ispy__drawer {
+  display: none;
+}
+
+.ispy__hud-btn[hidden] {
+  display: none;
+}
+
+.ispy.is-immersive .puzzle__stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--chinese-black);
+}
+
+.ispy.is-immersive .puzzle__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: var(--chinese-black);
+  box-shadow: none;
+}
+
+.ispy.is-immersive .ispy__scene-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.ispy.is-immersive .ispy__modes {
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: max(10px, env(safe-area-inset-left, 0px));
+  z-index: 5;
+}
+
+.ispy__stage {
+  position: relative;
+}
+
+.ispy.is-immersive .ispy__exit {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+
+/* Mobile, normal layout: let players re-enter fullscreen after exiting. */
+.ispy.is-mobile.is-playing:not(.is-immersive) .ispy__exit {
+  position: absolute;
+  top: calc(var(--puzzle-pad, 1.25rem) + 8px);
+  right: calc(var(--puzzle-pad, 1.25rem) + 8px);
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+
+.ispy.is-mobile.is-playing:not(.is-immersive) .ispy__zoom {
+  top: 3.4rem;
+  right: 8px;
+}
+
+.ispy__hud-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ghost-white) 20%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--chinese-black) 78%, transparent);
+  color: var(--ghost-white);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background var(--duration-quick) var(--ease);
+}
+
+.ispy__hud-btn svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ispy__hud-btn:hover {
+  background: color-mix(in srgb, var(--chinese-black) 60%, var(--ghost-white) 12%);
+}
+
+.ispy__hud-btn:focus-visible {
+  outline: 2px solid var(--squash);
+  outline-offset: 2px;
+}
+
+.ispy.is-immersive .ispy__zoom {
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 3.25rem);
+  right: max(10px, env(safe-area-inset-right, 0px));
+}
+
+.ispy.is-immersive .ispy__hud {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-s) max(var(--space-s), env(safe-area-inset-right, 0px))
+    calc(var(--space-s) + env(safe-area-inset-bottom, 0px))
+    max(var(--space-s), env(safe-area-inset-left, 0px));
+  background: linear-gradient(to top, rgb(6 5 4 / 78%), transparent);
+  color: var(--ghost-white);
+  pointer-events: none;
+}
+
+.ispy.is-immersive .ispy__hud > * {
+  pointer-events: auto;
+}
+
+.ispy.is-immersive .ispy__walk-tip {
+  bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
+}
+
+.ispy__hud-stats {
+  display: flex;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--ghost-white) 16%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--chinese-black) 72%, transparent);
+}
+
+.ispy__hud-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+  align-items: flex-start;
+}
+
+.ispy__hud-stats dt {
+  font-size: 0.65rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--ghost-white) 72%, transparent);
+}
+
+.ispy__hud-stats dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.1;
+  color: var(--ghost-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.ispy__hud-clues {
+  min-height: 2.6rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 30%);
+  white-space: nowrap;
+}
+
+.ispy__hud-count {
+  display: inline-block;
+  margin-left: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ispy.is-immersive .ispy__drawer:not([hidden]) {
+  display: flex;
+}
+
+.ispy__drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ispy__drawer[hidden] {
+  display: none;
+}
+
+.ispy__drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 58%);
+}
+
+.ispy__drawer-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: 34rem;
+  max-height: min(78dvh, 38rem);
+  padding: var(--space-s) var(--space-m)
+    calc(var(--space-m) + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-light);
+  color: var(--text-on-light);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 32px rgb(0 0 0 / 45%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ispy.is-immersive .ispy__drawer:not([hidden]) .ispy__drawer-sheet {
+    animation: ispy-drawer-up 0.28s var(--ease);
+  }
+}
+
+@keyframes ispy-drawer-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.ispy__drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.ispy__drawer-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--heading-on-light);
+}
+
+.ispy__drawer-head .ispy__hud-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-color: color-mix(in srgb, var(--black-cow) 20%, transparent);
+  background: color-mix(in srgb, var(--black-cow) 10%, transparent);
+  color: var(--chinese-black);
+}
+
+.ispy__drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.ispy__drawer-body .ispy__clues {
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: none;
+  padding-bottom: var(--space-s);
+  border-bottom: 1px solid color-mix(in srgb, var(--black-cow) 14%, transparent);
+}
+
+.ispy__drawer-body .ispy__clues-title {
+  display: none;
+}
+
+.ispy__drawer-body .puzzle__controls {
+  width: 100%;
+  max-width: none;
+}
+
+.ispy__drawer-body .ispy__mode-status {
+  max-width: none;
+}
+
+.ispy__drawer-body .ispy__list {
+  gap: 4px;
+}
+
+/* Mobile: match the zoom stack and fullscreen HUD control widths */
+
+.ispy.is-mobile {
+  --ispy-ctrl: 2.75rem;
+}
+
+.ispy.is-mobile .ispy__hud-btn {
+  width: var(--ispy-ctrl);
+  height: var(--ispy-ctrl);
+}
+
+.ispy.is-mobile .ispy__zoom {
+  width: var(--ispy-ctrl);
+  padding: 1px;
+  gap: 1px;
+}
+
+.ispy.is-mobile .ispy__zoom-btn {
+  width: 100%;
+  height: 2.5rem;
+}
+
+.ispy.is-mobile .ispy__zoom-level {
+  width: 100%;
+  min-width: 0;
+  padding-block: 1px;
+  line-height: 1.3;
+}
+
+.ispy.is-mobile.is-playing:not(.is-immersive) .ispy__zoom {
+  top: calc(8px + var(--ispy-ctrl) + 6px);
+  right: 8px;
+}
+
+.ispy.is-immersive .ispy__zoom {
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + var(--ispy-ctrl) + 6px);
+}
+
+/* Fullscreen HUD quick actions: Show me and Hint above the stats row */
+
+.ispy.is-immersive .ispy__hud {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.ispy__hud-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.ispy__hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.ispy .puzzle-btn.ispy__hud-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.65rem;
+  border-color: color-mix(in srgb, var(--ghost-white) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chinese-black) 72%, transparent);
+  color: var(--ghost-white);
+  font-size: var(--step--1);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 22%);
+}
+
+.ispy .puzzle-btn.ispy__hud-action svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ispy .puzzle-btn.ispy__hud-action:hover {
+  border-color: var(--squash);
+  color: var(--squash);
+}
+
+/* Show me / Hint now live in the HUD while fullscreen. */
+.ispy__drawer-body .puzzle__controls [data-ispy-show],
+.ispy__drawer-body .puzzle__controls [data-ispy-hint] {
+  display: none;
+}
+
+/* Clickable dot at the center of every found-object ring */
+
+.ispy__dots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ispy__dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ispy__dot::before {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 72% 72%, rgb(221 203 232 / 55%) 0%, rgb(221 203 232 / 0%) 42%),
+    radial-gradient(circle at 28% 74%, rgb(182 214 224 / 48%) 0%, rgb(182 214 224 / 0%) 44%),
+    radial-gradient(circle at 36% 30%, #ffffff 0%, #fcf7ee 30%, #ebe2d5 62%, #c8beb1 88%, #b3a99d 100%);
+  box-shadow:
+    0 0 0 1.5px rgb(18 18 16 / 55%),
+    0 0 6px rgb(255 249 238 / 48%),
+    0 2px 6px rgb(0 0 0 / 35%),
+    inset 0 1px 1.5px rgb(255 255 255 / 90%),
+    inset 0 -1px 2px rgb(96 84 72 / 35%);
+  transition: transform var(--duration-quick) var(--ease);
+}
+
+.ispy__dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, rgb(255 255 255 / 95%) 0%, rgb(255 250 240 / 52%) 24%, transparent 58%);
+  box-shadow: 0 0 10px 2px rgb(255 248 235 / 42%);
+  opacity: 0.5;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ispy__dot::after {
+    animation: ispy-pearl-glow 3.8s ease-in-out infinite;
+  }
+}
+
+@keyframes ispy-pearl-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  45% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+}
+
+.ispy__dot.is-new::before {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ispy__dot.is-new::before {
+    animation: ispy-dot-pop 0.45s var(--ease);
+  }
+}
+
+@keyframes ispy-dot-pop {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ispy__dot:hover::before {
+  transform: scale(1.2);
+}
+
+.ispy__dot:focus-visible {
+  outline: 2px solid var(--squash);
+  outline-offset: 1px;
+}
+
+/* Keep mode/zoom controls above the clickable markers. */
+.ispy__modes,
+.ispy__zoom {
+  z-index: 4;
+}
+
+/* Soft top scrim so fullscreen 2.5D controls stay legible over the photo */
+.ispy.is-immersive .puzzle__stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 6rem;
+  background: linear-gradient(to bottom, rgb(6 5 4 / 52%), transparent);
+  pointer-events: none;
+}
+
+/* Fullscreen layout: solid top bar + solid bottom HUD; game fills between */
+
+.ispy__topbar {
+  display: none;
+}
+
+.ispy.is-immersive .puzzle__stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.ispy.is-immersive .ispy__topbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  z-index: 5;
+  padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 8px
+    max(10px, env(safe-area-inset-left, 0px));
+  background: var(--chinese-black);
+}
+
+.ispy.is-immersive .ispy__modes {
+  position: static;
+  top: auto;
+  left: auto;
+  z-index: auto;
+}
+
+.ispy.is-immersive .ispy__exit {
+  position: static;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.ispy.is-immersive .puzzle__frame {
+  position: relative;
+  inset: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: var(--chinese-black);
+  box-shadow: none;
+}
+
+.ispy.is-immersive .ispy__scene-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.ispy.is-immersive .puzzle__stage::before {
+  display: none;
+}
+
+.ispy.is-immersive .ispy__hud {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  z-index: 4;
+  flex: 0 0 auto;
+  padding: 0.65rem max(var(--space-s), env(safe-area-inset-right, 0px))
+    calc(0.65rem + env(safe-area-inset-bottom, 0px))
+    max(var(--space-s), env(safe-area-inset-left, 0px));
+  background: var(--chinese-black);
+}
+
+.ispy.is-immersive .ispy__zoom {
+  top: 10px;
+  right: 10px;
+}
+
+.ispy.is-immersive .ispy__walk-tip {
+  bottom: var(--space-s);
+}
+
+/* Gyroscope onboarding coach (shown once per page load in mobile 2.5D) */
+
+.ispy__coach {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+  background: radial-gradient(circle at center, rgb(6 5 4 / 18%) 0%, rgb(6 5 4 / 48%) 100%);
+  pointer-events: none;
+}
+
+.ispy__coach[hidden],
+.ispy:not(.is-immersive) .ispy__coach {
+  display: none;
+}
+
+.ispy__coach-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  width: min(17rem, 88%);
+  padding: 0.95rem 1.1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--ghost-white) 20%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--chinese-black) 90%, transparent);
+  color: var(--ghost-white);
+  text-align: center;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+  pointer-events: auto;
+}
+
+.ispy__coach-art svg {
+  display: block;
+  width: 8.25rem;
+  height: auto;
+  overflow: visible;
+}
+
+.ispy__coach-arc {
+  stroke: color-mix(in srgb, var(--ghost-white) 55%, transparent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.ispy__coach-arrow {
+  stroke: var(--squash);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ispy__coach-phone {
+  transform-origin: 66px 46px;
+}
+
+.ispy__coach-phone-body {
+  fill: var(--ghost-white);
+  stroke: var(--chinese-black);
+  stroke-width: 2.5;
+}
+
+.ispy__coach-phone-screen {
+  fill: var(--chinese-black);
+}
+
+.ispy__coach-phone-dot {
+  fill: var(--squash);
+}
+
+.ispy__coach-phone-home {
+  fill: var(--chinese-black);
+}
+
+.ispy__coach-card .ispy__coach-title {
+  margin: 0.2rem 0 0;
+  max-width: 14rem;
+  font-family: var(--font-heading);
+  font-size: var(--step-1);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ghost-white);
+  text-wrap: balance;
+}
+
+.ispy__coach-btn {
+  min-height: 2.5rem;
+  margin-top: 0.25rem;
+  padding: 0.45rem 1.3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ispy__coach-card {
+    animation: ispy-coach-in 0.25s var(--ease);
+  }
+  .ispy__coach-phone {
+    animation: ispy-coach-tilt 2.8s ease-in-out infinite;
+  }
+  .ispy__coach-arrow {
+    animation: ispy-coach-arrows 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes ispy-coach-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ispy-coach-tilt {
+  0%,
+  100% {
+    transform: rotate(-15deg) translateX(-3px);
+  }
+  50% {
+    transform: rotate(15deg) translateX(3px);
+  }
+}
+
+@keyframes ispy-coach-arrows {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}

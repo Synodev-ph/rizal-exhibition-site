@@ -8,7 +8,7 @@ heroImageAlt: "Black-and-white oval portrait photograph of Mariano Ponce with a 
 heroImageFit: contain
 order: 19
 author: Angelique Justine M. Sy
-seoDescription: "Mariano Ponce, Rizal's friend and fellow propagandist, co-founder of La Solidaridad and the man who first titled Mi Ultimo Adios."
+seoDescription: "Rizal's friend Mariano Ponce co-founded La Solidaridad and titled the poem Mi último pensamiento in 1897; Fr. Mariano Dacanay retitled it Mi último adiós."
 ---
 
 *22 March 1863 – 23 May 1918*

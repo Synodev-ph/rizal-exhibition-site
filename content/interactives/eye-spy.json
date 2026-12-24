@@ -1,0 +1,73 @@
+{
+  "id": "eye-spy",
+  "type": "ispy",
+  "image": "eye-spy/cell-scene.jpg",
+  "seoDescription": {
+    "en": "Search a photograph of Rizal's re-created cell at Fort Santiago for eight personal belongings tied to his final hours, solving a riddle for each."
+  },
+  "ogImageAlt": "Eye Spy: Rizal's Cell. Can you find eight hidden objects in Rizal's cell?",
+  "items": [
+    {
+      "id": "rosary",
+      "object": "rosary",
+      "clue": "Beads that counted his prayers.",
+      "term": "Rosaryo / Rosario",
+      "at": [1122, 681, 153]
+    },
+    {
+      "id": "stove",
+      "object": "portable-stove",
+      "clue": "I kept something warm, and something secret.",
+      "term": "Lamparilla or cocinilla de alcohol",
+      "at": [657, 497, 60]
+    },
+    {
+      "id": "poem",
+      "object": "mi-ultimo-adios",
+      "clue": "His last words, folded small and hidden away.",
+      "term": "“My Last Farewell”",
+      "at": [641, 525, 27],
+      "inside": "stove"
+    },
+    {
+      "id": "fiambrera",
+      "object": "flambrera",
+      "clue": "His meals came to him inside me.",
+      "term": "Fiambrera, a food carrier",
+      "at": [150, 718, 104]
+    },
+    {
+      "id": "estampita",
+      "object": "estampita",
+      "clue": "A small picture, framed in paper lace.",
+      "term": "Holy card",
+      "at": [614, 503, 36]
+    },
+    {
+      "id": "imitacion",
+      "title": "De la Imitación de Cristo",
+      "term": "The Imitation of Christ, Thomas à Kempis",
+      "clue": "A book he gave Josephine on his last morning.",
+      "description": "Rizal’s own copy of this fifteenth-century devotional book. On his last morning he wrote inside, in English: “To my dear and unhappy wife Josephine, December 30th 1896, José Rizal,” and gave it to Josephine Bracken. The book was later donated to the nation by Oliver Patrick and Jaimie Eugenio.",
+      "where": "Collection record to be confirmed.",
+      "image": "eye-spy/imitacion.png",
+      "imageAlt": "Illustration of a small devotional book with a gilded cross on its dark cover",
+      "href": "/essays/hagase-su-voluntad/",
+      "at": [505, 546, 53]
+    },
+    {
+      "id": "clock",
+      "object": "clock",
+      "clue": "I counted down his final hours.",
+      "term": "Reloj / Orasan",
+      "at": [372, 526, 96]
+    },
+    {
+      "id": "ancora",
+      "object": "ancora-de-salvacion",
+      "clue": "A prayer book he signed for his sister.",
+      "term": "“Anchor of Salvation”, a prayer book",
+      "at": [520, 647, 78]
+    }
+  ]
+}

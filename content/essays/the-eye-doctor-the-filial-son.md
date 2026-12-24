@@ -4,8 +4,8 @@ slug: the-eye-doctor-the-filial-son
 section: hero
 category: instruments-of-mission
 summary: "Rizal’s vow to restore his mother’s sight led him to ophthalmology, from Paris and Heidelberg to his clinics in Hong Kong and Dapitan."
-heroImage: ophthalmic-tools/instrument-1.webp
-heroImageAlt: "Slender metal ophthalmic instrument with a long handle, laid on white tissue beside a calibration target"
+heroImage: cards/ophthalmic-tools.webp
+heroImageAlt: "Slender ophthalmic instrument with an ivory handle and brass tip against a dark background"
 order: 9
 author: Jane Maren M. Dasal
 seoDescription: "Rizal’s career in ophthalmology, from training in Paris and Heidelberg to treating his mother and patients in Dapitan."

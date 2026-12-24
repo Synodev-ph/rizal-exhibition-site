@@ -6,6 +6,7 @@ category: instruments-of-mission
 summary: "Noli Me Tangere as a diagnosis of colonial society, and the characters and ideas that turned it into an instrument of reform."
 heroImage: noli-me-tangere/cover.webp
 heroImageAlt: "Dark cloth cover of the first edition of Noli Me Tangere with an ornate illustrated title panel and the author's name"
+heroImageFit: contain
 order: 6
 author: Reann Clarisse A. Robes
 seoDescription: "Noli Me Tangere as Rizal’s diagnosis of the colonial social cancer and his appeal for reform, from Elias to the novel’s global reach."

@@ -519,4 +519,9 @@ if (matchRoot instanceof HTMLElement) {
   import("./match.js").then(({ initMatch }) => initMatch(matchRoot));
 }
 
+const ispyRoot = document.querySelector("[data-ispy]");
+if (ispyRoot instanceof HTMLElement) {
+  import("./ispy.js").then(({ initIspy }) => initIspy(ispyRoot));
+}
+
 export {};

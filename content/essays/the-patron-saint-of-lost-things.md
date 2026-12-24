@@ -4,6 +4,7 @@ slug: the-patron-saint-of-lost-things
 section: artist
 heroImage: san-antonio-de-padua/front.webp
 heroImageAlt: "San Antonio de Padua statue holding the Infant Jesus, both missing their heads."
+heroImageFit: contain
 order: 4
 author: Reann Clarisse A. Robes
 category: of-clay-and-resistance

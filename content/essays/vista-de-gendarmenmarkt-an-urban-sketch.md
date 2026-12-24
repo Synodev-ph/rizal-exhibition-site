@@ -4,6 +4,7 @@ slug: vista-de-gendarmenmarkt-an-urban-sketch
 section: artist
 heroImage: vista-de-gendarmenmarkt/front.webp
 heroImageAlt: "Vista de Gendarmenmarkt en Berlin, a framed pencil drawing of the square and its domed cathedral."
+heroImageFit: contain
 order: 9
 author: Nicole Lasquety
 category: strokes-sketches-and-satire

@@ -3,6 +3,7 @@
 // object's description, then goes to the tray under the board.
 
 import { bindDialogs, bindShare, clearShareStatus, Confetti, formatTime } from "./game.js";
+import { sfx } from "./sfx.js";
 
 const FLIP_BACK_MS = 900;
 const HINT_MS = 2000;
@@ -10,34 +11,6 @@ const REVEAL_DELAY_MS = 700;
 const EASE_OUT = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 
 const animate = () => window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
-
-let audio = null;
-let flick = null;
-
-function flipSound() {
-  try {
-    audio ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume();
-    if (!flick) {
-      const length = Math.ceil(audio.sampleRate * 0.06);
-      flick = audio.createBuffer(1, length, audio.sampleRate);
-      const data = flick.getChannelData(0);
-      for (let i = 0; i < length; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 3;
-    }
-    const source = audio.createBufferSource();
-    source.buffer = flick;
-    const filter = audio.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.value = 1600;
-    filter.Q.value = 0.9;
-    const gain = audio.createGain();
-    gain.gain.value = 0.13;
-    source.connect(filter).connect(gain).connect(audio.destination);
-    source.start();
-  } catch {
-    // No Web Audio: play silently.
-  }
-}
 
 function shuffled(list) {
   const out = [...list];
@@ -86,6 +59,7 @@ class MatchGame {
     this.faces = [...($("[data-match-faces]")?.content.children ?? [])];
 
     this.tray = $("[data-match-tray]");
+    this.startScreen = $("[data-match-start-screen]");
     this.reveal = $("[data-match-reveal]");
     this.revealStage = $("[data-match-reveal-media]");
     this.revealText = this.reveal?.querySelector(".match-reveal__text");
@@ -107,33 +81,76 @@ class MatchGame {
     this.solved = false;
     this.busy = false;
     this.game = 0;
+    this.streak = 0;
 
     this.bind($$);
-    this.newGame();
+    this.showStart();
   }
 
   bind($$) {
+    this.root.querySelector("[data-match-start]")?.addEventListener("click", () => {
+      sfx.tap();
+      this.newGame();
+      this.cards[0]?.focus({ preventScroll: true });
+    });
     for (const btn of $$("[data-puzzle-shuffle]")) {
-      btn.addEventListener("click", () => this.newGame());
+      btn.addEventListener("click", () => {
+        sfx.shuffle();
+        this.newGame();
+      });
     }
     for (const btn of $$("[data-puzzle-size]")) {
       btn.addEventListener("click", () => {
         this.sizeIndex = (this.sizeIndex + 1) % this.sizes.length;
         this.pairs = this.sizes[this.sizeIndex];
+        if (this.preview) {
+          sfx.tap();
+          this.showStart();
+          this.updateStats();
+          return;
+        }
+        sfx.shuffle();
         this.newGame();
       });
     }
     for (const btn of $$("[data-puzzle-info]")) {
-      btn.addEventListener("click", () => this.infoDialog?.showModal?.());
+      btn.addEventListener("click", () => {
+        sfx.tap();
+        this.infoDialog?.showModal?.();
+      });
     }
     for (const btn of $$("[data-match-hint]")) {
       btn.addEventListener("click", () => this.hint());
     }
+    const soundBtn = this.root.querySelector("[data-match-sound]");
+    if (soundBtn) {
+      soundBtn.setAttribute("aria-pressed", String(!sfx.muted));
+      soundBtn.addEventListener("click", () => {
+        sfx.setMuted(!sfx.muted);
+        soundBtn.setAttribute("aria-pressed", String(!sfx.muted));
+        if (!sfx.muted) sfx.tap();
+      });
+    }
     bindDialogs([this.dialog, this.infoDialog]);
     this.dialog?.addEventListener("close", () => this.confetti.stop());
-    this.root.querySelector("[data-puzzle-again]")?.addEventListener("click", () => this.newGame());
+    this.root.querySelector("[data-puzzle-again]")?.addEventListener("click", () => {
+      sfx.shuffle();
+      this.newGame();
+    });
     bindShare(this.root, () => ({ time: formatTime(this.seconds), moves: this.moves, solved: this.solved }));
     this.board.addEventListener("keydown", (e) => this.onKey(e));
+
+    // Browsers keep Web Audio suspended until the first gesture on the page;
+    // resume it on the earliest one so the first cue starts without delay.
+    const unlock = () => {
+      sfx.unlock();
+      for (const type of ["pointerdown", "keydown", "touchstart"]) {
+        window.removeEventListener(type, unlock, true);
+      }
+    };
+    for (const type of ["pointerdown", "keydown", "touchstart"]) {
+      window.addEventListener(type, unlock, { capture: true, passive: true });
+    }
 
     this.reveal?.addEventListener("cancel", (e) => {
       e.preventDefault();
@@ -156,9 +173,34 @@ class MatchGame {
     this.cards[pos + step]?.focus();
   }
 
+  // Grid columns and frame aspect for a given number of cards.
+  layout(total) {
+    this.cols = total <= 8 ? Math.ceil(total / 2) : total <= 16 ? 4 : 6;
+    const rows = Math.ceil(total / this.cols);
+    this.board.style.setProperty("--cols", String(this.cols));
+    this.board.style.setProperty("--cols-sm", String(Math.min(this.cols, 4)));
+    this.root.style.setProperty("--match-ar", String((this.cols * 3) / (rows * 4)));
+  }
+
+  // Shown before the first deal: a clump of face-down cards and a Start button,
+  // so the deal runs inside a click gesture (Chrome blocks Web Audio on load).
+  showStart() {
+    this.preview = true;
+    this.cards = [];
+    this.board.replaceChildren();
+    this.tray?.replaceChildren();
+    this.root.style.setProperty("--match-ar", "1.5");
+    if (this.startScreen) this.startScreen.hidden = false;
+    this.root.classList.remove("is-solved");
+    this.statusEl.hidden = true;
+    this.foundEl.textContent = "";
+  }
+
   newGame() {
     this.game += 1;
+    this.preview = false;
     this.clearHint();
+    if (this.startScreen) this.startScreen.hidden = true;
     if (this.dialog?.open) this.dialog.close();
     if (this.reveal?.open) this.reveal.close();
     this.reveal?.classList.remove("is-leaving");
@@ -171,6 +213,7 @@ class MatchGame {
     this.seconds = 0;
     this.solved = false;
     this.busy = false;
+    this.streak = 0;
     this.root.classList.remove("is-solved");
     this.statusEl.hidden = true;
     this.foundEl.textContent = "";
@@ -179,13 +222,7 @@ class MatchGame {
     const picks = shuffled(this.faces).slice(0, this.pairs);
     const faces = shuffled([...picks, ...picks]);
 
-    const total = faces.length;
-    this.cols = total <= 8 ? Math.ceil(total / 2) : total <= 16 ? 4 : 6;
-    const rows = Math.ceil(total / this.cols);
-    this.board.style.setProperty("--cols", String(this.cols));
-    this.board.style.setProperty("--cols-sm", String(Math.min(this.cols, 4)));
-    this.root.style.setProperty("--match-ar", String((this.cols * 3) / (rows * 4)));
-
+    this.layout(faces.length);
     this.cards = faces.map((face, i) => this.makeCard(face, i));
     this.board.replaceChildren(...this.cards);
     this.resetTray();
@@ -197,7 +234,7 @@ class MatchGame {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "match-card";
-    button.dataset.key = face.getAttribute("data-key") ?? "";
+    button.dataset.key = face?.getAttribute("data-key") ?? "";
     button.dataset.index = String(i + 1);
     button.setAttribute("aria-label", this.cardLabel(i + 1));
     const inner = document.createElement("span");
@@ -205,8 +242,7 @@ class MatchGame {
     const back = document.createElement("span");
     back.className = "match-card__back";
     if (this.back) back.append(this.back.cloneNode(true));
-    const front = (face.cloneNode(true));
-    inner.append(back, front);
+    inner.append(back, face.cloneNode(true));
     button.append(inner);
     button.addEventListener("click", () => this.flip(button));
     return button;
@@ -219,6 +255,7 @@ class MatchGame {
   // Cards fly in from below the board, one after another.
   deal() {
     if (!animate()) return;
+    sfx.deal(this.cards.length, this.cols);
     const board = this.board.getBoundingClientRect();
     const x = board.left + board.width / 2;
     const y = board.bottom + board.height * 0.2;
@@ -250,6 +287,7 @@ class MatchGame {
       void c.offsetWidth;
       c.classList.add("is-hint");
     }
+    if (targets.length) sfx.hint();
     this.foundEl.textContent = (this.msg.msgHint ?? "").replace(
       "{cards}",
       targets.map((c) => c.dataset.index).join(` ${this.msg.msgAnd ?? "and"} `),
@@ -274,7 +312,7 @@ class MatchGame {
     }
 
     const face = card.querySelector(".match-card__front");
-    flipSound();
+    sfx.flipUp(this.cardPan(card));
     card.classList.add("is-open");
     card.setAttribute("aria-label", face?.getAttribute("data-title") ?? "");
     this.open.push(card);
@@ -290,6 +328,8 @@ class MatchGame {
       }
       this.open = [];
       this.found += 1;
+      sfx.match(this.streak);
+      this.streak += 1;
       this.announce(face?.getAttribute("data-title") ?? "", face?.getAttribute("data-lang"));
       this.busy = true;
       if (this.found === this.pairs) this.stopTimer();
@@ -298,15 +338,23 @@ class MatchGame {
         if (game === this.game) this.showReveal(key, matched);
       }, animate() ? REVEAL_DELAY_MS : 0);
     } else {
+      this.streak = 0;
       this.flipBack = window.setTimeout(() => this.hideOpen(), FLIP_BACK_MS);
     }
     this.updateStats();
   }
 
+  // Stereo position of a card, so flips pan gently across the board.
+  cardPan(card) {
+    if (this.cols < 2) return 0;
+    const i = this.cards.indexOf(card);
+    return i < 0 ? 0 : ((i % this.cols) / (this.cols - 1)) * 1.1 - 0.55;
+  }
+
   hideOpen() {
     window.clearTimeout(this.flipBack);
     this.flipBack = null;
-    if (this.open.length) flipSound();
+    if (this.open.length) sfx.flipDown();
     for (const c of this.open) {
       c.classList.remove("is-open");
       c.setAttribute("aria-label", this.cardLabel(Number(c.dataset.index)));
@@ -359,6 +407,7 @@ class MatchGame {
     }
     this.reveal.classList.remove("is-leaving");
     this.reveal.showModal();
+    sfx.revealOpen();
     this.revealText?.scrollTo(0, 0);
     this.reveal.querySelector(".match-reveal__card")?.scrollTo(0, 0);
     if (!animate() || !source) return;
@@ -379,6 +428,7 @@ class MatchGame {
     const game = this.game;
     const cards = this.revealCards;
     const slot = cards ? this.fillSlot(this.revealKey) : this.revealFrom;
+    sfx.revealClose();
     if (animate() && slot) {
       this.reveal.classList.add("is-leaving");
       const target = slot.getBoundingClientRect();
@@ -399,6 +449,7 @@ class MatchGame {
       slot.classList.remove("is-pending");
       if (animate()) slot.animate([{ scale: 0.8 }, { scale: 1.08 }, { scale: 1 }], { duration: 300, easing: EASE_OUT });
     }
+    if (cards && slot) sfx.tray();
     this.afterReveal(cards);
   }
 
@@ -456,9 +507,12 @@ class MatchGame {
     if (this.dialogTime) this.dialogTime.textContent = time;
     if (this.dialogMoves) this.dialogMoves.textContent = String(this.moves);
     window.setTimeout(() => {
-      if (!this.solved || typeof this.dialog?.showModal !== "function") return;
-      this.dialog.showModal();
-      this.confetti.start();
+      if (!this.solved) return;
+      if (typeof this.dialog?.showModal === "function") {
+        this.dialog.showModal();
+        this.confetti.start();
+      }
+      sfx.win();
     }, 800);
   }
 }

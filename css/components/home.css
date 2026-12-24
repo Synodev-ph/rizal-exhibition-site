@@ -107,6 +107,17 @@
   width: min(18rem, 78vw);
 }
 
+/* Keep the interactive cards in even rows as the set grows. */
+.home-interactives .models3d__scroller {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 15.5rem));
+  justify-content: center;
+}
+
+.home-interactives .models3d__item {
+  width: 100%;
+}
+
 .models3d__link {
   display: grid;
   grid-template-rows: auto auto;
