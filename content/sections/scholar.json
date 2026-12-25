@@ -45,6 +45,12 @@
         "fil": "Mga Kaibigan at Punong-Abala",
         "de": "Freunde und Gastgeber"
       }
+    },
+    {
+      "id": "rizal-as-a-hero",
+      "label": {
+        "en": "Rizal as a Hero"
+      }
     }
   ],
   "status": "live"
