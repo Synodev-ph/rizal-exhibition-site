@@ -7,7 +7,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "serve": "node server.mjs"
   },
   "devDependencies": {
     "netlify-plugin-cache": "^1.0.3",
