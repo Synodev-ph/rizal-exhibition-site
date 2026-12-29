@@ -410,10 +410,13 @@ function validateSite(errors, file, site, assetsDir, staticDir) {
 
   if (site.heroCtas !== undefined && reqArray(errors, file, site, "heroCtas")) {
     site.heroCtas.forEach((item, i) => {
-      checkKeys(errors, file, item, ["label", "href", "video", "videoSmall"], `heroCtas[${i}]`);
+      checkKeys(errors, file, item, ["label", "href", "video", "videoSmall", "newRow"], `heroCtas[${i}]`);
       reqLocalized(errors, file, item, "label");
       optString(errors, file, item, "video");
       optString(errors, file, item, "videoSmall");
+      if (item.newRow !== undefined && typeof item.newRow !== "boolean") {
+        errors.add(file, `heroCtas[${i}].newRow`, "must be true or false");
+      }
       for (const key of ["video", "videoSmall"]) {
         if (isNonEmptyString(item[key])) {
           checkVideoPath(errors, file, `heroCtas[${i}].${key}`, item[key], staticDir);

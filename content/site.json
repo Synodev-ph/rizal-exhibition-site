@@ -52,6 +52,14 @@
       "videoSmall": "video/rizal-as-an-artist-720p.mp4"
     },
     {
+      "label": {
+        "en": "Confronting & Championing"
+      },
+      "video": "video/rizal-as-a-hero-1080p.mp4",
+      "videoSmall": "video/rizal-as-a-hero-720p.mp4",
+      "newRow": true
+    },
+    {
       "label": { "en": "Read more", "fil": "Magbasa pa", "de": "Mehr lesen" },
       "href": "/jose-rizal/"
     }

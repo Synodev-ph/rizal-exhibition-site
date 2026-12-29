@@ -7,21 +7,32 @@ import { localizeHref, pick, t } from "../i18n.js";
 
 function renderHeroCtas(site) {
   if (!site.heroCtas?.length) return "";
-  const buttons = site.heroCtas
-    .map((cta) => {
-      const variant = cta.video ? "hero-btn--primary" : "hero-btn--ghost";
-      if (cta.video) {
-        const url = `${site.basePath}${cta.video}`;
-        const small = cta.videoSmall
-          ? ` data-video-small="${esc(`${site.basePath}${cta.videoSmall}`)}"`
-          : "";
-        return `<a class="hero-btn ${variant}" href="${esc(url)}" data-video="${esc(url)}"${small}>${icons.play}${esc(pick(cta.label))}</a>`;
-      }
-      return `<a class="hero-btn ${variant}" href="${esc(localizeHref(cta.href))}">${esc(pick(cta.label))}</a>`;
-    })
+  const rows = [];
+  let row = [];
+  for (const cta of site.heroCtas) {
+    if (cta.newRow && row.length) {
+      rows.push(row);
+      row = [];
+    }
+    const variant = cta.video ? "hero-btn--primary" : "hero-btn--ghost";
+    if (cta.video) {
+      const url = `${site.basePath}${cta.video}`;
+      const small = cta.videoSmall
+        ? ` data-video-small="${esc(`${site.basePath}${cta.videoSmall}`)}"`
+        : "";
+      row.push(`<a class="hero-btn ${variant}" href="${esc(url)}" data-video="${esc(url)}"${small}>${icons.play}${esc(pick(cta.label))}</a>`);
+    } else {
+      row.push(`<a class="hero-btn ${variant}" href="${esc(localizeHref(cta.href))}">${esc(pick(cta.label))}</a>`);
+    }
+  }
+  if (row.length) rows.push(row);
+  const groups = rows
+    .map((buttons) => `<div class="hero__actions-row">
+        ${buttons.join("\n        ")}
+      </div>`)
     .join("\n      ");
   return `\n    <div class="hero__actions">
-      ${buttons}
+      ${groups}
     </div>`;
 }
 
