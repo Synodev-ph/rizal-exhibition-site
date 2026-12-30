@@ -288,14 +288,10 @@ function matchHowTo(site, image, mark) {
 const withoutReferences = (description) => description.split(/^##\s/m)[0];
 
 function renderMatch(p) {
-  const { site, interactive, sectionById } = p;
+  const { site, interactive } = p;
   const cards = matchCards(p);
   const sizes = (interactive.sizes ?? [cards.length]).filter((n) => n <= cards.length);
   const title = t("interactiveMatchTitle");
-  const sections = [...new Set(cards.map((c) => c.object.section))]
-    .map((id) => sectionById.get(id))
-    .filter((s) => s !== undefined)
-    .map((s) => pick(s.title));
 
   const faces = cards
     .map(({ object, image }) => {
@@ -352,7 +348,7 @@ function renderMatch(p) {
   <div class="puzzle__layout">
     <div class="puzzle__heading">
       <h1 class="puzzle__title">${esc(title)}</h1>
-      <p class="puzzle__subtitle">${esc(sections.join(" & "))}</p>
+      <p class="puzzle__subtitle">${esc(t("interactiveMatchSubtitle"))}</p>
     </div>
     <div class="puzzle__stage">
       <div class="puzzle__frame match__frame">
@@ -547,10 +543,10 @@ function renderIspy(p) {
             <div class="ispy__coach-card" role="dialog" aria-modal="false" aria-labelledby="ispy-coach-title">
               <div class="ispy__coach-art" aria-hidden="true">
                 <svg viewBox="0 0 132 92" fill="none">
-                  <path class="ispy__coach-arc" d="M44 72c-13-10-18-25-12-41"/>
-                  <path class="ispy__coach-arrow" d="M26 33l6-3 2 7"/>
-                  <path class="ispy__coach-arc" d="M88 72c13-10 18-25 12-41"/>
-                  <path class="ispy__coach-arrow" d="M106 33l-6-3-2 7"/>
+                  <path class="ispy__coach-arc" d="M42 80.7A39 39 0 0 1 33.7 28.2"/>
+                  <path class="ispy__coach-arrow" d="M34.4 36.7L34.3 27.2L25.5 30.7"/>
+                  <path class="ispy__coach-arc" d="M90 80.7A39 39 0 0 0 98.3 28.2"/>
+                  <path class="ispy__coach-arrow" d="M97.6 36.7L97.7 27.2L106.5 30.7"/>
                   <g class="ispy__coach-phone">
                     <rect class="ispy__coach-phone-body" x="51" y="18" width="30" height="56" rx="6"/>
                     <rect class="ispy__coach-phone-screen" x="55" y="23" width="22" height="43" rx="2.5"/>
@@ -608,8 +604,6 @@ function renderIspy(p) {
         <div class="ispy-cine__bg" aria-hidden="true">
           <div class="ispy-cine__cam">
             <img src="${esc(sceneUrl)}" alt="">
-            <div class="ispy-cine__glow"></div>
-            <div class="ispy-cine__flame"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
           </div>
         </div>
         <div class="ispy-cine__vig" aria-hidden="true"></div>

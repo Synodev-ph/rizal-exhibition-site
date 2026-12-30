@@ -258,6 +258,9 @@ export function renderPage({
   const reload = isDev
     ? `\n<script>new EventSource("/__reload").onmessage = () => location.reload();</script>`
     : "";
+  const credit = path === "/"
+    ? `\n  <!-- Made by Synodev Technologies Inc. for the National Museum of the Philippines -->`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="${esc(locale)}">
@@ -266,7 +269,7 @@ export function renderPage({
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="${esc(assets.favicon)}" type="image/x-icon">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
+  <meta name="description" content="${esc(description)}">${credit}
   <link rel="canonical" href="${esc(canonical)}">
 ${altLinks}
 ${socialTags}

@@ -5,7 +5,7 @@
   },
   "section": "hero",
   "category": "heirlooms-of-honor",
-  "order": 32,
+  "order": 16,
   "title": {
     "en": "De la Imitación de Cristo y Menosprecio del Mundo"
   },
@@ -30,6 +30,5 @@
     "estampita",
     "josephine-sleeping"
   ],
-  "featured": false,
-  "unpublished": true
+  "featured": false
 }

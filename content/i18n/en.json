@@ -120,6 +120,7 @@
   "interactivePlay": "Play",
   "interactiveTypeMatch": "Card game",
   "interactiveMatchTitle": "Match the Artifacts",
+  "interactiveMatchSubtitle": "Rizal’s Ethnographic Collection",
   "interactiveMatchText": "Find the matching pairs among the artifacts Rizal collected.",
   "matchDescription": "A memory card game with the ethnographic artifacts José Rizal collected: find each matching pair and read its story.",
   "matchBoard": "Memory cards",

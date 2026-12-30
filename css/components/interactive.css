@@ -380,6 +380,8 @@
 
   .puzzle__subtitle {
     margin-bottom: var(--space-s);
+    margin-inline: auto;
+    text-align: center;
   }
 
   .puzzle__artwork {
@@ -1199,6 +1201,12 @@
   --puzzle-ar: 1.5;
 }
 
+.ispy__frame {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
 .ispy [hidden] {
   display: none !important;
 }
@@ -1645,110 +1653,6 @@ html.ispy-cinema-open body {
   }
 }
 
-.ispy-cine__glow {
-  position: absolute;
-  left: 45.7%;
-  top: 53%;
-  width: 16%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 170 70 / 55%) 0%, rgb(255 130 40 / 22%) 35%, transparent 70%);
-  mix-blend-mode: screen;
-  animation: ispy-cine-glow 2.2s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes ispy-cine-glow {
-  0% {
-    opacity: 0.75;
-    transform: translate(-50%, -50%) scale(0.95);
-  }
-  35% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 0.82;
-    transform: translate(-50%, -50%) scale(1.04);
-  }
-  80% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0.7;
-    transform: translate(-50%, -50%) scale(0.98);
-  }
-}
-
-.ispy-cine__flame {
-  position: absolute;
-  left: 45.7%;
-  top: 54.3%;
-  width: 2.2%;
-  height: 2%;
-  transform: translate(-50%, -100%);
-  pointer-events: none;
-}
-
-.ispy-cine__flame i {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
-  transform-origin: 50% 100%;
-  mix-blend-mode: screen;
-}
-
-.ispy-cine__flame .f1 {
-  width: 100%;
-  height: 100%;
-  margin-left: -50%;
-  background: radial-gradient(ellipse at 50% 85%, #9ad4ff 0%, #3b7bff 35%, rgb(40 90 255 / 0%) 70%);
-  animation: ispy-cine-flick 0.35s ease-in-out infinite alternate;
-}
-
-.ispy-cine__flame .f2 {
-  width: 80%;
-  height: 170%;
-  margin-left: -40%;
-  background: radial-gradient(ellipse at 50% 80%, #fff3c0 0%, #ffb347 40%, rgb(255 120 20 / 0%) 72%);
-  animation: ispy-cine-flick 0.27s ease-in-out infinite alternate-reverse;
-}
-
-.ispy-cine__flame .f3 {
-  width: 45%;
-  height: 120%;
-  margin-left: -10%;
-  background: radial-gradient(ellipse at 50% 80%, #ffe6a0, rgb(255 140 30 / 0%) 70%);
-  animation: ispy-cine-flick2 0.43s ease-in-out infinite alternate;
-}
-
-@keyframes ispy-cine-flick {
-  0% {
-    transform: scaleY(0.85) skewX(-4deg);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scaleY(1.1) skewX(3deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.95) skewX(-2deg);
-    opacity: 0.9;
-  }
-}
-
-@keyframes ispy-cine-flick2 {
-  0% {
-    transform: translateX(-30%) scaleY(0.7);
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateX(20%) scaleY(1.15);
-    opacity: 1;
-  }
-}
-
 .ispy-cine__vig {
   position: absolute;
   inset: 0;
@@ -1946,11 +1850,6 @@ html.ispy-cinema-open body {
   .ispy-cine.run .ispy-cine__cam {
     opacity: 1;
     filter: brightness(0.55);
-    animation: none;
-  }
-
-  .ispy-cine__flame i,
-  .ispy-cine__glow {
     animation: none;
   }
 
@@ -2311,6 +2210,8 @@ html.ispy-cinema-open body {
 
   .ispy-card__stage {
     flex: 0 0 auto;
+    align-self: stretch;
+    width: 100%;
     height: auto;
     aspect-ratio: 3 / 2;
     padding: 0;
@@ -2426,8 +2327,8 @@ html.ispy-immersive-open body {
 /* Mobile, normal layout: let players re-enter fullscreen after exiting. */
 .ispy.is-mobile.is-playing:not(.is-immersive) .ispy__exit {
   position: absolute;
-  top: calc(var(--puzzle-pad, 1.25rem) + 8px);
-  right: calc(var(--puzzle-pad, 1.25rem) + 8px);
+  top: 8px;
+  right: 8px;
   z-index: 5;
   display: flex;
   gap: 6px;
@@ -3011,14 +2912,14 @@ html.ispy-immersive-open body {
 }
 
 .ispy__coach-arc {
-  stroke: color-mix(in srgb, var(--ghost-white) 55%, transparent);
-  stroke-width: 2.2;
+  stroke: color-mix(in srgb, var(--ghost-white) 60%, var(--chinese-black));
+  stroke-width: 2.6;
   stroke-linecap: round;
 }
 
 .ispy__coach-arrow {
   stroke: var(--squash);
-  stroke-width: 2.4;
+  stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -3069,9 +2970,6 @@ html.ispy-immersive-open body {
   .ispy__coach-phone {
     animation: ispy-coach-tilt 2.8s ease-in-out infinite;
   }
-  .ispy__coach-arrow {
-    animation: ispy-coach-arrows 2.8s ease-in-out infinite;
-  }
 }
 
 @keyframes ispy-coach-in {
@@ -3092,15 +2990,5 @@ html.ispy-immersive-open body {
   }
   50% {
     transform: rotate(15deg) translateX(3px);
-  }
-}
-
-@keyframes ispy-coach-arrows {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 1;
   }
 }

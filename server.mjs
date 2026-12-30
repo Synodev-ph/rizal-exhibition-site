@@ -61,7 +61,7 @@ function resolveFile(urlPath) {
   return null;
 }
 
-const server = createServer((req, res) => {
+function handleRequest(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" }).end();
     return;
@@ -78,7 +78,19 @@ const server = createServer((req, res) => {
   const status = file ? 200 : 404;
   if (!file) file = path.join(root, "404.html");
 
-  const stat = statSync(file);
+  // The build replaces dist/ wholesale, so a file can vanish between resolve and stat.
+  let stat;
+  try {
+    stat = statSync(file);
+  } catch {
+    if (status === 200) {
+      res.writeHead(503, { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "1" }).end("Site is rebuilding, try again shortly.");
+    } else {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
+    }
+    return;
+  }
+
   const type = MIME[path.extname(file).toLowerCase()] || "application/octet-stream";
   const headers = {
     "Content-Type": type,
@@ -99,7 +111,9 @@ const server = createServer((req, res) => {
           "Content-Length": end - start + 1,
         });
         if (req.method === "HEAD") return res.end();
-        createReadStream(file, { start, end }).pipe(res);
+        const stream = createReadStream(file, { start, end });
+        stream.on("error", () => res.destroy());
+        stream.pipe(res);
         return;
       }
       res.writeHead(416, { "Content-Range": `bytes */${stat.size}` }).end();
@@ -109,7 +123,19 @@ const server = createServer((req, res) => {
 
   res.writeHead(status, { ...headers, "Content-Length": stat.size });
   if (req.method === "HEAD") return res.end();
-  createReadStream(file).pipe(res);
+  const stream = createReadStream(file);
+  stream.on("error", () => res.destroy());
+  stream.pipe(res);
+}
+
+const server = createServer((req, res) => {
+  try {
+    handleRequest(req, res);
+  } catch (err) {
+    console.error(err);
+    if (!res.headersSent) res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Internal server error");
+  }
 });
 
 server.listen(port, host, () => {
